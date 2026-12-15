@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpatialEntityPersistInfoEXT">
+            <member values="XR_TYPE_SPATIAL_ENTITY_PERSIST_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>XrSpatialContextEXT</type>  <name>spatialContext</name></member>
+            <member><type>XrSpatialEntityIdEXT</type> <name>spatialEntityId</name></member>
+        </type>
+
+        <type category="struct" name="XrPersistSpatialEntityCompletionEXT" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_PERSIST_SPATIAL_ENTITY_COMPLETION_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                <name>next</name></member>
+            <member><type>XrResult</type>                             <name>futureResult</name></member>
+            <member><type>XrSpatialPersistenceContextResultEXT</type> <name>persistResult</name></member>
+            <member><type>XrUuid</type>                               <name>persistUuid</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityUnpersistInfoEXT">
+            <member values="XR_TYPE_SPATIAL_ENTITY_UNPERSIST_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuid</type>      <name>persistUuid</name></member>
+        </type>
+
+        <type category="struct" name="XrUnpersistSpatialEntityCompletionEXT" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_UNPERSIST_SPATIAL_ENTITY_COMPLETION_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                <name>next</name></member>
+            <member><type>XrResult</type>                             <name>futureResult</name></member>
+            <member><type>XrSpatialPersistenceContextResultEXT</type> <name>unpersistResult</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_ENTITY_ID_INVALID_EXT,XR_ERROR_SPATIAL_PERSISTENCE_SCOPE_INCOMPATIBLE_EXT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPersistSpatialEntityAsyncEXT</name></proto>
+            <param><type>XrSpatialPersistenceContextEXT</type> <name>persistenceContext</name></param>
+            <param>const <type>XrSpatialEntityPersistInfoEXT</type>* <name>persistInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPersistSpatialEntityCompleteEXT</name></proto>
+            <param><type>XrSpatialPersistenceContextEXT</type> <name>persistenceContext</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrPersistSpatialEntityCompletionEXT</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUnpersistSpatialEntityAsyncEXT</name></proto>
+            <param><type>XrSpatialPersistenceContextEXT</type> <name>persistenceContext</name></param>
+            <param>const <type>XrSpatialEntityUnpersistInfoEXT</type>* <name>unpersistInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUnpersistSpatialEntityCompleteEXT</name></proto>
+            <param><type>XrSpatialPersistenceContextEXT</type> <name>persistenceContext</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrUnpersistSpatialEntityCompletionEXT</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_spatial_persistence_operations" number="782" type="instance" supported="openxr" depends="XR_EXT_spatial_persistence+XR_EXT_future" ratified="openxr">
+        <require>
+            <enum value="1"                                                         name="XR_EXT_spatial_persistence_operations_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_spatial_persistence_operations&quot;"         name="XR_EXT_SPATIAL_PERSISTENCE_OPERATIONS_EXTENSION_NAME"/>
+
+            <enum offset="1" dir="-" extends="XrResult"                             name="XR_ERROR_SPATIAL_PERSISTENCE_SCOPE_INCOMPATIBLE_EXT"              comment="The scope configured for the persistence context is incompatible for the current spatial entity."/>
+
+            <enum offset="0"         extends="XrSpatialPersistenceScopeEXT"         name="XR_SPATIAL_PERSISTENCE_SCOPE_LOCAL_ANCHORS_EXT"                   comment="Persistence operations and data access is limited to spatial anchors, on the same device, for the same user and same app"/>
+
+            <enum offset="1" dir="-" extends="XrSpatialPersistenceContextResultEXT" name="XR_SPATIAL_PERSISTENCE_CONTEXT_RESULT_ENTITY_NOT_TRACKING_EXT"    comment="The persistence operation failed because the entity could not be tracked by the runtime."/>
+            <enum offset="2" dir="-" extends="XrSpatialPersistenceContextResultEXT" name="XR_SPATIAL_PERSISTENCE_CONTEXT_RESULT_PERSIST_UUID_NOT_FOUND_EXT" comment="The provided persist UUID was not found in the storage."/>
+
+            <type name="XrSpatialEntityPersistInfoEXT"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_PERSIST_INFO_EXT"/>
+            <type name="XrPersistSpatialEntityCompletionEXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_PERSIST_SPATIAL_ENTITY_COMPLETION_EXT"/>
+            <type name="XrSpatialEntityUnpersistInfoEXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_UNPERSIST_INFO_EXT"/>
+            <type name="XrUnpersistSpatialEntityCompletionEXT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_UNPERSIST_SPATIAL_ENTITY_COMPLETION_EXT"/>
+
+            <command name="xrPersistSpatialEntityAsyncEXT"/>
+            <command name="xrPersistSpatialEntityCompleteEXT"/>
+            <command name="xrUnpersistSpatialEntityAsyncEXT"/>
+            <command name="xrUnpersistSpatialEntityCompleteEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSerializedSceneFragmentDataGetInfoMSFT">
+            <member values="XR_TYPE_SERIALIZED_SCENE_FRAGMENT_DATA_GET_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuidMSFT</type>  <name>sceneFragmentId</name></member>
+        </type>
+        <type category="struct" name="XrDeserializeSceneFragmentMSFT">
+            <member optional="true"><type>uint32_t</type>                        <name>bufferSize</name></member>
+            <member optional="true" len="bufferSize">const <type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+        <type category="struct" name="XrSceneDeserializeInfoMSFT">
+            <member values="XR_TYPE_SCENE_DESERIALIZE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                  <name>fragmentCount</name></member>
+            <member optional="true" len="fragmentCount">const <type>XrDeserializeSceneFragmentMSFT</type>* <name>fragments</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrDeserializeSceneMSFT</name></proto>
+            <param><type>XrSceneObserverMSFT</type> <name>sceneObserver</name></param>
+            <param>const <type>XrSceneDeserializeInfoMSFT</type>* <name>deserializeInfo</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSerializedSceneFragmentDataMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrSerializedSceneFragmentDataGetInfoMSFT</type>* <name>getInfo</name></param>
+            <param optional="true"><type>uint32_t</type> <name>countInput</name></param>
+            <param><type>uint32_t</type>* <name>readOutput</name></param>
+            <param optional="true" len="countInput"><type>uint8_t</type>* <name>buffer</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_scene_understanding_serialization" number="99" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_MSFT_scene_understanding" deprecatedby="">
+        <require>
+            <enum value="2"                                                     name="XR_MSFT_scene_understanding_serialization_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_scene_understanding_serialization&quot;" name="XR_MSFT_SCENE_UNDERSTANDING_SERIALIZATION_EXTENSION_NAME"/>
+            <type name="XrSerializedSceneFragmentDataGetInfoMSFT"/>
+            <type name="XrDeserializeSceneFragmentMSFT"/>
+            <type name="XrSceneDeserializeInfoMSFT"/>
+            <command name="xrDeserializeSceneMSFT"/>
+            <command name="xrGetSerializedSceneFragmentDataMSFT"/>
+            <enum offset="0" extends="XrStructureType"           name="XR_TYPE_SERIALIZED_SCENE_FRAGMENT_DATA_GET_INFO_MSFT"/>
+            <enum offset="1" extends="XrStructureType"           name="XR_TYPE_SCENE_DESERIALIZE_INFO_MSFT"/>
+            <enum offset="0" extends="XrSceneComputeFeatureMSFT" name="XR_SCENE_COMPUTE_FEATURE_SERIALIZE_SCENE_MSFT"/>
+            <enum offset="0" extends="XrSceneComponentTypeMSFT"  name="XR_SCENE_COMPONENT_TYPE_SERIALIZED_SCENE_FRAGMENT_MSFT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

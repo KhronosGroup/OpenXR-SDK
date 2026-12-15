@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrKeyboardTrackingFlagBitsFB"      category="bitmask">typedef <type>XrFlags64</type> <name>XrKeyboardTrackingFlagsFB</name>;</type>
+        <type bitvalues="XrKeyboardTrackingQueryFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrKeyboardTrackingQueryFlagsFB</name>;</type>
+
+        <type name="XrKeyboardTrackingFlagBitsFB" category="enum"/>
+        <type name="XrKeyboardTrackingQueryFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrSystemKeyboardTrackingPropertiesFB" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_KEYBOARD_TRACKING_PROPERTIES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsKeyboardTracking</name></member>
+        </type>
+        <type category="struct" name="XrKeyboardTrackingDescriptionFB" returnedonly="true">
+            <member><type>uint64_t</type>                  <name>trackedKeyboardId</name></member>
+            <member><type>XrVector3f</type>                <name>size</name></member>
+            <member><type>XrKeyboardTrackingFlagsFB</type> <name>flags</name></member>
+            <member><type>char</type>                      <name>name</name>[<enum>XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB</enum>]</member>
+        </type>
+        <type category="struct" name="XrKeyboardSpaceCreateInfoFB">
+            <member values="XR_TYPE_KEYBOARD_SPACE_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>uint64_t</type> <name>trackedKeyboardId</name></member>
+        </type>
+        <type category="struct" name="XrKeyboardTrackingQueryFB">
+            <member values="XR_TYPE_KEYBOARD_TRACKING_QUERY_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                          <name>next</name></member>
+            <member><type>XrKeyboardTrackingQueryFlagsFB</type> <name>flags</name></member>
+        </type>
+    </types>
+
+    <enums name="XrKeyboardTrackingFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_KEYBOARD_TRACKING_EXISTS_BIT_FB"    comment="indicates that the system has a physically tracked keyboard to report.  If not set then no other bits should be considered to be valid or meaningful.  If set either ename:XR_KEYBOARD_TRACKING_LOCAL_BIT_FB or ename:XR_KEYBOARD_TRACKING_REMOTE_BIT_FB must also be set."/>
+        <enum bitpos="1" name="XR_KEYBOARD_TRACKING_LOCAL_BIT_FB"     comment="indicates that the physically tracked keyboard is intended to be used in a local pairing with the system.  Mutually exclusive with ename:XR_KEYBOARD_TRACKING_REMOTE_BIT_FB."/>
+        <enum bitpos="2" name="XR_KEYBOARD_TRACKING_REMOTE_BIT_FB"    comment="indicates that the physically tracked keyboard is intended to be used while paired to a separate remote computing device. Mutually exclusive with ename:XR_KEYBOARD_TRACKING_LOCAL_BIT_FB."/>
+        <enum bitpos="3" name="XR_KEYBOARD_TRACKING_CONNECTED_BIT_FB" comment="indicates that the physically tracked keyboard is actively connected to the headset and capable of sending key data"/>
+    </enums>
+
+    <enums name="XrKeyboardTrackingQueryFlagBitsFB" type="bitmask">
+        <enum bitpos="1" name="XR_KEYBOARD_TRACKING_QUERY_LOCAL_BIT_FB"  comment="indicates the query is for the physically tracked keyboard that is intended to be used in a local pairing with the System. Mutually exclusive with ename:XR_KEYBOARD_TRACKING_QUERY_REMOTE_BIT_FB."/>
+        <enum bitpos="2" name="XR_KEYBOARD_TRACKING_QUERY_REMOTE_BIT_FB" comment="indicates the query is for the physically tracked keyboard that may be connected to a separate remote computing device. Mutually exclusive with ename:XR_KEYBOARD_TRACKING_QUERY_LOCAL_BIT_FB."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQuerySystemTrackedKeyboardFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrKeyboardTrackingQueryFB</type>* <name>queryInfo</name></param>
+            <param><type>XrKeyboardTrackingDescriptionFB</type>* <name>keyboard</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateKeyboardSpaceFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrKeyboardSpaceCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>keyboardSpace</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_keyboard_tracking" number="117" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                   name="XR_FB_keyboard_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_keyboard_tracking&quot;" name="XR_FB_KEYBOARD_TRACKING_EXTENSION_NAME"/>
+
+            <type name="XrSystemKeyboardTrackingPropertiesFB"/>
+            <type name="XrKeyboardTrackingDescriptionFB"/>
+            <type name="XrKeyboardSpaceCreateInfoFB"/>
+            <type name="XrKeyboardTrackingQueryFB"/>
+            <type name="XrKeyboardTrackingQueryFlagsFB"/>
+            <type name="XrKeyboardTrackingQueryFlagBitsFB"/>
+            <type name="XrKeyboardTrackingFlagsFB"/>
+            <type name="XrKeyboardTrackingFlagBitsFB"/>
+
+            <enum value="128"                          name="XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB"/>
+
+            <enum offset="9" extends="XrStructureType" name="XR_TYPE_KEYBOARD_SPACE_CREATE_INFO_FB"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_KEYBOARD_TRACKING_QUERY_FB"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SYSTEM_KEYBOARD_TRACKING_PROPERTIES_FB"/>
+
+            <command name="xrQuerySystemTrackedKeyboardFB"/>
+            <command name="xrCreateKeyboardSpaceFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

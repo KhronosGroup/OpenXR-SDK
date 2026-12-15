@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST">
+            <proto><type>XrResult</type> <name>xrSetEnvironmentDepthEstimationVARJO</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrBool32</type> <name>enabled</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_VARJO_environment_depth_estimation" number="124" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                 name="XR_VARJO_environment_depth_estimation_SPEC_VERSION"/>
+            <enum value="&quot;XR_VARJO_environment_depth_estimation&quot;" name="XR_VARJO_ENVIRONMENT_DEPTH_ESTIMATION_EXTENSION_NAME"/>
+            <command name="xrSetEnvironmentDepthEstimationVARJO"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

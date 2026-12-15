@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrGraphicsBindingOpenGLESAndroidKHR" structextends="XrSessionCreateInfo" protect="XR_USE_PLATFORM_ANDROID">
+            <member values="XR_TYPE_GRAPHICS_BINDING_OPENGL_ES_ANDROID_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>EGLDisplay</type>  <name>display</name></member>
+            <member><type>EGLConfig</type>   <name>config</name></member>
+            <member><type>EGLContext</type>  <name>context</name></member>
+        </type>
+
+        <type category="struct" name="XrSwapchainImageOpenGLESKHR" parentstruct="XrSwapchainImageBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                          <name>next</name></member>
+            <member><type>uint32_t</type>                       <name>image</name></member>
+        </type>
+
+        <type category="struct" name="XrGraphicsRequirementsOpenGLESKHR">
+            <member values="XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*     <name>next</name></member>
+            <member><type>XrVersion</type> <name>minApiVersionSupported</name></member>
+            <member><type>XrVersion</type> <name>maxApiVersionSupported</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetOpenGLESGraphicsRequirementsKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param><type>XrGraphicsRequirementsOpenGLESKHR</type>* <name>graphicsRequirements</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_opengl_es_enable" number="25" type="instance" protect="XR_USE_GRAPHICS_API_OPENGL_ES" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="10"                                  name="XR_KHR_opengl_es_enable_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_opengl_es_enable&quot;" name="XR_KHR_OPENGL_ES_ENABLE_EXTENSION_NAME"/>
+            <enum offset="1" extends="XrStructureType"        name="XR_TYPE_GRAPHICS_BINDING_OPENGL_ES_ANDROID_KHR"/>
+            <enum offset="2" extends="XrStructureType"        name="XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR"/>
+            <enum offset="3" extends="XrStructureType"        name="XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR"/>
+            <type name="XrGraphicsBindingOpenGLESAndroidKHR"/>
+            <type name="XrSwapchainImageOpenGLESKHR"/>
+            <type name="XrGraphicsRequirementsOpenGLESKHR"/>
+            <command name="xrGetOpenGLESGraphicsRequirementsKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

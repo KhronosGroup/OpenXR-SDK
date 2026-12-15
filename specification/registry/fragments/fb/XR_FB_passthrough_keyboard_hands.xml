@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrPassthroughKeyboardHandsIntensityFB">
+            <member values="XR_TYPE_PASSTHROUGH_KEYBOARD_HANDS_INTENSITY_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>leftHandIntensity</name></member>
+            <member><type>float</type>       <name>rightHandIntensity</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughLayerSetKeyboardHandsIntensityFB</name></proto>
+            <param><type>XrPassthroughLayerFB</type> <name>layer</name></param>
+            <param>const <type>XrPassthroughKeyboardHandsIntensityFB</type>* <name>intensity</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_passthrough_keyboard_hands" number="204" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_FB_passthrough">
+        <require>
+            <enum value="2"                                            name="XR_FB_passthrough_keyboard_hands_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_passthrough_keyboard_hands&quot;" name="XR_FB_PASSTHROUGH_KEYBOARD_HANDS_EXTENSION_NAME"/>
+
+            <enum offset="1" extends="XrPassthroughLayerPurposeFB"     name="XR_PASSTHROUGH_LAYER_PURPOSE_TRACKED_KEYBOARD_HANDS_FB"        comment="Passthrough layer purpose for keyboard hands presence."/>
+            <enum offset="2" extends="XrPassthroughLayerPurposeFB"     name="XR_PASSTHROUGH_LAYER_PURPOSE_TRACKED_KEYBOARD_MASKED_HANDS_FB" comment="Passthrough layer purpose for keyboard hands presence with keyboard masked hand transitions (i.e passthrough hands rendered only when they are over the keyboard)."/>
+
+            <enum offset="2" extends="XrStructureType"                 name="XR_TYPE_PASSTHROUGH_KEYBOARD_HANDS_INTENSITY_FB"/>
+
+            <type name="XrPassthroughKeyboardHandsIntensityFB"/>
+
+            <command name="xrPassthroughLayerSetKeyboardHandsIntensityFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

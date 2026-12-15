@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrLocalizationMapErrorFlagBitsML" category="bitmask">typedef <type>XrFlags64</type> <name>XrLocalizationMapErrorFlagsML</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrExportedLocalizationMapML</name>)</type>
+
+        <type name="XrLocalizationMapStateML" category="enum"/>
+        <type name="XrLocalizationMapTypeML" category="enum"/>
+        <type name="XrLocalizationMapConfidenceML" category="enum"/>
+        <type name="XrLocalizationMapErrorFlagBitsML" category="enum"/>
+
+        <type category="struct" name="XrLocalizationMapML">
+            <member values="XR_TYPE_LOCALIZATION_MAP_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                   <name>next</name></member>
+            <member optional="true"><type>char</type>                    <name>name</name>[<enum>XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML</enum>]</member>
+            <member optional="true"><type>XrUuidEXT</type>               <name>mapUuid</name></member>
+            <member optional="true"><type>XrLocalizationMapTypeML</type> <name>mapType</name></member>
+        </type>
+
+        <type category="struct" name="XrLocalizationEnableEventsInfoML">
+            <member values="XR_TYPE_LOCALIZATION_ENABLE_EVENTS_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                             <name>next</name></member>
+            <member><type>XrBool32</type>                                <name>enabled</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataLocalizationChangedML" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_LOCALIZATION_CHANGED_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                   <name>next</name></member>
+            <member><type>XrSession</type>                     <name>session</name></member>
+            <member><type>XrLocalizationMapStateML</type>      <name>state</name></member>
+            <member><type>XrLocalizationMapML</type>           <name>map</name></member>
+            <member><type>XrLocalizationMapConfidenceML</type> <name>confidence</name></member>
+            <member><type>XrLocalizationMapErrorFlagsML</type> <name>errorFlags</name></member>
+        </type>
+
+        <type category="struct" name="XrLocalizationMapQueryInfoBaseHeaderML">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrMapLocalizationRequestInfoML">
+            <member values="XR_TYPE_MAP_LOCALIZATION_REQUEST_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuidEXT</type>   <name>mapUuid</name></member>
+        </type>
+
+        <type category="struct" name="XrLocalizationMapImportInfoML">
+            <member values="XR_TYPE_LOCALIZATION_MAP_IMPORT_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>uint32_t</type>         <name>size</name></member>
+            <member len="size"><type>char</type>* <name>data</name></member>
+        </type>
+    </types>
+
+    <enums name="XrLocalizationMapStateML" type="enum">
+        <enum value="0"   name="XR_LOCALIZATION_MAP_STATE_NOT_LOCALIZED_ML"                      comment="The system is not localized into a map. Features like Spatial Anchors relying on localization will not work."/>
+        <enum value="1"   name="XR_LOCALIZATION_MAP_STATE_LOCALIZED_ML"                          comment="The system is localized into a map."/>
+        <enum value="2"   name="XR_LOCALIZATION_MAP_STATE_LOCALIZATION_PENDING_ML"               comment="The system is localizing into a map."/>
+        <enum value="3"   name="XR_LOCALIZATION_MAP_STATE_LOCALIZATION_SLEEPING_BEFORE_RETRY_ML" comment="Initial localization failed, the system will retry localization."/>
+    </enums>
+
+    <enums name="XrLocalizationMapTypeML" type="enum">
+        <enum value="0"   name="XR_LOCALIZATION_MAP_TYPE_ON_DEVICE_ML" comment="The system is localized into an On-Device map, published anchors are not shared between different devices."/>
+        <enum value="1"   name="XR_LOCALIZATION_MAP_TYPE_CLOUD_ML"     comment="The system is localized into a Cloud Map, anchors are shared per cloud account settings."/>
+    </enums>
+
+    <enums name="XrLocalizationMapConfidenceML" type="enum">
+        <enum value="0"   name="XR_LOCALIZATION_MAP_CONFIDENCE_POOR_ML"      comment="The localization map has poor confidence, systems relying on the localization map are likely to have poor performance."/>
+        <enum value="1"   name="XR_LOCALIZATION_MAP_CONFIDENCE_FAIR_ML"      comment="The confidence is fair, current environmental conditions may adversely affect localization."/>
+        <enum value="2"   name="XR_LOCALIZATION_MAP_CONFIDENCE_GOOD_ML"      comment="The confidence is high, persistent content should be stable."/>
+        <enum value="3"   name="XR_LOCALIZATION_MAP_CONFIDENCE_EXCELLENT_ML" comment="This is a very high-confidence localization, persistent content will be very stable."/>
+    </enums>
+
+    <enums name="XrLocalizationMapErrorFlagBitsML" type="bitmask">
+        <enum bitpos="0" name="XR_LOCALIZATION_MAP_ERROR_UNKNOWN_BIT_ML"            comment="Localization failed for an unknown reason."/>
+        <enum bitpos="1" name="XR_LOCALIZATION_MAP_ERROR_OUT_OF_MAPPED_AREA_BIT_ML" comment="Localization failed because the user is outside of the mapped area."/>
+        <enum bitpos="2" name="XR_LOCALIZATION_MAP_ERROR_LOW_FEATURE_COUNT_BIT_ML"  comment="There are not enough features in the environment to successfully localize."/>
+        <enum bitpos="3" name="XR_LOCALIZATION_MAP_ERROR_EXCESSIVE_MOTION_BIT_ML"   comment="Localization failed due to excessive motion."/>
+        <enum bitpos="4" name="XR_LOCALIZATION_MAP_ERROR_LOW_LIGHT_BIT_ML"          comment="Localization failed because the lighting levels are too low in the environment."/>
+        <enum bitpos="5" name="XR_LOCALIZATION_MAP_ERROR_HEADPOSE_BIT_ML"           comment="A headpose failure caused localization to be unsuccessful."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnableLocalizationEventsML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrLocalizationEnableEventsInfoML</type> * <name>info</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQueryLocalizationMapsML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true">const <type>XrLocalizationMapQueryInfoBaseHeaderML</type>* <name>queryInfo</name></param>
+            <param optional="true"><type>uint32_t</type> <name>mapCapacityInput</name></param>
+            <param><type>uint32_t</type> * <name>mapCountOutput</name></param>
+            <param optional="true" len="mapCapacityInput"><type>XrLocalizationMapML</type>* <name>maps</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_FAIL_ML,XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML,XR_ERROR_LOCALIZATION_MAP_UNAVAILABLE_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestMapLocalizationML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrMapLocalizationRequestInfoML</type>* <name>requestInfo</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_ALREADY_EXISTS_ML,XR_ERROR_LOCALIZATION_MAP_IMPORT_EXPORT_PERMISSION_DENIED_ML,XR_ERROR_LOCALIZATION_MAP_INCOMPATIBLE_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrImportLocalizationMapML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrLocalizationMapImportInfoML</type>* <name>importInfo</name></param>
+            <param optional="true"><type>XrUuidEXT</type>* <name>mapUuid</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_LOCALIZATION_MAP_CANNOT_EXPORT_CLOUD_MAP_ML,XR_ERROR_LOCALIZATION_MAP_IMPORT_EXPORT_PERMISSION_DENIED_ML,XR_ERROR_LOCALIZATION_MAP_UNAVAILABLE_ML,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateExportedLocalizationMapML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrUuidEXT</type>* <name>mapUuid</name></param>
+            <param><type>XrExportedLocalizationMapML</type>* <name>map</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyExportedLocalizationMapML</name></proto>
+            <param externsync="true_with_children"><type>XrExportedLocalizationMapML</type> <name>map</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetExportedLocalizationMapDataML</name></proto>
+            <param><type>XrExportedLocalizationMapML</type> <name>map</name></param>
+            <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>bufferCountOutput</name></param>
+            <param optional="true" len="bufferCapacityInput"><type>char</type>* <name>buffer</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_localization_map" number="140" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                         name="XR_ML_localization_map_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_localization_map&quot;"        name="XR_ML_LOCALIZATION_MAP_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrObjectType"         name="XR_OBJECT_TYPE_EXPORTED_LOCALIZATION_MAP_ML"                  comment="XrExportedLocalizationMapML"/>
+
+            <enum offset="0"         extends="XrStructureType"      name="XR_TYPE_LOCALIZATION_MAP_ML"/>
+            <enum offset="1"         extends="XrStructureType"      name="XR_TYPE_EVENT_DATA_LOCALIZATION_CHANGED_ML"/>
+            <enum offset="2"         extends="XrStructureType"      name="XR_TYPE_MAP_LOCALIZATION_REQUEST_INFO_ML"/>
+            <enum offset="3"         extends="XrStructureType"      name="XR_TYPE_LOCALIZATION_MAP_IMPORT_INFO_ML"/>
+            <enum offset="4"         extends="XrStructureType"      name="XR_TYPE_LOCALIZATION_ENABLE_EVENTS_INFO_ML"/>
+
+            <enum offset="0" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_INCOMPATIBLE_ML"                    comment="The localization map being imported is not compatible with current OS or mode."/>
+            <enum offset="1" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_UNAVAILABLE_ML"                     comment="The localization map requested is not available."/>
+            <enum offset="2" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_FAIL_ML"                            comment="The map localization service failed to fulfill the request, retry later."/>
+            <enum offset="3" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_IMPORT_EXPORT_PERMISSION_DENIED_ML" comment="The com.magicleap.permission.SPACE_IMPORT_EXPORT permission was denied."/>
+            <enum offset="4" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML"               comment="The com.magicleap.permission.SPACE_MANAGER permission was denied."/>
+            <enum offset="5" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_ALREADY_EXISTS_ML"                  comment="The map being imported already exists in the system."/>
+            <enum offset="6" dir="-" extends="XrResult"             name="XR_ERROR_LOCALIZATION_MAP_CANNOT_EXPORT_CLOUD_MAP_ML"         comment="The map localization service cannot export cloud based maps."/>
+
+            <enum offset="0"         extends="XrReferenceSpaceType" name="XR_REFERENCE_SPACE_TYPE_LOCALIZATION_MAP_ML"/>
+
+            <enum value="64"                                        name="XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML"/>
+
+            <type name="XrLocalizationMapStateML"/>
+            <type name="XrLocalizationMapTypeML"/>
+            <type name="XrLocalizationMapConfidenceML"/>
+
+            <type name="XrLocalizationMapML"/>
+            <type name="XrExportedLocalizationMapML"/>
+            <type name="XrEventDataLocalizationChangedML"/>
+            <type name="XrLocalizationMapQueryInfoBaseHeaderML"/>
+            <type name="XrMapLocalizationRequestInfoML"/>
+            <type name="XrLocalizationMapImportInfoML"/>
+            <type name="XrLocalizationEnableEventsInfoML"/>
+            <type name="XrLocalizationMapErrorFlagsML"/>
+            <type name="XrLocalizationMapErrorFlagBitsML"/>
+
+            <command name="xrEnableLocalizationEventsML"/>
+            <command name="xrQueryLocalizationMapsML"/>
+            <command name="xrRequestMapLocalizationML"/>
+            <command name="xrImportLocalizationMapML"/>
+
+            <command name="xrCreateExportedLocalizationMapML"/>
+            <command name="xrDestroyExportedLocalizationMapML"/>
+            <command name="xrGetExportedLocalizationMapDataML"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

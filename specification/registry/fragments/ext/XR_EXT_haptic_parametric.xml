@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_HAPTIC_PARAMETRIC_MAX_POINTS_TRANSIENTS_EXT</name> 500</type>
+        <type category="define">
+#define <name>XR_HAPTIC_PARAMETRIC_VIBRATION_EXTEND_DURATION_EXT</name> 50000000</type>
+        <type category="define">
+#define <name>XR_HAPTIC_PARAMETRIC_FREQUENCY_MIN_HZ_EXT</name> 1</type>
+        <type category="define">
+#define <name>XR_HAPTIC_PARAMETRIC_FREQUENCY_MAX_HZ_EXT</name> 1000</type>
+
+        <type name="XrHapticParametricStreamFrameTypeEXT" category="enum"/>
+
+        <type category="struct" name="XrHapticParametricPropertiesEXT">
+            <member values="XR_TYPE_HAPTIC_PARAMETRIC_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*      <name>next</name></member>
+            <member><type>XrDuration</type> <name>idealFrameSubmissionRate</name></member>
+            <member><type>XrDuration</type> <name>minimumFirstFrameDuration</name></member>
+            <member><type>float</type>      <name>minFrequencyHz</name></member>
+            <member><type>float</type>      <name>maxFrequencyHz</name></member>
+        </type>
+
+        <type category="struct" name="XrHapticParametricPointEXT">
+            <member><type>XrDuration</type> <name>time</name></member>
+            <member><type>float</type>      <name>value</name></member>
+        </type>
+
+        <type category="struct" name="XrHapticParametricTransientEXT">
+            <member><type>XrDuration</type> <name>time</name></member>
+            <member><type>float</type>      <name>amplitude</name></member>
+            <member><type>float</type>      <name>frequency</name></member>
+        </type>
+
+        <type category="struct" name="XrHapticParametricVibrationEXT" parentstruct="XrHapticBaseHeader">
+            <member values="XR_TYPE_HAPTIC_PARAMETRIC_VIBRATION_EXT"><type>XrStructureType</type>            <name>type</name></member>
+            <member>const <type>void</type>*                                                                 <name>next</name></member>
+
+            <member><type>uint32_t</type>                                                                    <name>amplitudePointCount</name></member>
+            <member len="amplitudePointCount">const <type>XrHapticParametricPointEXT</type>*                 <name>amplitudePoints</name></member>
+
+            <member optional="true"><type>uint32_t</type>                                                    <name>frequencyPointCount</name></member>
+            <member optional="true" len="frequencyPointCount">const <type>XrHapticParametricPointEXT</type>* <name>frequencyPoints</name></member>
+
+            <member optional="true"><type>uint32_t</type>                                                    <name>transientCount</name></member>
+            <member optional="true" len="transientCount">const <type>XrHapticParametricTransientEXT</type>*  <name>transients</name></member>
+
+            <member><type>float</type>                                                                       <name>minFrequencyHz</name></member>
+            <member><type>float</type>                                                                       <name>maxFrequencyHz</name></member>
+
+            <member><type>XrHapticParametricStreamFrameTypeEXT</type>                                        <name>streamFrameType</name></member>
+        </type>
+
+        <type category="struct" name="XrSystemHapticParametricPropertiesEXT" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_HAPTIC_PARAMETRIC_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsParametricHaptics</name></member>
+        </type>
+    </types>
+
+    <enums name="XrHapticParametricStreamFrameTypeEXT" type="enum">
+        <enum value="0"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_NONE_EXT"/>
+        <enum value="1"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_FIRST_FRAME_EXT"/>
+        <enum value="2"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_INTERMEDIATE_FRAME_EXT"/>
+        <enum value="3"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_LAST_FRAME_EXT"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_ACTIONSET_NOT_ATTACHED,XR_ERROR_ACTION_TYPE_MISMATCH,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PATH_INVALID,XR_ERROR_PATH_UNSUPPORTED,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrHapticParametricGetPropertiesEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrHapticActionInfo</type>* <name>hapticActionInfo</name></param>
+            <param><type>XrHapticParametricPropertiesEXT</type>* <name>parametricProperties</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_haptic_parametric" number="776" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                    name="XR_EXT_haptic_parametric_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_haptic_parametric&quot;" name="XR_EXT_HAPTIC_PARAMETRIC_EXTENSION_NAME"/>
+
+            <type name="XR_HAPTIC_PARAMETRIC_MAX_POINTS_TRANSIENTS_EXT"/>
+            <type name="XR_HAPTIC_PARAMETRIC_VIBRATION_EXTEND_DURATION_EXT"/>
+            <type name="XR_HAPTIC_PARAMETRIC_FREQUENCY_MIN_HZ_EXT"/>
+            <type name="XR_HAPTIC_PARAMETRIC_FREQUENCY_MAX_HZ_EXT"/>
+            <type name="XrHapticParametricPropertiesEXT"/>
+            <type name="XrHapticParametricPointEXT"/>
+            <type name="XrHapticParametricTransientEXT"/>
+            <type name="XrHapticParametricVibrationEXT"/>
+            <type name="XrHapticParametricStreamFrameTypeEXT"/>
+            <type name="XrSystemHapticParametricPropertiesEXT"/>
+
+            <command name="xrHapticParametricGetPropertiesEXT"/>
+
+            <extend type="command" name="xrApplyHapticFeedback" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_HAPTIC_PARAMETRIC_VIBRATION_EXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_HAPTIC_PARAMETRIC_PROPERTIES_EXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SYSTEM_HAPTIC_PARAMETRIC_PROPERTIES_EXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

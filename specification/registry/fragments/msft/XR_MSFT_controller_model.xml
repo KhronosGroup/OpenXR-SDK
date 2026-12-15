@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_NULL_CONTROLLER_MODEL_KEY_MSFT</name> 0</type>
+
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrControllerModelKeyMSFT</name>)</type>
+
+        <type category="struct" name="XrControllerModelKeyStateMSFT">
+            <member values="XR_TYPE_CONTROLLER_MODEL_KEY_STATE_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></member>
+        </type>
+        <type category="struct" name="XrControllerModelNodePropertiesMSFT">
+            <member values="XR_TYPE_CONTROLLER_MODEL_NODE_PROPERTIES_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>* <name>next</name></member>
+            <member><type>char</type>  <name>parentNodeName</name>[<enum>XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT</enum>]</member>
+            <member><type>char</type>  <name>nodeName</name>[<enum>XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT</enum>]</member>
+        </type>
+        <type category="struct" name="XrControllerModelPropertiesMSFT">
+            <member values="XR_TYPE_CONTROLLER_MODEL_PROPERTIES_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                        <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>nodeCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>nodeCountOutput</name></member>
+            <member optional="true" len="nodeCapacityInput"><type>XrControllerModelNodePropertiesMSFT</type>* <name>nodeProperties</name></member>
+        </type>
+        <type category="struct" name="XrControllerModelNodeStateMSFT">
+            <member values="XR_TYPE_CONTROLLER_MODEL_NODE_STATE_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*   <name>next</name></member>
+            <member><type>XrPosef</type> <name>nodePose</name></member>
+        </type>
+        <type category="struct" name="XrControllerModelStateMSFT">
+            <member values="XR_TYPE_CONTROLLER_MODEL_STATE_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                   <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                <name>nodeCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                <name>nodeCountOutput</name></member>
+            <member optional="true" len="nodeCapacityInput"><type>XrControllerModelNodeStateMSFT</type>* <name>nodeStates</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PATH_INVALID,XR_ERROR_PATH_UNSUPPORTED,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetControllerModelKeyMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPath</type> <name>topLevelUserPath</name></param>
+            <param><type>XrControllerModelKeyStateMSFT</type>* <name>controllerModelKeyState</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLoadControllerModelMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></param>
+            <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>bufferCountOutput</name></param>
+            <param optional="true" len="bufferCapacityInput"><type>uint8_t</type>* <name>buffer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetControllerModelPropertiesMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></param>
+            <param><type>XrControllerModelPropertiesMSFT</type>* <name>properties</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetControllerModelStateMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></param>
+            <param><type>XrControllerModelStateMSFT</type>* <name>state</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_controller_model" number="56" type="instance" supported="openxr" obsoletedby="XR_EXT_interaction_render_model">
+        <require>
+            <enum value="2"                                    name="XR_MSFT_controller_model_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_controller_model&quot;" name="XR_MSFT_CONTROLLER_MODEL_EXTENSION_NAME"/>
+
+            <type name="XrControllerModelKeyStateMSFT"/>
+            <type name="XrControllerModelNodePropertiesMSFT"/>
+            <type name="XrControllerModelPropertiesMSFT"/>
+            <type name="XrControllerModelNodeStateMSFT"/>
+            <type name="XrControllerModelStateMSFT"/>
+            <type name="XrControllerModelKeyMSFT"/>
+            <type name="XR_NULL_CONTROLLER_MODEL_KEY_MSFT"/>
+
+            <command name="xrGetControllerModelKeyMSFT"/>
+            <command name="xrLoadControllerModelMSFT"/>
+            <command name="xrGetControllerModelPropertiesMSFT"/>
+            <command name="xrGetControllerModelStateMSFT"/>
+
+            <enum value="64"                                   name="XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT"/>
+
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_CONTROLLER_MODEL_KEY_STATE_MSFT"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_CONTROLLER_MODEL_NODE_PROPERTIES_MSFT"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_CONTROLLER_MODEL_PROPERTIES_MSFT"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_CONTROLLER_MODEL_NODE_STATE_MSFT"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_CONTROLLER_MODEL_STATE_MSFT"/>
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT"    comment="The controller model key is invalid."/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

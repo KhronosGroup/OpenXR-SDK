@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrSpatialAnchorsStorageML</name>)</type>
+
+        <type category="struct" name="XrSpatialAnchorsCreateStorageInfoML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_CREATE_STORAGE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsQueryInfoBaseHeaderML">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsQueryInfoRadiusML" parentstruct="XrSpatialAnchorsQueryInfoBaseHeaderML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_QUERY_INFO_RADIUS_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrVector3f</type>  <name>center</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>float</type>       <name>radius</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsQueryCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_QUERY_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member optional="true"><type>XrResult</type>                           <name>futureResult</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>uuidCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>uuidCountOutput</name></member>
+            <member optional="true" len="uuidCapacityInput"><type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsCreateInfoFromUuidsML" parentstruct="XrSpatialAnchorsCreateInfoBaseHeaderML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_CREATE_INFO_FROM_UUIDS_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>XrSpatialAnchorsStorageML</type>        <name>storage</name></member>
+            <member><type>uint32_t</type>                         <name>uuidCount</name></member>
+            <member len="uuidCount">const <type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsPublishInfoML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>uint32_t</type>                         <name>anchorCount</name></member>
+            <member len="anchorCount">const <type>XrSpace</type>* <name>anchors</name></member>
+            <member><type>uint64_t</type>                         <name>expiration</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsPublishCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                      <name>next</name></member>
+            <member><type>XrResult</type>                   <name>futureResult</name></member>
+            <member><type>uint32_t</type>                   <name>uuidCount</name></member>
+            <member len="uuidCount"><type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsDeleteInfoML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_DELETE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>uint32_t</type>                         <name>uuidCount</name></member>
+            <member len="uuidCount">const <type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsDeleteCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_DELETE_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrResult</type> <name>futureResult</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsUpdateExpirationInfoML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>uint32_t</type>                         <name>uuidCount</name></member>
+            <member len="uuidCount">const <type>XrUuidEXT</type>* <name>uuids</name></member>
+            <member><type>uint64_t</type>                         <name>expiration</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsUpdateExpirationCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrResult</type> <name>futureResult</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorCompletionResultML">
+            <member><type>XrUuidEXT</type> <name>uuid</name></member>
+            <member><type>XrResult</type>  <name>result</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsPublishCompletionDetailsML" structextends="XrSpatialAnchorsPublishCompletionML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_COMPLETION_DETAILS_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                <name>next</name></member>
+            <member><type>uint32_t</type>                                             <name>resultCount</name></member>
+            <member len="resultCount"><type>XrSpatialAnchorCompletionResultML</type>* <name>results</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsDeleteCompletionDetailsML" structextends="XrSpatialAnchorsDeleteCompletionML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_DELETE_COMPLETION_DETAILS_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                <name>next</name></member>
+            <member><type>uint32_t</type>                                             <name>resultCount</name></member>
+            <member len="resultCount"><type>XrSpatialAnchorCompletionResultML</type>* <name>results</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsUpdateExpirationCompletionDetailsML" structextends="XrSpatialAnchorsUpdateExpirationCompletionML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_COMPLETION_DETAILS_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                <name>next</name></member>
+            <member><type>uint32_t</type>                                             <name>resultCount</name></member>
+            <member len="resultCount"><type>XrSpatialAnchorCompletionResultML</type>* <name>results</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_ANCHORS_PERMISSION_DENIED_ML,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorsStorageML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpatialAnchorsCreateStorageInfoML</type>* <name>createInfo</name></param>
+            <param><type>XrSpatialAnchorsStorageML</type>* <name>storage</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySpatialAnchorsStorageML</name></proto>
+            <param externsync="true_with_children"><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_ANCHORS_SPACE_NOT_LOCATABLE_ML,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQuerySpatialAnchorsAsyncML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param>const <type>XrSpatialAnchorsQueryInfoBaseHeaderML</type>* <name>queryInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQuerySpatialAnchorsCompleteML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSpatialAnchorsQueryCompletionML</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPublishSpatialAnchorsAsyncML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param>const <type>XrSpatialAnchorsPublishInfoML</type>* <name>publishInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPublishSpatialAnchorsCompleteML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSpatialAnchorsPublishCompletionML</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrDeleteSpatialAnchorsAsyncML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param>const <type>XrSpatialAnchorsDeleteInfoML</type>* <name>deleteInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrDeleteSpatialAnchorsCompleteML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSpatialAnchorsDeleteCompletionML</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUpdateSpatialAnchorsExpirationAsyncML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param>const <type>XrSpatialAnchorsUpdateExpirationInfoML</type>* <name>updateInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUpdateSpatialAnchorsExpirationCompleteML</name></proto>
+            <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSpatialAnchorsUpdateExpirationCompletionML</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_spatial_anchors_storage" number="142" type="instance" depends="XR_EXT_future+XR_ML_spatial_anchors" supported="openxr">
+        <require>
+            <enum value="1"                                         name="XR_ML_spatial_anchors_storage_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_spatial_anchors_storage&quot;" name="XR_ML_SPATIAL_ANCHORS_STORAGE_EXTENSION_NAME"/>
+
+            <enum offset="0"          extends="XrObjectType"        name="XR_OBJECT_TYPE_SPATIAL_ANCHORS_STORAGE_ML"                       comment="XrSpatialAnchorsStorageML"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"            name="XR_ERROR_SPATIAL_ANCHORS_ANCHOR_NOT_FOUND_ML"                    comment="The anchor references was not found."/>
+
+            <enum offset="0"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_CREATE_STORAGE_INFO_ML"/>
+            <enum offset="1"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_QUERY_INFO_RADIUS_ML"/>
+            <enum offset="2"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_QUERY_COMPLETION_ML"/>
+            <enum offset="3"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_CREATE_INFO_FROM_UUIDS_ML"/>
+            <enum offset="4"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_INFO_ML"/>
+            <enum offset="5"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_COMPLETION_ML"/>
+            <enum offset="6"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_DELETE_INFO_ML"/>
+            <enum offset="7"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_DELETE_COMPLETION_ML"/>
+            <enum offset="8"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_INFO_ML"/>
+            <enum offset="9"          extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_COMPLETION_ML"/>
+            <enum offset="10"         extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_PUBLISH_COMPLETION_DETAILS_ML"/>
+            <enum offset="11"         extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_DELETE_COMPLETION_DETAILS_ML"/>
+            <enum offset="12"         extends="XrStructureType"     name="XR_TYPE_SPATIAL_ANCHORS_UPDATE_EXPIRATION_COMPLETION_DETAILS_ML"/>
+
+            <type name="XrSpatialAnchorsStorageML"/>
+            <type name="XrSpatialAnchorsCreateStorageInfoML"/>
+            <type name="XrSpatialAnchorsQueryInfoBaseHeaderML"/>
+            <type name="XrSpatialAnchorsQueryInfoRadiusML"/>
+            <type name="XrSpatialAnchorsQueryCompletionML"/>
+            <type name="XrSpatialAnchorsCreateInfoFromUuidsML"/>
+            <type name="XrSpatialAnchorsPublishInfoML"/>
+            <type name="XrSpatialAnchorsPublishCompletionML"/>
+            <type name="XrSpatialAnchorsDeleteInfoML"/>
+            <type name="XrSpatialAnchorsDeleteCompletionML"/>
+            <type name="XrSpatialAnchorsUpdateExpirationInfoML"/>
+            <type name="XrSpatialAnchorsUpdateExpirationCompletionML"/>
+            <type name="XrSpatialAnchorsPublishCompletionDetailsML"/>
+            <type name="XrSpatialAnchorsDeleteCompletionDetailsML"/>
+            <type name="XrSpatialAnchorsUpdateExpirationCompletionDetailsML"/>
+            <type name="XrSpatialAnchorCompletionResultML"/>
+
+            <command name="xrCreateSpatialAnchorsStorageML"/>
+            <command name="xrDestroySpatialAnchorsStorageML"/>
+            <command name="xrQuerySpatialAnchorsAsyncML"/>
+            <command name="xrQuerySpatialAnchorsCompleteML"/>
+            <command name="xrPublishSpatialAnchorsAsyncML"/>
+            <command name="xrPublishSpatialAnchorsCompleteML"/>
+            <command name="xrDeleteSpatialAnchorsAsyncML"/>
+            <command name="xrDeleteSpatialAnchorsCompleteML"/>
+            <command name="xrUpdateSpatialAnchorsExpirationAsyncML"/>
+            <command name="xrUpdateSpatialAnchorsExpirationCompleteML"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_ANDROID_unbounded_reference_space" number="468" type="instance" supported="openxr" deprecatedby="XR_EXT_stationary_reference_space">
+        <require>
+            <enum value="1"                                                name="XR_ANDROID_unbounded_reference_space_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_unbounded_reference_space&quot;" name="XR_ANDROID_UNBOUNDED_REFERENCE_SPACE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrReferenceSpaceType"                name="XR_REFERENCE_SPACE_TYPE_UNBOUNDED_ANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

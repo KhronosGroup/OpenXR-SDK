@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_BODY_JOINT_COUNT_BD</name> 24</type>
+        <type category="define">
+#define <name>XR_BODY_JOINT_WITHOUT_ARM_COUNT_BD</name> 16</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrBodyTrackerBD</name>)</type>
+
+        <type name="XrBodyJointBD" category="enum"/>
+        <type name="XrBodyJointSetBD" category="enum"/>
+
+        <type category="struct" name="XrSystemBodyTrackingPropertiesBD" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsBodyTracking</name></member>
+        </type>
+        <type category="struct" name="XrBodyTrackerCreateInfoBD">
+            <member values="XR_TYPE_BODY_TRACKER_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>XrBodyJointSetBD</type> <name>jointSet</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointsLocateInfoBD">
+            <member values="XR_TYPE_BODY_JOINTS_LOCATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationBD">
+            <member optional="true"><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>                              <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationsBD">
+            <member values="XR_TYPE_BODY_JOINT_LOCATIONS_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                           <name>next</name></member>
+            <member><type>XrBool32</type>                                        <name>allJointPosesTracked</name></member>
+            <member><type>uint32_t</type>                                        <name>jointLocationCount</name></member>
+            <member len="jointLocationCount"><type>XrBodyJointLocationBD</type>* <name>jointLocations</name></member>
+        </type>
+    </types>
+
+    <enums name="XrBodyJointBD" type="enum">
+        <enum value="0"    name="XR_BODY_JOINT_PELVIS_BD"/>
+        <enum value="1"    name="XR_BODY_JOINT_LEFT_HIP_BD"/>
+        <enum value="2"    name="XR_BODY_JOINT_RIGHT_HIP_BD"/>
+        <enum value="3"    name="XR_BODY_JOINT_SPINE1_BD"/>
+        <enum value="4"    name="XR_BODY_JOINT_LEFT_KNEE_BD"/>
+        <enum value="5"    name="XR_BODY_JOINT_RIGHT_KNEE_BD"/>
+        <enum value="6"    name="XR_BODY_JOINT_SPINE2_BD"/>
+        <enum value="7"    name="XR_BODY_JOINT_LEFT_ANKLE_BD"/>
+        <enum value="8"    name="XR_BODY_JOINT_RIGHT_ANKLE_BD"/>
+        <enum value="9"    name="XR_BODY_JOINT_SPINE3_BD"/>
+        <enum value="10"   name="XR_BODY_JOINT_LEFT_FOOT_BD"/>
+        <enum value="11"   name="XR_BODY_JOINT_RIGHT_FOOT_BD"/>
+        <enum value="12"   name="XR_BODY_JOINT_NECK_BD"/>
+        <enum value="13"   name="XR_BODY_JOINT_LEFT_COLLAR_BD"/>
+        <enum value="14"   name="XR_BODY_JOINT_RIGHT_COLLAR_BD"/>
+        <enum value="15"   name="XR_BODY_JOINT_HEAD_BD"/>
+        <enum value="16"   name="XR_BODY_JOINT_LEFT_SHOULDER_BD"/>
+        <enum value="17"   name="XR_BODY_JOINT_RIGHT_SHOULDER_BD"/>
+        <enum value="18"   name="XR_BODY_JOINT_LEFT_ELBOW_BD"/>
+        <enum value="19"   name="XR_BODY_JOINT_RIGHT_ELBOW_BD"/>
+        <enum value="20"   name="XR_BODY_JOINT_LEFT_WRIST_BD"/>
+        <enum value="21"   name="XR_BODY_JOINT_RIGHT_WRIST_BD"/>
+        <enum value="22"   name="XR_BODY_JOINT_LEFT_HAND_BD"/>
+        <enum value="23"   name="XR_BODY_JOINT_RIGHT_HAND_BD"/>
+    </enums>
+
+    <enums name="XrBodyJointSetBD" type="enum" comment="Describes the set of body joints to track when creating an slink:XrBodyTrackerBD.">
+        <enum value="1"   name="XR_BODY_JOINT_SET_BODY_WITHOUT_ARM_BD" comment="Contains joints in elink:XrBodyJointBD in the range ename:XR_BODY_JOINT_PELVIS_BD through ename:XR_BODY_JOINT_HEAD_BD inclusive, a total of dlink:XR_BODY_JOINT_WITHOUT_ARM_COUNT_BD joints."/>
+        <enum value="2"   name="XR_BODY_JOINT_SET_FULL_BODY_JOINTS_BD" comment="Contains joints in elink:XrBodyJointBD in the range ename:XR_BODY_JOINT_PELVIS_BD through ename:XR_BODY_JOINT_RIGHT_HAND_BD inclusive, a total of dlink:XR_BODY_JOINT_COUNT_BD joints."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateBodyTrackerBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrBodyTrackerCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrBodyTrackerBD</type>* <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyBodyTrackerBD</name></proto>
+            <param externsync="true_with_children"><type>XrBodyTrackerBD</type> <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateBodyJointsBD</name></proto>
+            <param><type>XrBodyTrackerBD</type> <name>bodyTracker</name></param>
+            <param>const <type>XrBodyJointsLocateInfoBD</type>* <name>locateInfo</name></param>
+            <param><type>XrBodyJointLocationsBD</type>* <name>locations</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_body_tracking" number="386" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                               name="XR_BD_body_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_body_tracking&quot;" name="XR_BD_BODY_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrObjectType"       name="XR_OBJECT_TYPE_BODY_TRACKER_BD"     comment="XrBodyTrackerBD"/>
+            <type name="XrBodyTrackerBD"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_BODY_TRACKER_CREATE_INFO_BD"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_BODY_JOINTS_LOCATE_INFO_BD"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_BODY_JOINT_LOCATIONS_BD"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_BD"/>
+
+            <type name="XrBodyJointBD"/>
+            <type name="XrBodyJointSetBD"/>
+
+            <type name="XrSystemBodyTrackingPropertiesBD"/>
+            <type name="XrBodyTrackerCreateInfoBD"/>
+            <type name="XrBodyJointsLocateInfoBD"/>
+            <type name="XrBodyJointLocationsBD"/>
+            <type name="XrBodyJointLocationBD"/>
+            <type name="XR_BODY_JOINT_COUNT_BD"/>
+            <type name="XR_BODY_JOINT_WITHOUT_ARM_COUNT_BD"/>
+
+
+            <command name="xrCreateBodyTrackerBD"/>
+            <command name="xrDestroyBodyTrackerBD"/>
+            <command name="xrLocateBodyJointsBD"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

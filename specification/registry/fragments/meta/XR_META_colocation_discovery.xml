@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemColocationDiscoveryPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_COLOCATION_DISCOVERY_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsColocationDiscovery</name></member>
+        </type>
+        <type category="struct" name="XrColocationAdvertisementStartInfoMETA">
+            <member values="XR_TYPE_COLOCATION_ADVERTISEMENT_START_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*               <name>next</name></member>
+            <member><type>uint32_t</type>                  <name>bufferSize</name></member>
+            <member len="bufferSize"><type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+        <type category="struct" name="XrColocationAdvertisementStopInfoMETA">
+            <member values="XR_TYPE_COLOCATION_ADVERTISEMENT_STOP_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrColocationDiscoveryStartInfoMETA">
+            <member values="XR_TYPE_COLOCATION_DISCOVERY_START_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrColocationDiscoveryStopInfoMETA">
+            <member values="XR_TYPE_COLOCATION_DISCOVERY_STOP_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrEventDataStartColocationAdvertisementCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_START_COLOCATION_ADVERTISEMENT_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>advertisementRequestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+            <member><type>XrUuid</type>             <name>advertisementUuid</name></member>
+        </type>
+        <type category="struct" name="XrEventDataColocationAdvertisementCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_COLOCATION_ADVERTISEMENT_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>advertisementRequestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+        <type category="struct" name="XrEventDataStopColocationAdvertisementCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_STOP_COLOCATION_ADVERTISEMENT_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+        <type category="struct" name="XrEventDataStartColocationDiscoveryCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_START_COLOCATION_DISCOVERY_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>discoveryRequestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+        <type category="struct" name="XrEventDataColocationDiscoveryResultMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_COLOCATION_DISCOVERY_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type>       <name>discoveryRequestId</name></member>
+            <member><type>XrUuid</type>                   <name>advertisementUuid</name></member>
+            <member><type>uint32_t</type>                 <name>bufferSize</name></member>
+            <member len="bufferSize"><type>uint8_t</type> <name>buffer</name>[<enum>XR_MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META</enum>]</member>
+        </type>
+        <type category="struct" name="XrEventDataColocationDiscoveryCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_COLOCATION_DISCOVERY_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>discoveryRequestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+        <type category="struct" name="XrEventDataStopColocationDiscoveryCompleteMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_STOP_COLOCATION_DISCOVERY_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_EXTENSION_NOT_PRESENT,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_RUNTIME_UNAVAILABLE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStartColocationDiscoveryMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColocationDiscoveryStartInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>discoveryRequestId</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_EXTENSION_NOT_PRESENT,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_RUNTIME_UNAVAILABLE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStopColocationDiscoveryMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColocationDiscoveryStopInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_EXTENSION_NOT_PRESENT,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_RUNTIME_UNAVAILABLE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStartColocationAdvertisementMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColocationAdvertisementStartInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>advertisementRequestId</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_EXTENSION_NOT_PRESENT,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_RUNTIME_UNAVAILABLE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStopColocationAdvertisementMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColocationAdvertisementStopInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_colocation_discovery" number="572" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                        name="XR_META_colocation_discovery_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_colocation_discovery&quot;" name="XR_META_COLOCATION_DISCOVERY_EXTENSION_NAME"/>
+
+            <enum value="1024"                                     name="XR_MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META"/>
+
+            <enum offset="1"  dir="-" extends="XrResult"           name="XR_ERROR_COLOCATION_DISCOVERY_NETWORK_FAILED_META"               comment="The network request failed."/>
+            <enum offset="2"  dir="-" extends="XrResult"           name="XR_ERROR_COLOCATION_DISCOVERY_NO_DISCOVERY_METHOD_META"          comment="The runtime does not have any methods available to perform discovery."/>
+            <enum offset="3"          extends="XrResult"           name="XR_COLOCATION_DISCOVERY_ALREADY_ADVERTISING_META"                comment="Colocation advertisement has already been enabled"/>
+            <enum offset="4"          extends="XrResult"           name="XR_COLOCATION_DISCOVERY_ALREADY_DISCOVERING_META"                comment="Colocation discovery has already been enabled"/>
+
+            <enum offset="10"         extends="XrStructureType"    name="XR_TYPE_COLOCATION_DISCOVERY_START_INFO_META"/>
+            <enum offset="11"         extends="XrStructureType"    name="XR_TYPE_COLOCATION_DISCOVERY_STOP_INFO_META"/>
+            <enum offset="12"         extends="XrStructureType"    name="XR_TYPE_COLOCATION_ADVERTISEMENT_START_INFO_META"/>
+            <enum offset="13"         extends="XrStructureType"    name="XR_TYPE_COLOCATION_ADVERTISEMENT_STOP_INFO_META"/>
+            <enum offset="20"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_START_COLOCATION_ADVERTISEMENT_COMPLETE_META"/>
+            <enum offset="21"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_STOP_COLOCATION_ADVERTISEMENT_COMPLETE_META"/>
+            <enum offset="22"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_COLOCATION_ADVERTISEMENT_COMPLETE_META"/>
+            <enum offset="23"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_START_COLOCATION_DISCOVERY_COMPLETE_META"/>
+            <enum offset="24"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_COLOCATION_DISCOVERY_RESULT_META"/>
+            <enum offset="25"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_COLOCATION_DISCOVERY_COMPLETE_META"/>
+            <enum offset="26"         extends="XrStructureType"    name="XR_TYPE_EVENT_DATA_STOP_COLOCATION_DISCOVERY_COMPLETE_META"/>
+            <enum offset="30"         extends="XrStructureType"    name="XR_TYPE_SYSTEM_COLOCATION_DISCOVERY_PROPERTIES_META"/>
+
+            <type name="XrColocationDiscoveryStartInfoMETA"/>
+            <type name="XrColocationDiscoveryStopInfoMETA"/>
+            <type name="XrColocationAdvertisementStartInfoMETA"/>
+            <type name="XrColocationAdvertisementStopInfoMETA"/>
+
+            <type name="XrEventDataStartColocationAdvertisementCompleteMETA"/>
+            <type name="XrEventDataStopColocationAdvertisementCompleteMETA"/>
+            <type name="XrEventDataColocationAdvertisementCompleteMETA"/>
+            <type name="XrEventDataStartColocationDiscoveryCompleteMETA"/>
+            <type name="XrEventDataColocationDiscoveryResultMETA"/>
+            <type name="XrEventDataColocationDiscoveryCompleteMETA"/>
+            <type name="XrEventDataStopColocationDiscoveryCompleteMETA"/>
+
+            <type name="XrSystemColocationDiscoveryPropertiesMETA"/>
+
+            <command name="xrStartColocationDiscoveryMETA"/>
+            <command name="xrStopColocationDiscoveryMETA"/>
+            <command name="xrStartColocationAdvertisementMETA"/>
+            <command name="xrStopColocationAdvertisementMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

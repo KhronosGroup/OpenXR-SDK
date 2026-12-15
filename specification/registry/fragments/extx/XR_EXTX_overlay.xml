@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrOverlayMainSessionFlagBitsEXTX"   category="bitmask">typedef <type>XrFlags64</type> <name>XrOverlayMainSessionFlagsEXTX</name>;</type>
+        <type bitvalues="XrOverlaySessionCreateFlagBitsEXTX" category="bitmask">typedef <type>XrFlags64</type> <name>XrOverlaySessionCreateFlagsEXTX</name>;</type>
+
+        <type name="XrOverlayMainSessionFlagBitsEXTX" category="enum"/>
+        <type name="XrOverlaySessionCreateFlagBitsEXTX" category="enum"/>
+
+        <type category="struct" name="XrSessionCreateInfoOverlayEXTX" structextends="XrSessionCreateInfo">
+            <member values="XR_TYPE_SESSION_CREATE_INFO_OVERLAY_EXTX"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                      <name>next</name></member>
+            <member optional="true"><type>XrOverlaySessionCreateFlagsEXTX</type>                  <name>createFlags</name></member>
+            <member><type>uint32_t</type>                                                         <name>sessionLayersPlacement</name></member>
+        </type>
+        <type category="struct" name="XrEventDataMainSessionVisibilityChangedEXTX" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_MAIN_SESSION_VISIBILITY_CHANGED_EXTX"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                   <name>next</name></member>
+            <member><type>XrBool32</type>                      <name>visible</name></member>
+            <member><type>XrOverlayMainSessionFlagsEXTX</type> <name>flags</name></member>
+        </type>
+    </types>
+
+    <enums name="XrOverlayMainSessionFlagBitsEXTX" type="bitmask">
+        <enum bitpos="0" name="XR_OVERLAY_MAIN_SESSION_ENABLED_COMPOSITION_LAYER_INFO_DEPTH_BIT_EXTX" comment="Indicates the main session enabled `XR_KHR_composition_layer_depth`"/>
+    </enums>
+
+    <enums name="XrOverlaySessionCreateFlagBitsEXTX" type="bitmask">
+    </enums>
+
+    <extensions>
+    <extension name="XR_EXTX_overlay" number="34" type="instance" provisional="true" supported="openxr">
+        <require>
+            <enum value="5"                            name="XR_EXTX_overlay_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXTX_overlay&quot;"  name="XR_EXTX_OVERLAY_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SESSION_CREATE_INFO_OVERLAY_EXTX"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_MAIN_SESSION_VISIBILITY_CHANGED_EXTX"/>
+            <type name="XrSessionCreateInfoOverlayEXTX"/>
+            <type name="XrEventDataMainSessionVisibilityChangedEXTX"/>
+            <type name="XrOverlayMainSessionFlagsEXTX"/>
+            <type name="XrOverlayMainSessionFlagBitsEXTX"/>
+            <type name="XrOverlaySessionCreateFlagsEXTX"/>
+            <type name="XrOverlaySessionCreateFlagBitsEXTX"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

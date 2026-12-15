@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemSpatialScenePropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_SCENE_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialScene</name></member>
+        </type>
+
+        <type category="struct" name="XrSceneCaptureInfoBD">
+            <member values="XR_TYPE_SCENE_CAPTURE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCaptureSceneAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSceneCaptureInfoBD</type>* <name>info</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCaptureSceneCompleteBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrFutureCompletionEXT</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_spatial_scene" number="393" depends="XR_BD_spatial_sensing" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                              name="XR_BD_spatial_scene_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_scene&quot;"                name="XR_BD_SPATIAL_SCENE_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrStructureType"           name="XR_TYPE_SYSTEM_SPATIAL_SCENE_PROPERTIES_BD"/>
+            <enum offset="1"         extends="XrStructureType"           name="XR_TYPE_SCENE_CAPTURE_INFO_BD"/>
+
+            <enum offset="0"         extends="XrSenseDataProviderTypeBD" name="XR_SENSE_DATA_PROVIDER_TYPE_SCENE_BD"       comment="Access spatial scene capture data."/>
+
+            <enum offset="0" dir="-" extends="XrResult"                  name="XR_ERROR_SCENE_CAPTURE_FAILURE_BD"          comment="The scene capture is failed, for example exiting abnormally."/>
+
+            <type name="XrSystemSpatialScenePropertiesBD"/>
+            <type name="XrSceneCaptureInfoBD"/>
+
+            <command name="xrCaptureSceneAsyncBD"/>
+            <command name="xrCaptureSceneCompleteBD"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

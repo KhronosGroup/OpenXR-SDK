@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrFaceTrackingVisemeMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemFaceTrackingVisemesPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_FACE_TRACKING_VISEMES_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsVisemes</name></member>
+        </type>
+        <type category="struct" name="XrFaceTrackingVisemesMETA" structextends="XrFaceExpressionWeights2FB">
+            <member values="XR_TYPE_FACE_TRACKING_VISEMES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>isValid</name></member>
+            <member><type>float</type>       <name>visemes</name>[<enum>XR_FACE_TRACKING_VISEME_COUNT_META</enum>]</member>
+        </type>
+    </types>
+
+    <enums name="XrFaceTrackingVisemeMETA" type="enum">
+        <enum value="0"    name="XR_FACE_TRACKING_VISEME_SIL_META"/>
+        <enum value="1"    name="XR_FACE_TRACKING_VISEME_PP_META"/>
+        <enum value="2"    name="XR_FACE_TRACKING_VISEME_FF_META"/>
+        <enum value="3"    name="XR_FACE_TRACKING_VISEME_TH_META"/>
+        <enum value="4"    name="XR_FACE_TRACKING_VISEME_DD_META"/>
+        <enum value="5"    name="XR_FACE_TRACKING_VISEME_KK_META"/>
+        <enum value="6"    name="XR_FACE_TRACKING_VISEME_CH_META"/>
+        <enum value="7"    name="XR_FACE_TRACKING_VISEME_SS_META"/>
+        <enum value="8"    name="XR_FACE_TRACKING_VISEME_NN_META"/>
+        <enum value="9"    name="XR_FACE_TRACKING_VISEME_RR_META"/>
+        <enum value="10"   name="XR_FACE_TRACKING_VISEME_AA_META"/>
+        <enum value="11"   name="XR_FACE_TRACKING_VISEME_E_META"/>
+        <enum value="12"   name="XR_FACE_TRACKING_VISEME_IH_META"/>
+        <enum value="13"   name="XR_FACE_TRACKING_VISEME_OH_META"/>
+        <enum value="14"   name="XR_FACE_TRACKING_VISEME_OU_META"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_META_face_tracking_visemes" number="542" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_FB_face_tracking2">
+        <require>
+            <enum value="1"                                         name="XR_META_face_tracking_visemes_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_face_tracking_visemes&quot;" name="XR_META_FACE_TRACKING_VISEMES_EXTENSION_NAME"/>
+
+            <type name="XrFaceTrackingVisemeMETA"/>
+
+            <enum value="15"                           name="XR_FACE_TRACKING_VISEME_COUNT_META"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_FACE_TRACKING_VISEMES_META"/>
+            <type name="XrFaceTrackingVisemesMETA"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SYSTEM_FACE_TRACKING_VISEMES_PROPERTIES_META"/>
+            <type name="XrSystemFaceTrackingVisemesPropertiesMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

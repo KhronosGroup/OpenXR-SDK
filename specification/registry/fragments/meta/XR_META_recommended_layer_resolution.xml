@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrRecommendedLayerResolutionMETA" returnedonly="true">
+            <member values="XR_TYPE_RECOMMENDED_LAYER_RESOLUTION_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*       <name>next</name></member>
+            <member><type>XrExtent2Di</type> <name>recommendedImageDimensions</name></member>
+            <member><type>XrBool32</type>    <name>isValid</name></member>
+        </type>
+
+        <type category="struct" name="XrRecommendedLayerResolutionGetInfoMETA">
+            <member values="XR_TYPE_RECOMMENDED_LAYER_RESOLUTION_GET_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                         <name>next</name></member>
+            <member>const <type>XrCompositionLayerBaseHeader</type>* <name>layer</name></member>
+            <member><type>XrTime</type>                              <name>predictedDisplayTime</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LAYER_INVALID,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetRecommendedLayerResolutionMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrRecommendedLayerResolutionGetInfoMETA</type>* <name>info</name></param>
+            <param><type>XrRecommendedLayerResolutionMETA</type>* <name>resolution</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_recommended_layer_resolution" number="255" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                name="XR_META_recommended_layer_resolution_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_recommended_layer_resolution&quot;" name="XR_META_RECOMMENDED_LAYER_RESOLUTION_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"                     name="XR_TYPE_RECOMMENDED_LAYER_RESOLUTION_META"/>
+            <enum offset="1" extends="XrStructureType"                     name="XR_TYPE_RECOMMENDED_LAYER_RESOLUTION_GET_INFO_META"/>
+
+            <type name="XrRecommendedLayerResolutionMETA"/>
+            <type name="XrRecommendedLayerResolutionGetInfoMETA"/>
+
+            <command name="xrGetRecommendedLayerResolutionMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

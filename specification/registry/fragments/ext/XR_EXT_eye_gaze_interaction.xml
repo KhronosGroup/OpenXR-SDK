@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemEyeGazeInteractionPropertiesEXT" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_EYE_GAZE_INTERACTION_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsEyeGazeInteraction</name></member>
+        </type>
+
+        <type category="struct" name="XrEyeGazeSampleTimeEXT" structextends="XrSpaceLocation">
+            <member values="XR_TYPE_EYE_GAZE_SAMPLE_TIME_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*   <name>next</name></member>
+            <member><type>XrTime</type>  <name>time</name></member>
+        </type>
+    </types>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/ext/eye_gaze_interaction" title="Multivendor eye gaze interaction">
+            <user_path path="/user/eyes_ext"/>
+            <component subpath="/input/gaze_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_EXT_eye_gaze_interaction" number="31" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="2"                                       name="XR_EXT_eye_gaze_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_eye_gaze_interaction&quot;" name="XR_EXT_EYE_GAZE_INTERACTION_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"            name="XR_TYPE_SYSTEM_EYE_GAZE_INTERACTION_PROPERTIES_EXT"/>
+            <enum offset="1" extends="XrStructureType"            name="XR_TYPE_EYE_GAZE_SAMPLE_TIME_EXT"/>
+            <type name="XrSystemEyeGazeInteractionPropertiesEXT"/>
+            <type name="XrEyeGazeSampleTimeEXT"/>
+
+            <interaction_profile name="/interaction_profiles/ext/eye_gaze_interaction"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

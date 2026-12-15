@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorFromPerceptionAnchorMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>IUnknown</type>* <name>perceptionAnchor</name></param>
+            <param><type>XrSpatialAnchorMSFT</type>* <name>anchor</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrTryGetPerceptionAnchorFromSpatialAnchorMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrSpatialAnchorMSFT</type> <name>anchor</name></param>
+            <param><type>IUnknown</type>** <name>perceptionAnchor</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_perception_anchor_interop" number="57" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_MSFT_spatial_anchor" protect="XR_USE_PLATFORM_WIN32" deprecatedby="">
+        <require>
+            <enum value="1"                                             name="XR_MSFT_perception_anchor_interop_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_perception_anchor_interop&quot;" name="XR_MSFT_PERCEPTION_ANCHOR_INTEROP_EXTENSION_NAME"/>
+
+            <command name="xrCreateSpatialAnchorFromPerceptionAnchorMSFT"/>
+            <command name="xrTryGetPerceptionAnchorFromSpatialAnchorMSFT"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

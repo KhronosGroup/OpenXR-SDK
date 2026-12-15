@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrCompositionLayerSettingsFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrCompositionLayerSettingsFlagsFB</name>;</type>
+
+        <type name="XrCompositionLayerSettingsFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrCompositionLayerSettingsFB" structextends="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_SETTINGS_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member><type>XrCompositionLayerSettingsFlagsFB</type> <name>layerFlags</name></member>
+        </type>
+    </types>
+
+    <enums name="XrCompositionLayerSettingsFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_COMPOSITION_LAYER_SETTINGS_NORMAL_SUPER_SAMPLING_BIT_FB"  comment="Indicates compositor may: use layer texture supersampling."/>
+        <enum bitpos="1" name="XR_COMPOSITION_LAYER_SETTINGS_QUALITY_SUPER_SAMPLING_BIT_FB" comment="Indicates compositor may: use high quality layer texture supersampling."/>
+        <enum bitpos="2" name="XR_COMPOSITION_LAYER_SETTINGS_NORMAL_SHARPENING_BIT_FB"      comment="Indicates compositor may: use layer texture sharpening."/>
+        <enum bitpos="3" name="XR_COMPOSITION_LAYER_SETTINGS_QUALITY_SHARPENING_BIT_FB"     comment="Indicates compositor may: use high quality layer texture sharpening."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_composition_layer_settings" number="205" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                            name="XR_FB_composition_layer_settings_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_composition_layer_settings&quot;" name="XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                 name="XR_TYPE_COMPOSITION_LAYER_SETTINGS_FB"/>
+            <type name="XrCompositionLayerSettingsFB"/>
+            <type name="XrCompositionLayerSettingsFlagsFB"/>
+            <type name="XrCompositionLayerSettingsFlagBitsFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

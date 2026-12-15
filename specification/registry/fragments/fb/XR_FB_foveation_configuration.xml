@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrFoveationLevelFB" category="enum"/>
+        <type name="XrFoveationDynamicFB" category="enum"/>
+        <type category="struct" name="XrFoveationLevelProfileCreateInfoFB" structextends="XrFoveationProfileCreateInfoFB">
+            <member values="XR_TYPE_FOVEATION_LEVEL_PROFILE_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                <name>next</name></member>
+            <member><type>XrFoveationLevelFB</type>   <name>level</name></member>
+            <member><type>float</type>                <name>verticalOffset</name></member>
+            <member><type>XrFoveationDynamicFB</type> <name>dynamic</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFoveationLevelFB" type="enum">
+        <enum value="0"   name="XR_FOVEATION_LEVEL_NONE_FB"   comment="No foveation"/>
+        <enum value="1"   name="XR_FOVEATION_LEVEL_LOW_FB"    comment="Less foveation (higher periphery visual fidelity, lower performance)"/>
+        <enum value="2"   name="XR_FOVEATION_LEVEL_MEDIUM_FB" comment="Medium foveation (medium periphery visual fidelity, medium performance)"/>
+        <enum value="3"   name="XR_FOVEATION_LEVEL_HIGH_FB"   comment="High foveation (lower periphery visual fidelity, higher performance)"/>
+    </enums>
+
+    <enums name="XrFoveationDynamicFB" type="enum">
+        <enum value="0"   name="XR_FOVEATION_DYNAMIC_DISABLED_FB"      comment="Static foveation at the maximum desired level"/>
+        <enum value="1"   name="XR_FOVEATION_DYNAMIC_LEVEL_ENABLED_FB" comment="Dynamic changing foveation based on performance headroom available up to the maximum desired level"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_foveation_configuration" number="116" type="instance" depends="XR_VERSION_1_0+XR_FB_foveation" supported="openxr">
+        <require>
+            <enum value="1"                                         name="XR_FB_foveation_configuration_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_foveation_configuration&quot;" name="XR_FB_FOVEATION_CONFIGURATION_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"              name="XR_TYPE_FOVEATION_LEVEL_PROFILE_CREATE_INFO_FB"/>
+
+            <type name="XrFoveationLevelFB"/>
+            <type name="XrFoveationDynamicFB"/>
+            <type name="XrFoveationLevelProfileCreateInfoFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSemanticLabelMETA" category="enum"/>
+    </types>
+
+    <enums name="XrSemanticLabelMETA" type="enum">
+        <enum value="0"   name="XR_SEMANTIC_LABEL_UNKNOWN_META"             comment="Unknown. This is a valid label that is used when the runtime is not able to classify the entity using another label, or when the application does not recognize the label."/>
+        <enum value="1"   name="XR_SEMANTIC_LABEL_FLOOR_META"               comment="Floor of a room or space."/>
+        <enum value="2"   name="XR_SEMANTIC_LABEL_CEILING_META"             comment="Ceiling of a room or space."/>
+        <enum value="3"   name="XR_SEMANTIC_LABEL_WALL_FACE_META"           comment="Wall face of a room or space. Wall faces, along with invisible wall faces, are used to define the outer boundary of a room."/>
+        <enum value="4"   name="XR_SEMANTIC_LABEL_INNER_WALL_FACE_META"     comment="Inner wall face, which is a wall face that exists inside a room and is not connected to the outer boundary of the room. For example, a pillar that exists at the center of a room may: be represented by using four inner wall faces."/>
+        <enum value="5"   name="XR_SEMANTIC_LABEL_INVISIBLE_WALL_FACE_META" comment="Invisible wall face, which is used to conceptually separate a space (e.g. separate a living space from a kitchen space in an open floor plan house even though there is no real wall between the two spaces)."/>
+        <enum value="6"   name="XR_SEMANTIC_LABEL_DOOR_FRAME_META"          comment="Door frame, which usually exists on a wall face."/>
+        <enum value="7"   name="XR_SEMANTIC_LABEL_WINDOW_FRAME_META"        comment="Window frame, which usually exists on a wall face."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_META_spatial_entity_semantic_label" number="553" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                 name="XR_META_spatial_entity_semantic_label_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_spatial_entity_semantic_label&quot;" name="XR_META_SPATIAL_ENTITY_SEMANTIC_LABEL_EXTENSION_NAME"/>
+
+            <type name="XrSemanticLabelMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

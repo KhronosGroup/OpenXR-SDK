@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemSpacePersistencePropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_SPACE_PERSISTENCE_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>supportsSpacePersistence</name></member>
+        </type>
+
+        <type category="struct" name="XrSpacesSaveInfoMETA">
+            <member values="XR_TYPE_SPACES_SAVE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*               <name>next</name></member>
+            <member><type>uint32_t</type>                  <name>spaceCount</name></member>
+            <member len="spaceCount"><type>XrSpace</type>* <name>spaces</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSpacesSaveResultMETA" returnedonly="true" parentstruct="XrEventDataBaseHeader">
+            <member values="XR_TYPE_EVENT_DATA_SPACES_SAVE_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+
+        <type category="struct" name="XrSpacesEraseInfoMETA">
+            <member values="XR_TYPE_SPACES_ERASE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                   <name>spaceCount</name></member>
+            <member len="spaceCount" optional="true"><type>XrSpace</type>*  <name>spaces</name></member>
+            <member optional="true"><type>uint32_t</type>                   <name>uuidCount</name></member>
+            <member len="uuidCount" optional="true"><type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSpacesEraseResultMETA" returnedonly="true" parentstruct="XrEventDataBaseHeader">
+            <member values="XR_TYPE_EVENT_DATA_SPACES_ERASE_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING,XR_SESSION_NOT_FOCUSED" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INITIALIZATION_FAILED,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_SPACE_RATE_LIMITED_META,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSaveSpacesMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpacesSaveInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING,XR_SESSION_NOT_FOCUSED" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INITIALIZATION_FAILED,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_SPACE_RATE_LIMITED_META,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEraseSpacesMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpacesEraseInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_spatial_entity_persistence" number="260" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                              name="XR_META_spatial_entity_persistence_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_spatial_entity_persistence&quot;" name="XR_META_SPATIAL_ENTITY_PERSISTENCE_EXTENSION_NAME"/>
+
+            <enum offset="0" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_INSUFFICIENT_RESOURCES_META"        comment="Resource limitation prevented this operation from executing. Recommend retrying, perhaps after a short delay and/or reducing memory consumption."/>
+            <enum offset="1" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_STORAGE_AT_CAPACITY_META"           comment="Operation could not be completed until resources used are reduced or storage expanded."/>
+            <enum offset="2" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_INSUFFICIENT_VIEW_META"             comment="Look around the environment more for space tracking to function."/>
+            <enum offset="3" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_PERMISSION_INSUFFICIENT_META"       comment="Space operation permission insufficient. Recommend confirming the status of the required permissions needed for using Space APIs."/>
+            <enum offset="4" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_RATE_LIMITED_META"                  comment="Operation cancelled due to rate limiting. Recommend retrying after a short delay."/>
+            <enum offset="5" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_TOO_DARK_META"                      comment="Environment too dark for tracking to complete operation."/>
+            <enum offset="6" dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_TOO_BRIGHT_META"                    comment="Environment too bright for tracking to complete operation."/>
+
+            <type name="XrSystemSpacePersistencePropertiesMETA"/>
+            <type name="XrSpacesSaveInfoMETA"/>
+            <type name="XrEventDataSpacesSaveResultMETA"/>
+            <type name="XrSpacesEraseInfoMETA"/>
+            <type name="XrEventDataSpacesEraseResultMETA"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_SPACE_PERSISTENCE_PROPERTIES_META"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPACES_SAVE_INFO_META"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SPACES_SAVE_RESULT_META"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_SPACES_ERASE_INFO_META"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SPACES_ERASE_RESULT_META"/>
+
+            <command name="xrSaveSpacesMETA"/>
+            <command name="xrEraseSpacesMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

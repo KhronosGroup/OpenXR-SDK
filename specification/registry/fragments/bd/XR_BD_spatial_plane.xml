@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrPlaneOrientationBD" category="enum"/>
+
+        <type category="struct" name="XrSystemSpatialPlanePropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_PLANE_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialPlane</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataPlaneOrientationBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_PLANE_ORIENTATION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                <name>next</name></member>
+            <member><type>XrPlaneOrientationBD</type> <name>orientation</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataFilterPlaneOrientationBD" structextends="XrSenseDataQueryInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_FILTER_PLANE_ORIENTATION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                  <name>next</name></member>
+            <member><type>uint32_t</type>                                     <name>orientationCount</name></member>
+            <member len="orientationCount"><type>XrPlaneOrientationBD</type>* <name>orientations</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPlaneOrientationBD" type="enum">
+        <enum value="0"   name="XR_PLANE_ORIENTATION_HORIZONTAL_UPWARD_BD"   comment="The detected plane is horizontal and faces upward (e.g. floor)."/>
+        <enum value="1"   name="XR_PLANE_ORIENTATION_HORIZONTAL_DOWNWARD_BD" comment="The detected plane is horizontal and faces downward (e.g. ceiling)."/>
+        <enum value="2"   name="XR_PLANE_ORIENTATION_VERTICAL_BD"            comment="The detected plane is vertical (e.g. wall)."/>
+        <enum value="3"   name="XR_PLANE_ORIENTATION_ARBITRARY_BD"           comment="The detected plane has an arbitrary, non-vertical and non-horizontal orientation."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_BD_spatial_plane" number="397" depends="XR_BD_spatial_sensing" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                           name="XR_BD_spatial_plane_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_plane&quot;"             name="XR_BD_SPATIAL_PLANE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                name="XR_TYPE_SYSTEM_SPATIAL_PLANE_PROPERTIES_BD"/>
+            <enum offset="1" extends="XrStructureType"                name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_PLANE_ORIENTATION_BD"/>
+            <enum offset="2" extends="XrStructureType"                name="XR_TYPE_SENSE_DATA_FILTER_PLANE_ORIENTATION_BD"/>
+
+            <enum offset="0" extends="XrSenseDataProviderTypeBD"      name="XR_SENSE_DATA_PROVIDER_TYPE_PLANE_BD"                       comment="Capture spatial plane data."/>
+            <enum offset="0" extends="XrSpatialEntityComponentTypeBD" name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_PLANE_ORIENTATION_BD"      comment="The plane orientation. Corresponds to component data structure slink:XrSpatialEntityComponentDataPlaneOrientationBD."/>
+
+            <type name="XrSystemSpatialPlanePropertiesBD"/>
+            <type name="XrPlaneOrientationBD"/>
+            <type name="XrSpatialEntityComponentDataPlaneOrientationBD"/>
+            <type name="XrSenseDataFilterPlaneOrientationBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

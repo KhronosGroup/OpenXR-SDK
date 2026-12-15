@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpatialObjectSemanticLabelANDROID" category="enum"/>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationObjectTrackingANDROID" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_OBJECT_TRACKING_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                               <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                                    <name>capability</name></member>
+            <member><type>uint32_t</type>                                                                  <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>*              <name>enabledComponents</name></member>
+            <member><type>uint32_t</type>                                                                  <name>activeSemanticLabelCount</name></member>
+            <member len="activeSemanticLabelCount">const <type>XrSpatialObjectSemanticLabelANDROID</type>* <name>activeSemanticLabels</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentObjectSemanticLabelListANDROID" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_OBJECT_SEMANTIC_LABEL_LIST_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                         <name>next</name></member>
+            <member><type>uint32_t</type>                                                      <name>semanticLabelCount</name></member>
+            <member len="semanticLabelCount"><type>XrSpatialObjectSemanticLabelANDROID</type>* <name>semanticLabels</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialObjectSemanticLabelANDROID" type="enum">
+        <enum value="0"   name="XR_SPATIAL_OBJECT_SEMANTIC_LABEL_UNCATEGORIZED_ANDROID" comment="The runtime was unable to classify this entity."/>
+        <enum value="1"   name="XR_SPATIAL_OBJECT_SEMANTIC_LABEL_KEYBOARD_ANDROID"      comment="The entity is a keyboard."/>
+        <enum value="2"   name="XR_SPATIAL_OBJECT_SEMANTIC_LABEL_MOUSE_ANDROID"         comment="The entity is a mouse."/>
+        <enum value="3"   name="XR_SPATIAL_OBJECT_SEMANTIC_LABEL_LAPTOP_BASE_ANDROID"   comment="The entity is a laptop."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_ANDROID_spatial_object_tracking" number="786" type="instance" supported="openxr" depends="XR_EXT_spatial_entity">
+        <require>
+            <enum value="2"                                              name="XR_ANDROID_spatial_object_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_spatial_object_tracking&quot;" name="XR_ANDROID_SPATIAL_OBJECT_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                   name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_OBJECT_TRACKING_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                   name="XR_TYPE_SPATIAL_COMPONENT_OBJECT_SEMANTIC_LABEL_LIST_ANDROID"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityEXT"            name="XR_SPATIAL_CAPABILITY_OBJECT_TRACKING_ANDROID"                    comment="Object tracking"/>
+            <enum offset="0" extends="XrSpatialComponentTypeEXT"         name="XR_SPATIAL_COMPONENT_TYPE_OBJECT_SEMANTIC_LABEL_ANDROID"          comment="Component that provides a semantic label for a object; Corresponding list structure is slink:XrSpatialComponentObjectSemanticLabelListANDROID; Corresponding data structure is elink:XrSpatialObjectSemanticLabelANDROID"/>
+            <type name="XrSpatialObjectSemanticLabelANDROID"/>
+            <type name="XrSpatialCapabilityConfigurationObjectTrackingANDROID"/>
+            <type name="XrSpatialComponentObjectSemanticLabelListANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpatialCapabilityConfigurationAnchorEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_ANCHOR_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentAnchorListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_ANCHOR_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                        <name>next</name></member>
+            <member><type>uint32_t</type>                     <name>locationCount</name></member>
+            <member len="locationCount"><type>XrPosef</type>* <name>locations</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrPosef</type>     <name>pose</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorEXT</name></proto>
+            <param><type>XrSpatialContextEXT</type> <name>spatialContext</name></param>
+            <param>const <type>XrSpatialAnchorCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrSpatialEntityIdEXT</type>* <name>anchorEntityId</name></param>
+            <param><type>XrSpatialEntityEXT</type>* <name>anchorEntity</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_spatial_anchor" number="763" type="instance" supported="openxr" depends="XR_EXT_spatial_entity" ratified="openxr">
+        <require>
+            <enum value="1"                                      name="XR_EXT_spatial_anchor_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_spatial_anchor&quot;"      name="XR_EXT_SPATIAL_ANCHOR_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityEXT"    name="XR_SPATIAL_CAPABILITY_ANCHOR_EXT"     comment="Capability to be able to create spatial anchors"/>
+
+            <enum offset="0" extends="XrSpatialComponentTypeEXT" name="XR_SPATIAL_COMPONENT_TYPE_ANCHOR_EXT" comment="Component that provides the location for an anchor. Corresponding list structure is slink:XrSpatialComponentAnchorListEXT; Corresponding data structure is slink:XrPosef"/>
+
+            <type name="XrSpatialCapabilityConfigurationAnchorEXT"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_ANCHOR_EXT"/>
+            <type name="XrSpatialComponentAnchorListEXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_ANCHOR_LIST_EXT"/>
+            <type name="XrSpatialAnchorCreateInfoEXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_EXT"/>
+
+            <command name="xrCreateSpatialAnchorEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

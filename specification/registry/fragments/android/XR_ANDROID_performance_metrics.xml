@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrPerformanceMetricsCounterFlagBitsANDROID" category="bitmask">typedef <type>XrFlags64</type> <name>XrPerformanceMetricsCounterFlagsANDROID</name>;</type>
+
+        <type name="XrPerformanceMetricsCounterUnitANDROID" category="enum"/>
+        <type name="XrPerformanceMetricsCounterFlagBitsANDROID" category="enum"/>
+
+        <type category="struct" name="XrPerformanceMetricsStateANDROID">
+            <member values="XR_TYPE_PERFORMANCE_METRICS_STATE_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>enabled</name></member>
+        </type>
+        <type category="struct" name="XrPerformanceMetricsCounterANDROID" returnedonly="true">
+            <member values="XR_TYPE_PERFORMANCE_METRICS_COUNTER_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                   <name>next</name></member>
+            <member optional="true"><type>XrPerformanceMetricsCounterFlagsANDROID</type> <name>counterFlags</name></member>
+            <member><type>XrPerformanceMetricsCounterUnitANDROID</type>                  <name>counterUnit</name></member>
+            <member><type>uint32_t</type>                                                <name>uintValue</name></member>
+            <member><type>float</type>                                                   <name>floatValue</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPerformanceMetricsCounterUnitANDROID" type="enum">
+        <enum value="0"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_GENERIC_ANDROID"      comment="The performance counter unit is generic (unspecified)."/>
+        <enum value="1"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_PERCENTAGE_ANDROID"   comment="The performance counter unit is percentage (%)."/>
+        <enum value="2"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_MILLISECONDS_ANDROID" comment="The performance counter unit is millisecond."/>
+        <enum value="3"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_BYTES_ANDROID"        comment="The performance counter unit is byte."/>
+        <enum value="4"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_HERTZ_ANDROID"        comment="The performance counter unit is hertz (Hz)."/>
+    </enums>
+
+    <enums name="XrPerformanceMetricsCounterFlagBitsANDROID" type="bitmask">
+        <enum bitpos="0" name="XR_PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_ANDROID"   comment="Indicates any of the values in slink:XrPerformanceMetricsCounterANDROID is valid."/>
+        <enum bitpos="1" name="XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_ANDROID"  comment="Indicates the uintValue in slink:XrPerformanceMetricsCounterANDROID is valid."/>
+        <enum bitpos="2" name="XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_ANDROID" comment="Indicates the floatValue in slink:XrPerformanceMetricsCounterANDROID is valid."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumeratePerformanceMetricsCounterPathsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param optional="true"><type>uint32_t</type> <name>counterPathCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>counterPathCountOutput</name></param>
+            <param optional="true" len="counterPathCapacityInput"><type>XrPath</type>* <name>counterPaths</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetPerformanceMetricsStateANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPerformanceMetricsStateANDROID</type>* <name>state</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPerformanceMetricsStateANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPerformanceMetricsStateANDROID</type>* <name>state</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PATH_INVALID,XR_ERROR_PATH_UNSUPPORTED,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQueryPerformanceMetricsCounterANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPath</type> <name>counterPath</name></param>
+            <param><type>XrPerformanceMetricsCounterANDROID</type>* <name>counter</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_performance_metrics" number="466" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                          name="XR_ANDROID_performance_metrics_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_performance_metrics&quot;" name="XR_ANDROID_PERFORMANCE_METRICS_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"               name="XR_TYPE_PERFORMANCE_METRICS_STATE_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"               name="XR_TYPE_PERFORMANCE_METRICS_COUNTER_ANDROID"/>
+
+            <type name="XrPerformanceMetricsCounterUnitANDROID"/>
+            <type name="XrPerformanceMetricsCounterFlagsANDROID"/>
+            <type name="XrPerformanceMetricsStateANDROID"/>
+            <type name="XrPerformanceMetricsCounterANDROID"/>
+            <type name="XrPerformanceMetricsCounterFlagBitsANDROID"/>
+
+            <command name="xrEnumeratePerformanceMetricsCounterPathsANDROID"/>
+            <command name="xrSetPerformanceMetricsStateANDROID"/>
+            <command name="xrGetPerformanceMetricsStateANDROID"/>
+            <command name="xrQueryPerformanceMetricsCounterANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

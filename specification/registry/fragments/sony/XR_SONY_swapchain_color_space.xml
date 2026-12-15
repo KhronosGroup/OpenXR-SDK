@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrColorSpaceSONY" category="enum"/>
+
+        <type category="struct" name="XrColorSpacesEnumerateInfoSONY">
+            <member values="XR_TYPE_COLOR_SPACES_ENUMERATE_INFO_SONY"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>int64_t</type>     <name>format</name></member>
+        </type>
+
+        <type category="struct" name="XrSwapchainCreateInfoColorSpaceSONY" structextends="XrSwapchainCreateInfo">
+            <member values="XR_TYPE_SWAPCHAIN_CREATE_INFO_COLOR_SPACE_SONY"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>XrColorSpaceSONY</type> <name>colorSpace</name></member>
+        </type>
+    </types>
+
+    <enums name="XrColorSpaceSONY" type="enum">
+        <enum value="0"    name="XR_COLOR_SPACE_SRGB_NONLINEAR_SONY"       comment="sRGB color space, encoded according to the sRGB specification."/>
+        <enum value="1"    name="XR_COLOR_SPACE_DISPLAY_P3_LINEAR_SONY"    comment="Display-P3 color space, encoded using a linear transfer function."/>
+        <enum value="2"    name="XR_COLOR_SPACE_DISPLAY_P3_NONLINEAR_SONY" comment="Display-P3 color space, encoded according to the Display-P3 specification."/>
+        <enum value="3"    name="XR_COLOR_SPACE_DCI_P3_LINEAR_SONY"        comment="DCI-P3 color space, encoded using a linear transfer function."/>
+        <enum value="4"    name="XR_COLOR_SPACE_DCI_P3_NONLINEAR_SONY"     comment="DCI-P3 color space, encoded according to the DCI-P3 specification."/>
+        <enum value="5"    name="XR_COLOR_SPACE_EXTENDED_SRGB_LINEAR_SONY" comment="Extended sRGB color space, encoded using a linear transfer function."/>
+        <enum value="6"    name="XR_COLOR_SPACE_BT709_LINEAR_SONY"         comment="ITU-R BT.709 color space, encoded using a linear transfer function."/>
+        <enum value="7"    name="XR_COLOR_SPACE_BT709_NONLINEAR_SONY"      comment="ITU-R BT.709 color space, encoded according to the BT.709 specification."/>
+        <enum value="8"    name="XR_COLOR_SPACE_BT2020_LINEAR_SONY"        comment="ITU-R BT.2020 color space, encoded using a linear transfer function."/>
+        <enum value="9"    name="XR_COLOR_SPACE_BT2020_PQ_SONY"            comment="ITU-R BT.2020 color space, encoded according to the SMPTE ST 2084 Perceptual Quantizer (PQ) specification."/>
+        <enum value="10"   name="XR_COLOR_SPACE_BT2020_HLG_SONY"           comment="ITU-R BT.2020 color space, encoded according to the Hybrid Log Gamma (HLG) specification."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SWAPCHAIN_FORMAT_UNSUPPORTED,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateColorSpacesSONY</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColorSpacesEnumerateInfoSONY</type>* <name>enumerateInfo</name></param>
+            <param optional="true"><type>uint32_t</type> <name>colorSpaceCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>colorSpaceCountOutput</name></param>
+            <param optional="true" len="colorSpaceCapacityInput"><type>XrColorSpaceSONY</type>* <name>colorSpaces</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_SONY_swapchain_color_space" number="777" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                         name="XR_SONY_swapchain_color_space_SPEC_VERSION"/>
+            <enum value="&quot;XR_SONY_swapchain_color_space&quot;" name="XR_SONY_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"              name="XR_TYPE_COLOR_SPACES_ENUMERATE_INFO_SONY"/>
+            <enum offset="1" extends="XrStructureType"              name="XR_TYPE_SWAPCHAIN_CREATE_INFO_COLOR_SPACE_SONY"/>
+
+            <type name="XrColorSpaceSONY"/>
+            <type name="XrColorSpacesEnumerateInfoSONY"/>
+            <type name="XrSwapchainCreateInfoColorSpaceSONY"/>
+
+            <command name="xrEnumerateColorSpacesSONY"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

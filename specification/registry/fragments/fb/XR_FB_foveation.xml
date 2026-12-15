@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrSwapchainCreateFoveationFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrSwapchainCreateFoveationFlagsFB</name>;</type>
+        <type bitvalues="XrSwapchainStateFoveationFlagBitsFB"  category="bitmask">typedef <type>XrFlags64</type> <name>XrSwapchainStateFoveationFlagsFB</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrFoveationProfileFB</name>)</type>
+
+        <type name="XrSwapchainCreateFoveationFlagBitsFB" category="enum"/>
+        <type name="XrSwapchainStateFoveationFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrFoveationProfileCreateInfoFB">
+            <member values="XR_TYPE_FOVEATION_PROFILE_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                             <name>next</name></member>
+        </type>
+        <type category="struct" name="XrSwapchainCreateInfoFoveationFB" structextends="XrSwapchainCreateInfo">
+            <member values="XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                             <name>next</name></member>
+            <member optional="true"><type>XrSwapchainCreateFoveationFlagsFB</type> <name>flags</name></member>
+        </type>
+        <type category="struct" name="XrSwapchainStateFoveationFB" parentstruct="XrSwapchainStateBaseHeaderFB">
+            <member values="XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                            <name>next</name></member>
+            <member optional="true"><type>XrSwapchainStateFoveationFlagsFB</type> <name>flags</name></member>
+            <member><type>XrFoveationProfileFB</type>                             <name>profile</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSwapchainCreateFoveationFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB"           comment="Explicitly create the swapchain with scaled bin foveation support. The application must ensure that the swapchain is using the OpenGL graphics API and that the QCOM_texture_foveated extension is supported and enabled."/>
+        <enum bitpos="1" name="XR_SWAPCHAIN_CREATE_FOVEATION_FRAGMENT_DENSITY_MAP_BIT_FB" comment="Explicitly create the swapchain with fragment density map foveation support. The application must ensure that the swapchain is using the Vulkan graphics API and that the VK_EXT_fragment_density_map extension is supported and enabled."/>
+    </enums>
+
+    <enums name="XrSwapchainStateFoveationFlagBitsFB" type="bitmask">
+        <!-- This is currently empty, awaiting future flags. -->
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFoveationProfileFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFoveationProfileCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrFoveationProfileFB</type>* <name>profile</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFoveationProfileFB</name></proto>
+            <param externsync="true_with_children"><type>XrFoveationProfileFB</type> <name>profile</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_foveation" number="115" type="instance" depends="XR_VERSION_1_0+XR_FB_swapchain_update_state" supported="openxr">
+        <require>
+            <enum value="1"                            name="XR_FB_foveation_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_foveation&quot;"  name="XR_FB_FOVEATION_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_FOVEATION_PROFILE_FB"        comment="XrFoveationProfileFB"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_FOVEATION_PROFILE_CREATE_INFO_FB"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB"/>
+
+            <type name="XrFoveationProfileFB"/>
+            <type name="XrFoveationProfileCreateInfoFB"/>
+            <type name="XrSwapchainCreateInfoFoveationFB"/>
+            <type name="XrSwapchainCreateFoveationFlagsFB"/>
+            <type name="XrSwapchainCreateFoveationFlagBitsFB"/>
+            <type name="XrSwapchainStateFoveationFB"/>
+            <type name="XrSwapchainStateFoveationFlagsFB"/>
+            <type name="XrSwapchainStateFoveationFlagBitsFB"/>
+
+            <command name="xrCreateFoveationProfileFB"/>
+            <command name="xrDestroyFoveationProfileFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

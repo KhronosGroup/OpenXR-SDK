@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrCameraIdBD</name>)</type>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrCameraImageIdBD</name>)</type>
+        <type category="handle" parent="XrInstance"><type>XR_DEFINE_HANDLE</type>(<name>XrCameraDeviceBD</name>)</type>
+        <type category="handle" parent="XrCameraDeviceBD"><type>XR_DEFINE_HANDLE</type>(<name>XrCameraCaptureSessionBD</name>)</type>
+
+        <type name="XrCameraPropertyTypeBD" category="enum"/>
+        <type name="XrCameraFacingBD" category="enum"/>
+        <type name="XrCameraPositionBD" category="enum"/>
+        <type name="XrCameraTypeBD" category="enum"/>
+        <type name="XrCameraCapabilityTypeBD" category="enum"/>
+        <type name="XrCameraDataTransferTypeBD" category="enum"/>
+        <type name="XrCameraImageFormatBD" category="enum"/>
+        <type name="XrCameraModelBD" category="enum"/>
+
+        <type category="struct" name="XrAvailableCamerasEnumerateInfoBD">
+            <member values="XR_TYPE_AVAILABLE_CAMERAS_ENUMERATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                   <name>next</name></member>
+            <member optional="true">const <type>XrCameraPropertiesBD</type>*   <name>properties</name></member>
+            <member optional="true">const <type>XrCameraCapabilitiesBD</type>* <name>capabilities</name></member>
+        </type>
+        <type category="struct" name="XrAvailableCameraBD" returnedonly="true">
+            <member values="XR_TYPE_AVAILABLE_CAMERA_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*        <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>cameraId</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertiesGetInfoBD">
+            <member values="XR_TYPE_CAMERA_PROPERTIES_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*  <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>cameraId</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyBaseHeaderBD">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertiesBD">
+            <member values="XR_TYPE_CAMERA_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member><type>uint32_t</type>                                           <name>propertyCount</name></member>
+            <member len="propertyCount"><type>XrCameraPropertyBaseHeaderBD</type>** <name>properties</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyFacingBD" parentstruct="XrCameraPropertyBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_PROPERTY_FACING_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>XrCameraFacingBD</type> <name>facing</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyPositionBD" parentstruct="XrCameraPropertyBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_PROPERTY_POSITION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrCameraPositionBD</type> <name>position</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyCameraTypeBD" parentstruct="XrCameraPropertyBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_PROPERTY_CAMERA_TYPE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*    <name>next</name></member>
+            <member><type>XrCameraTypeBD</type> <name>cameraType</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilitiesGetInfoBD">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITIES_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*  <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>id</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilityBaseHeaderBD" returnedonly="true">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*           <name>next</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilitiesBD">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                           <name>next</name></member>
+            <member><type>uint32_t</type>                                                        <name>capabilityCount</name></member>
+            <member len="capabilityCount"><type>XrCameraSupportedCapabilityBaseHeaderBD</type>** <name>capabilities</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityBaseHeaderBD">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilitiesBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                            <name>next</name></member>
+            <member><type>uint32_t</type>                                               <name>capabilityCount</name></member>
+            <member len="capabilityCount"><type>XrCameraCapabilityBaseHeaderBD</type>** <name>capabilities</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityTypesEnumerateInfoBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_TYPES_ENUMERATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*  <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>cameraId</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityTypesBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_TYPES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                       <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                    <name>capabilityTypeCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                    <name>capabilityTypeCountOutput</name></member>
+            <member optional="true" len="capabilityTypeCapacityInput"><type>XrCameraCapabilityTypeBD</type>* <name>capabilityTypes</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyTypesEnumerateInfoBD">
+            <member values="XR_TYPE_CAMERA_PROPERTY_TYPES_ENUMERATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*  <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>cameraId</name></member>
+        </type>
+        <type category="struct" name="XrCameraPropertyTypesBD">
+            <member values="XR_TYPE_CAMERA_PROPERTY_TYPES_BD"><type>XrStructureType</type>               <name>type</name></member>
+            <member><type>void</type>*                                                                   <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                <name>propertyTypeCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                <name>propertyTypeCountOutput</name></member>
+            <member optional="true" len="propertyTypeCapacityInput"><type>XrCameraPropertyTypeBD</type>* <name>propertyTypes</name></member>
+        </type>
+        <type category="struct" name="XrCameraImageResolutionAndFrameRateBD">
+            <member><type>XrExtent2Di</type> <name>resolution</name></member>
+            <member><type>uint32_t</type>    <name>frameRate</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilityImageResolutionAndFrameRateBD" parentstruct="XrCameraSupportedCapabilityBaseHeaderBD" returnedonly="true">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD"><type>XrStructureType</type>  <name>type</name></member>
+            <member><type>void</type>*                                                                                            <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                                         <name>resolutionAndFrameRateCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                                         <name>resolutionAndFrameRateCountOutput</name></member>
+            <member optional="true" len="resolutionAndFrameRateCapacityInput"><type>XrCameraImageResolutionAndFrameRateBD</type>* <name>resolutionAndFrameRates</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityImageResolutionAndFrameRateBD" parentstruct="XrCameraCapabilityBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrExtent2Di</type> <name>resolution</name></member>
+            <member><type>uint32_t</type>    <name>frameRate</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilityDataTransferTypeBD" parentstruct="XrCameraSupportedCapabilityBaseHeaderBD" returnedonly="true">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_DATA_TRANSFER_TYPE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                       <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                    <name>transferTypeCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                    <name>transferTypeCountOutput</name></member>
+            <member optional="true" len="transferTypeCapacityInput"><type>XrCameraDataTransferTypeBD</type>* <name>transferTypes</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityDataTransferTypeBD" parentstruct="XrCameraCapabilityBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_DATA_TRANSFER_TYPE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrCameraDataTransferTypeBD</type> <name>transferType</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilityImageFormatBD" parentstruct="XrCameraSupportedCapabilityBaseHeaderBD" returnedonly="true">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_FORMAT_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                            <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                         <name>formatCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                         <name>formatCountOutput</name></member>
+            <member optional="true" len="formatCapacityInput"><type>XrCameraImageFormatBD</type>* <name>formats</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityImageFormatBD" parentstruct="XrCameraCapabilityBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_IMAGE_FORMAT_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrCameraImageFormatBD</type> <name>format</name></member>
+        </type>
+        <type category="struct" name="XrCameraSupportedCapabilityCameraModelBD" parentstruct="XrCameraSupportedCapabilityBaseHeaderBD" returnedonly="true">
+            <member values="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_CAMERA_MODEL_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                     <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                  <name>modelCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                  <name>modelCountOutput</name></member>
+            <member optional="true" len="modelCapacityInput"><type>XrCameraModelBD</type>* <name>models</name></member>
+        </type>
+        <type category="struct" name="XrCameraCapabilityCameraModelBD" parentstruct="XrCameraCapabilityBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_CAPABILITY_CAMERA_MODEL_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+            <member><type>XrCameraModelBD</type> <name>model</name></member>
+        </type>
+        <type category="struct" name="XrCameraDeviceCreateInfoBD">
+            <member values="XR_TYPE_CAMERA_DEVICE_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*  <name>next</name></member>
+            <member><type>XrCameraIdBD</type> <name>cameraId</name></member>
+        </type>
+        <type category="struct" name="XrCreateCameraDeviceCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_CREATE_CAMERA_DEVICE_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*            <name>next</name></member>
+            <member><type>XrResult</type>         <name>futureResult</name></member>
+            <member><type>XrCameraDeviceBD</type> <name>device</name></member>
+        </type>
+        <type category="struct" name="XrCameraCaptureSessionCreateInfoBD">
+            <member values="XR_TYPE_CAMERA_CAPTURE_SESSION_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                    <name>next</name></member>
+            <member><type>XrCameraDeviceBD</type>                                               <name>camera</name></member>
+            <member><type>uint32_t</type>                                                       <name>configCount</name></member>
+            <member len="configCount">const <type>XrCameraCapabilityBaseHeaderBD</type>* const* <name>configs</name></member>
+        </type>
+        <type category="struct" name="XrCreateCameraCaptureSessionCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_CREATE_CAMERA_CAPTURE_SESSION_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrResult</type>                 <name>futureResult</name></member>
+            <member><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></member>
+        </type>
+        <type category="struct" name="XrCameraIntrinsicsBD" structextends="XrCameraImageDataBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_INTRINSICS_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*      <name>next</name></member>
+            <member><type>XrVector2f</type> <name>focalLength</name></member>
+            <member><type>XrVector2f</type> <name>principalPoint</name></member>
+            <member><type>XrVector2f</type> <name>fov</name></member>
+        </type>
+        <type category="struct" name="XrCameraExtrinsicsBD" structextends="XrCameraImageDataBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_EXTRINSICS_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*   <name>next</name></member>
+            <member><type>XrPosef</type> <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrCameraCaptureBeginInfoBD">
+            <member values="XR_TYPE_CAMERA_CAPTURE_BEGIN_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrCameraImageAcquireInfoBD">
+            <member values="XR_TYPE_CAMERA_IMAGE_ACQUIRE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>lastCaptureTime</name></member>
+        </type>
+        <type category="struct" name="XrCameraImageBD">
+            <member values="XR_TYPE_CAMERA_IMAGE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*       <name>next</name></member>
+            <member><type>XrBool32</type>          <name>available</name></member>
+            <member><type>XrTime</type>            <name>captureTime</name></member>
+            <member><type>XrCameraImageIdBD</type> <name>imageId</name></member>
+        </type>
+        <type category="struct" name="XrCameraImageDataBaseHeaderBD">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*           <name>next</name></member>
+        </type>
+        <type category="struct" name="XrCameraImageDataRawBufferBD" parentstruct="XrCameraImageDataBaseHeaderBD">
+            <member values="XR_TYPE_CAMERA_IMAGE_DATA_RAW_BUFFER_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                     <name>next</name></member>
+            <member><type>uint32_t</type>                  <name>width</name></member>
+            <member><type>uint32_t</type>                  <name>height</name></member>
+            <member><type>uint32_t</type>                  <name>stride</name></member>
+            <member><type>uint32_t</type>                  <name>bytesPerPixel</name></member>
+            <member><type>uint32_t</type>                  <name>pixelStride</name></member>
+            <member><type>uint32_t</type>                  <name>bufferSize</name></member>
+            <member len="bufferSize"><type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+    </types>
+
+    <enums name="XrCameraPropertyTypeBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_PROPERTY_TYPE_FACING_BD"      comment="The camera's facing orientation."/>
+        <enum value="2"   name="XR_CAMERA_PROPERTY_TYPE_POSITION_BD"    comment="The camera's position."/>
+        <enum value="3"   name="XR_CAMERA_PROPERTY_TYPE_CAMERA_TYPE_BD" comment="The camera's type."/>
+    </enums>
+
+    <enums name="XrCameraFacingBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_FACING_WORLD_BD" comment="The camera's facing orientation is the world."/>
+    </enums>
+
+    <enums name="XrCameraPositionBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_POSITION_UNSPECIFIED_BD" comment="The camera's position is unspecified."/>
+        <enum value="2"   name="XR_CAMERA_POSITION_LEFT_BD"        comment="The camera's position is left."/>
+        <enum value="3"   name="XR_CAMERA_POSITION_RIGHT_BD"       comment="The camera's position is right."/>
+    </enums>
+
+    <enums name="XrCameraTypeBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_TYPE_PASSTHROUGH_COLOR_BD" comment="The camera is a passthrough color camera."/>
+    </enums>
+
+    <enums name="XrCameraCapabilityTypeBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_CAPABILITY_TYPE_IMAGE_RESOLUTION_AND_FRAME_RATE_BD" comment="The supported image resolutions and frame rates."/>
+        <enum value="2"   name="XR_CAMERA_CAPABILITY_TYPE_IMAGE_FORMAT_BD"                    comment="The supported image formats."/>
+        <enum value="3"   name="XR_CAMERA_CAPABILITY_TYPE_DATA_TRANSFER_TYPE_BD"              comment="The supported data transfer type."/>
+        <enum value="4"   name="XR_CAMERA_CAPABILITY_TYPE_CAMERA_MODEL_BD"                    comment="The supported camera models."/>
+    </enums>
+
+    <enums name="XrCameraDataTransferTypeBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_BD" comment="The data transfer type is raw cpu buffer."/>
+    </enums>
+
+    <enums name="XrCameraImageFormatBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_IMAGE_FORMAT_RGBA_8888_BD" comment="The image format is RGBA8888, and consecutive pixels are left to right and rows top to bottom."/>
+    </enums>
+
+    <enums name="XrCameraModelBD" type="enum">
+        <enum value="1"   name="XR_CAMERA_MODEL_PINHOLE_BD" comment="The camera model is pinhole."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateAvailableCamerasBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrAvailableCamerasEnumerateInfoBD</type>* <name>enumerateInfo</name></param>
+            <param optional="true"><type>uint32_t</type> <name>cameraCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>cameraCountOutput</name></param>
+            <param len="cameraCapacityInput" optional="true"><type>XrAvailableCameraBD</type>* <name>cameras</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateCameraPropertyTypesBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrCameraPropertyTypesEnumerateInfoBD</type>* <name>enumerateInfo</name></param>
+            <param><type>XrCameraPropertyTypesBD</type>* <name>propertyTypes</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_CAMERA_PROPERTY_TYPE_INVALID_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetCameraPropertiesBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrCameraPropertiesGetInfoBD</type>* <name>getInfo</name></param>
+            <param><type>XrCameraPropertiesBD</type>* <name>properties</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateCameraCapabilityTypesBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrCameraCapabilityTypesEnumerateInfoBD</type>* <name>enumerateInfo</name></param>
+            <param><type>XrCameraCapabilityTypesBD</type>* <name>capabilityTypes</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_CAPABILITY_TYPE_INVALID_BD,XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetCameraSupportedCapabilitiesBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrCameraSupportedCapabilitiesGetInfoBD</type>* <name>getInfo</name></param>
+            <param><type>XrCameraSupportedCapabilitiesBD</type>* <name>capabilities</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_CAMERA_OCCUPIED_BD,XR_ERROR_CAMERA_UNAVAILABLE_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateCameraDeviceAsyncBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrCameraDeviceCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateCameraDeviceCompleteBD</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrCreateCameraDeviceCompletionBD</type>* <name>completion</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyCameraDeviceBD</name></proto>
+            <param externsync="true_with_children"><type>XrCameraDeviceBD</type> <name>device</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CAMERA_ID_INVALID_BD,XR_ERROR_CAMERA_OCCUPIED_BD,XR_ERROR_CAMERA_UNAVAILABLE_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateCameraCaptureSessionAsyncBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrCameraCaptureSessionCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CAMERA_OCCUPIED_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateCameraCaptureSessionCompleteBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrCreateCameraCaptureSessionCompletionBD</type>* <name>completion</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyCameraCaptureSessionBD</name></proto>
+            <param externsync="true_with_children"><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_CAPTURE_SESSION_CAPTURING_BD,XR_ERROR_CAMERA_OCCUPIED_BD,XR_ERROR_CAMERA_UNAVAILABLE_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrBeginCameraCaptureBD</name></proto>
+            <param><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+            <param>const <type>XrCameraCaptureBeginInfoBD</type>* <name>beginInfo</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_CAPTURE_SESSION_NOT_CAPTURING_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEndCameraCaptureBD</name></proto>
+            <param><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_CAPTURE_SESSION_NOT_CAPTURING_BD,XR_ERROR_CAMERA_OCCUPIED_BD,XR_ERROR_CAMERA_UNAVAILABLE_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_IMAGE_BUFFER_EXHAUSTED_BD,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrAcquireCameraImageBD</name></proto>
+            <param><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+            <param>const <type>XrCameraImageAcquireInfoBD</type>* <name>acquireInfo</name></param>
+            <param><type>XrCameraImageBD</type>* <name>image</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_IMAGE_ID_INVALID_BD,XR_ERROR_CAMERA_UNAVAILABLE_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetCameraImageDataBD</name></proto>
+            <param><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+            <param><type>XrCameraImageIdBD</type> <name>imageId</name></param>
+            <param><type>XrCameraImageDataBaseHeaderBD</type>* <name>imageData</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CAMERA_IMAGE_ID_INVALID_BD,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrReleaseCameraImageBD</name></proto>
+            <param><type>XrCameraCaptureSessionBD</type> <name>captureSession</name></param>
+            <param><type>XrCameraImageIdBD</type> <name>imageId</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_camera_image" number="756" depends="XR_EXT_future" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                     name="XR_BD_camera_image_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_camera_image&quot;"        name="XR_BD_CAMERA_IMAGE_EXTENSION_NAME"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_UNAVAILABLE_BD"                                         comment="The camera is not available."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_OCCUPIED_BD"                                            comment="The camera is occupied by other process."/>
+            <enum offset="2"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_CAPTURE_SESSION_CAPTURING_BD"                           comment="The camera capture session is capturing."/>
+            <enum offset="3"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_CAPTURE_SESSION_NOT_CAPTURING_BD"                       comment="The camera capture session is not capturing."/>
+            <enum offset="4"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_ID_INVALID_BD"                                          comment="The camera ID is not valid."/>
+            <enum offset="5"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_IMAGE_ID_INVALID_BD"                                    comment="The camera image ID is not valid."/>
+            <enum offset="6"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_PROPERTY_TYPE_INVALID_BD"                               comment="The camera property type is not valid."/>
+            <enum offset="7"  dir="-" extends="XrResult"        name="XR_ERROR_CAMERA_CAPABILITY_TYPE_INVALID_BD"                             comment="The camera capability type is not valid."/>
+            <enum offset="8"  dir="-" extends="XrResult"        name="XR_ERROR_IMAGE_BUFFER_EXHAUSTED_BD"                                     comment="The image buffer is exhausted."/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_AVAILABLE_CAMERAS_ENUMERATE_INFO_BD"/>
+            <enum offset="1"          extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTIES_GET_INFO_BD"/>
+            <enum offset="2"          extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTIES_BD"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTY_FACING_BD"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTY_POSITION_BD"/>
+            <enum offset="5"          extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTY_CAMERA_TYPE_BD"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITIES_GET_INFO_BD"/>
+            <enum offset="7"          extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITIES_BD"/>
+            <enum offset="8"          extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD"/>
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_DATA_TRANSFER_TYPE_BD"/>
+            <enum offset="11"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_DATA_TRANSFER_TYPE_BD"/>
+            <enum offset="12"         extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_FORMAT_BD"/>
+            <enum offset="13"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_IMAGE_FORMAT_BD"/>
+            <enum offset="14"         extends="XrStructureType" name="XR_TYPE_CAMERA_SUPPORTED_CAPABILITY_CAMERA_MODEL_BD"/>
+            <enum offset="15"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_CAMERA_MODEL_BD"/>
+            <enum offset="16"         extends="XrStructureType" name="XR_TYPE_CAMERA_DEVICE_CREATE_INFO_BD"/>
+            <enum offset="17"         extends="XrStructureType" name="XR_TYPE_CREATE_CAMERA_DEVICE_COMPLETION_BD"/>
+            <enum offset="18"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPTURE_SESSION_CREATE_INFO_BD"/>
+            <enum offset="19"         extends="XrStructureType" name="XR_TYPE_CREATE_CAMERA_CAPTURE_SESSION_COMPLETION_BD"/>
+            <enum offset="20"         extends="XrStructureType" name="XR_TYPE_CAMERA_INTRINSICS_BD"/>
+            <enum offset="21"         extends="XrStructureType" name="XR_TYPE_CAMERA_EXTRINSICS_BD"/>
+            <enum offset="22"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPTURE_BEGIN_INFO_BD"/>
+            <enum offset="23"         extends="XrStructureType" name="XR_TYPE_CAMERA_IMAGE_ACQUIRE_INFO_BD"/>
+            <enum offset="24"         extends="XrStructureType" name="XR_TYPE_CAMERA_IMAGE_BD"/>
+            <enum offset="25"         extends="XrStructureType" name="XR_TYPE_CAMERA_IMAGE_DATA_RAW_BUFFER_BD"/>
+            <enum offset="26"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITIES_BD"/>
+            <enum offset="27"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_TYPES_ENUMERATE_INFO_BD"/>
+            <enum offset="28"         extends="XrStructureType" name="XR_TYPE_CAMERA_CAPABILITY_TYPES_BD"/>
+            <enum offset="29"         extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTY_TYPES_ENUMERATE_INFO_BD"/>
+            <enum offset="30"         extends="XrStructureType" name="XR_TYPE_CAMERA_PROPERTY_TYPES_BD"/>
+            <enum offset="31"         extends="XrStructureType" name="XR_TYPE_AVAILABLE_CAMERA_BD"/>
+
+            <enum offset="0"          extends="XrObjectType"    name="XR_OBJECT_TYPE_CAMERA_DEVICE_BD"                                        comment="XrCameraDeviceBD"/>
+            <enum offset="1"          extends="XrObjectType"    name="XR_OBJECT_TYPE_CAMERA_CAPTURE_SESSION_BD"                               comment="XrCameraCaptureSessionBD"/>
+
+            <type name="XrCameraIdBD"/>
+            <type name="XrCameraDeviceBD"/>
+            <type name="XrCameraCaptureSessionBD"/>
+            <type name="XrAvailableCamerasEnumerateInfoBD"/>
+            <type name="XrAvailableCameraBD"/>
+            <type name="XrCameraPropertyTypeBD"/>
+            <type name="XrCameraPropertyTypesEnumerateInfoBD"/>
+            <type name="XrCameraPropertyTypesBD"/>
+            <type name="XrCameraPropertiesGetInfoBD"/>
+            <type name="XrCameraPropertiesBD"/>
+            <type name="XrCameraPropertyBaseHeaderBD"/>
+            <type name="XrCameraFacingBD"/>
+            <type name="XrCameraPropertyFacingBD"/>
+            <type name="XrCameraPositionBD"/>
+            <type name="XrCameraPropertyPositionBD"/>
+            <type name="XrCameraTypeBD"/>
+            <type name="XrCameraPropertyCameraTypeBD"/>
+            <type name="XrCameraCapabilityTypeBD"/>
+            <type name="XrCameraCapabilityTypesEnumerateInfoBD"/>
+            <type name="XrCameraCapabilityTypesBD"/>
+            <type name="XrCameraSupportedCapabilitiesGetInfoBD"/>
+            <type name="XrCameraSupportedCapabilityBaseHeaderBD"/>
+            <type name="XrCameraSupportedCapabilitiesBD"/>
+            <type name="XrCameraCapabilityBaseHeaderBD"/>
+            <type name="XrCameraCapabilitiesBD"/>
+            <type name="XrCameraImageResolutionAndFrameRateBD"/>
+            <type name="XrCameraSupportedCapabilityImageResolutionAndFrameRateBD"/>
+            <type name="XrCameraCapabilityImageResolutionAndFrameRateBD"/>
+            <type name="XrCameraDataTransferTypeBD"/>
+            <type name="XrCameraSupportedCapabilityDataTransferTypeBD"/>
+            <type name="XrCameraCapabilityDataTransferTypeBD"/>
+            <type name="XrCameraImageFormatBD"/>
+            <type name="XrCameraSupportedCapabilityImageFormatBD"/>
+            <type name="XrCameraCapabilityImageFormatBD"/>
+            <type name="XrCameraModelBD"/>
+            <type name="XrCameraSupportedCapabilityCameraModelBD"/>
+            <type name="XrCameraCapabilityCameraModelBD"/>
+            <type name="XrCameraDeviceBD"/>
+            <type name="XrCameraDeviceCreateInfoBD"/>
+            <type name="XrCreateCameraDeviceCompletionBD"/>
+            <type name="XrCameraCaptureSessionBD"/>
+            <type name="XrCameraCaptureSessionCreateInfoBD"/>
+            <type name="XrCreateCameraCaptureSessionCompletionBD"/>
+            <type name="XrCameraIntrinsicsBD"/>
+            <type name="XrCameraExtrinsicsBD"/>
+            <type name="XrCameraCaptureBeginInfoBD"/>
+            <type name="XrCameraImageAcquireInfoBD"/>
+            <type name="XrCameraImageIdBD"/>
+            <type name="XrCameraImageBD"/>
+            <type name="XrCameraImageDataBaseHeaderBD"/>
+            <type name="XrCameraImageDataRawBufferBD"/>
+
+            <command name="xrEnumerateAvailableCamerasBD"/>
+            <command name="xrEnumerateCameraPropertyTypesBD"/>
+
+            <command name="xrGetCameraPropertiesBD"/>
+            <command name="xrEnumerateCameraCapabilityTypesBD"/>
+            <command name="xrGetCameraSupportedCapabilitiesBD"/>
+            <command name="xrCreateCameraDeviceAsyncBD"/>
+            <command name="xrCreateCameraDeviceCompleteBD"/>
+            <command name="xrDestroyCameraDeviceBD"/>
+            <command name="xrCreateCameraCaptureSessionAsyncBD"/>
+            <command name="xrCreateCameraCaptureSessionCompleteBD"/>
+            <command name="xrDestroyCameraCaptureSessionBD"/>
+            <command name="xrBeginCameraCaptureBD"/>
+            <command name="xrEndCameraCaptureBD"/>
+            <command name="xrAcquireCameraImageBD"/>
+            <command name="xrGetCameraImageDataBD"/>
+            <command name="xrReleaseCameraImageBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/android/mouse_interaction_android" title="ANDROID mouse interaction profile">
+            <user_path path="/user/mouse"/>
+            <component subpath="/input/aim/pose"                  type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/select/click"              type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/secondary_android/click"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/tertiary_android/click"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/scroll_android/value"      type="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_ANDROID_mouse_interaction" number="705" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                        name="XR_ANDROID_mouse_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_mouse_interaction&quot;" name="XR_ANDROID_MOUSE_INTERACTION_EXTENSION_NAME"/>
+            <interaction_profile name="/interaction_profiles/android/mouse_interaction_android"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

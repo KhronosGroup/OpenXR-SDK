@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrMarkerML</name>)</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrMarkerDetectorML</name>)</type>
+
+        <type name="XrMarkerDetectorProfileML" category="enum"/>
+        <type name="XrMarkerTypeML" category="enum"/>
+        <type name="XrMarkerArucoDictML" category="enum"/>
+        <type name="XrMarkerAprilTagDictML" category="enum"/>
+        <type name="XrMarkerDetectorFpsML" category="enum"/>
+        <type name="XrMarkerDetectorResolutionML" category="enum"/>
+        <type name="XrMarkerDetectorCameraML" category="enum"/>
+        <type name="XrMarkerDetectorCornerRefineMethodML" category="enum"/>
+        <type name="XrMarkerDetectorFullAnalysisIntervalML" category="enum"/>
+        <type name="XrMarkerDetectorStatusML" category="enum"/>
+
+        <type category="struct" name="XrSystemMarkerUnderstandingPropertiesML" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_MARKER_UNDERSTANDING_PROPERTIES_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsMarkerUnderstanding</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorCreateInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_CREATE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*               <name>next</name></member>
+            <member><type>XrMarkerDetectorProfileML</type> <name>profile</name></member>
+            <member><type>XrMarkerTypeML</type>            <name>markerType</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorArucoInfoML" structextends="XrMarkerDetectorCreateInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_ARUCO_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*         <name>next</name></member>
+            <member><type>XrMarkerArucoDictML</type> <name>arucoDict</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorSizeInfoML" structextends="XrMarkerDetectorCreateInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_SIZE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>markerLength</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorAprilTagInfoML" structextends="XrMarkerDetectorCreateInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_APRIL_TAG_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*            <name>next</name></member>
+            <member><type>XrMarkerAprilTagDictML</type> <name>aprilTagDict</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorCustomProfileInfoML" structextends="XrMarkerDetectorCreateInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_CUSTOM_PROFILE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                            <name>next</name></member>
+            <member><type>XrMarkerDetectorFpsML</type>                  <name>fpsHint</name></member>
+            <member><type>XrMarkerDetectorResolutionML</type>           <name>resolutionHint</name></member>
+            <member><type>XrMarkerDetectorCameraML</type>               <name>cameraHint</name></member>
+            <member><type>XrMarkerDetectorCornerRefineMethodML</type>   <name>cornerRefineMethod</name></member>
+            <member><type>XrBool32</type>                               <name>useEdgeRefinement</name></member>
+            <member><type>XrMarkerDetectorFullAnalysisIntervalML</type> <name>fullAnalysisIntervalHint</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorSnapshotInfoML">
+            <member values="XR_TYPE_MARKER_DETECTOR_SNAPSHOT_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerDetectorStateML" returnedonly="true">
+            <member values="XR_TYPE_MARKER_DETECTOR_STATE_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrMarkerDetectorStatusML</type> <name>state</name></member>
+        </type>
+
+        <type category="struct" name="XrMarkerSpaceCreateInfoML">
+            <member values="XR_TYPE_MARKER_SPACE_CREATE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrMarkerDetectorML</type> <name>markerDetector</name></member>
+            <member><type>XrMarkerML</type>         <name>marker</name></member>
+            <member><type>XrPosef</type>            <name>poseInMarkerSpace</name></member>
+        </type>
+    </types>
+
+    <enums name="XrMarkerDetectorProfileML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_PROFILE_DEFAULT_ML"       comment="Tracker profile that covers standard use cases. If this does not suite the needs of the application try the other profiles listed below."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_PROFILE_SPEED_ML"         comment="Optimized for speed. Use this profile to reduce the compute load and increase detection/tracker speed. This can result in low accuracy poses."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_PROFILE_ACCURACY_ML"      comment="Optimized for accuracy. Use this profile to optimize for accurate marker poses. This can cause increased load on the compute."/>
+        <enum value="3"   name="XR_MARKER_DETECTOR_PROFILE_SMALL_TARGETS_ML" comment="Optimized for small targets. Use this profile to optimize for markers that are small or for larger markers that need to be detected from afar."/>
+        <enum value="4"   name="XR_MARKER_DETECTOR_PROFILE_LARGE_FOV_ML"     comment="Optimized for FoV. Use this profile to be able to detect markers across a larger FoV. The marker tracker system will attempt to use multiple cameras to detect the markers."/>
+        <enum value="5"   name="XR_MARKER_DETECTOR_PROFILE_CUSTOM_ML"        comment="Custom Tracker Profile. The application can define a custom tracker profile. See slink:XrMarkerDetectorCustomProfileInfoML for more details."/>
+    </enums>
+
+    <enums name="XrMarkerTypeML" type="enum">
+        <enum value="0"   name="XR_MARKER_TYPE_ARUCO_ML"     comment="Aruco Marker detection and localization. The marker id of the Aruco marker is available via flink:xrGetMarkerNumberML."/>
+        <enum value="1"   name="XR_MARKER_TYPE_APRIL_TAG_ML" comment="AprilTag detection and localization. The marker id of the AprilTags is available via flink:xrGetMarkerNumberML."/>
+        <enum value="2"   name="XR_MARKER_TYPE_QR_ML"        comment="QR code detection and localization. The contents of the QR code is available via flink:xrGetMarkerStringML."/>
+        <enum value="3"   name="XR_MARKER_TYPE_EAN_13_ML"    comment="EAN-13, detection only, not locatable. The contents of the barcode is available via flink:xrGetMarkerStringML."/>
+        <enum value="4"   name="XR_MARKER_TYPE_UPC_A_ML"     comment="UPC-A, detection only, not locatable. The contents of the barcode is available via flink:xrGetMarkerStringML."/>
+        <enum value="5"   name="XR_MARKER_TYPE_CODE_128_ML"  comment="Code 128, detection only, not locatable. The contents of the barcode is available via flink:xrGetMarkerStringML."/>
+    </enums>
+
+    <enums name="XrMarkerArucoDictML" type="enum">
+        <enum value="0"    name="XR_MARKER_ARUCO_DICT_4X4_50_ML"   comment="4 by 4 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="1"    name="XR_MARKER_ARUCO_DICT_4X4_100_ML"  comment="4 by 4 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="2"    name="XR_MARKER_ARUCO_DICT_4X4_250_ML"  comment="4 by 4 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="3"    name="XR_MARKER_ARUCO_DICT_4X4_1000_ML" comment="4 by 4 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="4"    name="XR_MARKER_ARUCO_DICT_5X5_50_ML"   comment="5 by 5 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="5"    name="XR_MARKER_ARUCO_DICT_5X5_100_ML"  comment="5 by 5 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="6"    name="XR_MARKER_ARUCO_DICT_5X5_250_ML"  comment="5 by 5 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="7"    name="XR_MARKER_ARUCO_DICT_5X5_1000_ML" comment="5 by 5 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="8"    name="XR_MARKER_ARUCO_DICT_6X6_50_ML"   comment="6 by 6 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="9"    name="XR_MARKER_ARUCO_DICT_6X6_100_ML"  comment="6 by 6 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="10"   name="XR_MARKER_ARUCO_DICT_6X6_250_ML"  comment="6 by 6 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="11"   name="XR_MARKER_ARUCO_DICT_6X6_1000_ML" comment="6 by 6 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="12"   name="XR_MARKER_ARUCO_DICT_7X7_50_ML"   comment="7 by 7 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="13"   name="XR_MARKER_ARUCO_DICT_7X7_100_ML"  comment="7 by 7 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="14"   name="XR_MARKER_ARUCO_DICT_7X7_250_ML"  comment="7 by 7 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="15"   name="XR_MARKER_ARUCO_DICT_7X7_1000_ML" comment="7 by 7 pixel Aruco marker dictionary with 1000 IDs."/>
+    </enums>
+
+    <enums name="XrMarkerAprilTagDictML" type="enum">
+        <enum value="0"   name="XR_MARKER_APRIL_TAG_DICT_16H5_ML"  comment="4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes."/>
+        <enum value="1"   name="XR_MARKER_APRIL_TAG_DICT_25H9_ML"  comment="5 by 5 bits, minimum Hamming distance between any two codes = 9, 35 codes."/>
+        <enum value="2"   name="XR_MARKER_APRIL_TAG_DICT_36H10_ML" comment="6 by 6 bits, minimum Hamming distance between any two codes = 10, 2320 codes."/>
+        <enum value="3"   name="XR_MARKER_APRIL_TAG_DICT_36H11_ML" comment="6 by 6 bits, minimum Hamming distance between any two codes = 11, 587 codes."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorFpsML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_FPS_LOW_ML"    comment="Low FPS."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_FPS_MEDIUM_ML" comment="Medium FPS."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_FPS_HIGH_ML"   comment="High FPS."/>
+        <enum value="3"   name="XR_MARKER_DETECTOR_FPS_MAX_ML"    comment="Max possible FPS."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorResolutionML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_RESOLUTION_LOW_ML"    comment="Low Resolution."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_RESOLUTION_MEDIUM_ML" comment="Medium Resolution."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_RESOLUTION_HIGH_ML"   comment="High Resolution."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorCameraML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_CAMERA_RGB_CAMERA_ML"    comment="Single RGB camera."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_CAMERA_WORLD_CAMERAS_ML" comment="One or more world cameras."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorCornerRefineMethodML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_CORNER_REFINE_METHOD_NONE_ML"      comment="No refinement. Inaccurate corners."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_CORNER_REFINE_METHOD_SUBPIX_ML"    comment="Subpixel refinement. Corners have subpixel coordinates. High detection rate, very fast, reasonable accuracy."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_CORNER_REFINE_METHOD_CONTOUR_ML"   comment="Contour refinement. High detection rate, fast, reasonable accuracy."/>
+        <enum value="3"   name="XR_MARKER_DETECTOR_CORNER_REFINE_METHOD_APRIL_TAG_ML" comment="AprilTag refinement. Reasonable detection rate, slowest, but very accurate. Only valid with AprilTags."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorFullAnalysisIntervalML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_MAX_ML"    comment="Detector analyzes every frame fully."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_FAST_ML"   comment="Detector analyzes frame fully very often."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_MEDIUM_ML" comment="Detector analyzes frame fully a few times per second."/>
+        <enum value="3"   name="XR_MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_SLOW_ML"   comment="Detector analyzes frame fully about every second."/>
+    </enums>
+
+    <enums name="XrMarkerDetectorStatusML" type="enum">
+        <enum value="0"   name="XR_MARKER_DETECTOR_STATUS_PENDING_ML" comment="The marker detector is working on a new snapshot."/>
+        <enum value="1"   name="XR_MARKER_DETECTOR_STATUS_READY_ML"   comment="The marker detector is ready to be inspected."/>
+        <enum value="2"   name="XR_MARKER_DETECTOR_STATUS_ERROR_ML"   comment="The marker detector has encountered a fatal error."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_MARKER_DETECTOR_INVALID_CREATE_INFO_ML,XR_ERROR_MARKER_DETECTOR_PERMISSION_DENIED_ML,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateMarkerDetectorML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrMarkerDetectorCreateInfoML</type>* <name>createInfo</name></param>
+            <param><type>XrMarkerDetectorML</type>* <name>markerDetector</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyMarkerDetectorML</name></proto>
+            <param externsync="true_with_children"><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSnapshotMarkerDetectorML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerDetectorSnapshotInfoML</type>* <name>snapshotInfo</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkerDetectorStateML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerDetectorStateML</type>* <name>state</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkersML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param optional="true"><type>uint32_t</type> <name>markerCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>markerCountOutput</name></param>
+            <param optional="true" len="markerCapacityInput"><type>XrMarkerML</type>* <name>markers</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkerReprojectionErrorML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerML</type> <name>marker</name></param>
+            <param><type>float</type>* <name>reprojectionErrorMeters</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkerLengthML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerML</type> <name>marker</name></param>
+            <param><type>float</type>* <name>meters</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkerNumberML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerML</type> <name>marker</name></param>
+            <param><type>uint64_t</type>* <name>number</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMarkerStringML</name></proto>
+            <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
+            <param><type>XrMarkerML</type> <name>marker</name></param>
+            <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>bufferCountOutput</name></param>
+            <param optional="true" len="bufferCapacityInput"><type>char</type>* <name>buffer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_MARKER_DETECTOR_LOCATE_FAILED_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateMarkerSpaceML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrMarkerSpaceCreateInfoML</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>space</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_marker_understanding" number="139" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                      name="XR_ML_marker_understanding_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_marker_understanding&quot;" name="XR_ML_MARKER_UNDERSTANDING_EXTENSION_NAME"/>
+
+            <type name="XrMarkerML"/>
+            <type name="XrMarkerDetectorML"/>
+
+            <type name="XrMarkerDetectorProfileML"/>
+            <type name="XrMarkerTypeML"/>
+            <type name="XrMarkerArucoDictML"/>
+            <type name="XrMarkerAprilTagDictML"/>
+            <type name="XrMarkerDetectorFpsML"/>
+            <type name="XrMarkerDetectorResolutionML"/>
+            <type name="XrMarkerDetectorCameraML"/>
+            <type name="XrMarkerDetectorCornerRefineMethodML"/>
+            <type name="XrMarkerDetectorFullAnalysisIntervalML"/>
+            <type name="XrMarkerDetectorStatusML"/>
+
+            <type name="XrSystemMarkerUnderstandingPropertiesML"/>
+            <type name="XrMarkerDetectorCreateInfoML"/>
+            <type name="XrMarkerDetectorArucoInfoML"/>
+            <type name="XrMarkerDetectorSizeInfoML"/>
+            <type name="XrMarkerDetectorAprilTagInfoML"/>
+            <type name="XrMarkerDetectorCustomProfileInfoML"/>
+            <type name="XrMarkerDetectorSnapshotInfoML"/>
+            <type name="XrMarkerDetectorStateML"/>
+            <type name="XrMarkerSpaceCreateInfoML"/>
+
+            <command name="xrCreateMarkerDetectorML"/>
+            <command name="xrDestroyMarkerDetectorML"/>
+            <command name="xrSnapshotMarkerDetectorML"/>
+            <command name="xrGetMarkerDetectorStateML"/>
+            <command name="xrGetMarkersML"/>
+            <command name="xrGetMarkerReprojectionErrorML"/>
+            <command name="xrGetMarkerLengthML"/>
+            <command name="xrGetMarkerNumberML"/>
+            <command name="xrGetMarkerStringML"/>
+            <command name="xrCreateMarkerSpaceML"/>
+
+            <enum offset="0"         extends="XrObjectType"    name="XR_OBJECT_TYPE_MARKER_DETECTOR_ML"                 comment="XrMarkerDetectorML"/>
+
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_SYSTEM_MARKER_UNDERSTANDING_PROPERTIES_ML"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_CREATE_INFO_ML"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_ARUCO_INFO_ML"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_SIZE_INFO_ML"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_APRIL_TAG_INFO_ML"/>
+            <enum offset="5"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_CUSTOM_PROFILE_INFO_ML"/>
+            <enum offset="6"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_SNAPSHOT_INFO_ML"/>
+            <enum offset="7"         extends="XrStructureType" name="XR_TYPE_MARKER_DETECTOR_STATE_ML"/>
+            <enum offset="8"         extends="XrStructureType" name="XR_TYPE_MARKER_SPACE_CREATE_INFO_ML"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_MARKER_DETECTOR_PERMISSION_DENIED_ML"     comment="The com.magicleap.permission.MARKER_TRACKING permission was denied."/>
+            <enum offset="1" dir="-" extends="XrResult"        name="XR_ERROR_MARKER_DETECTOR_LOCATE_FAILED_ML"         comment="The specified marker could not be located spatially."/>
+            <enum offset="2" dir="-" extends="XrResult"        name="XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML"    comment="The marker queried does not contain data of the requested type."/>
+            <enum offset="3" dir="-" extends="XrResult"        name="XR_ERROR_MARKER_DETECTOR_INVALID_CREATE_INFO_ML"   comment="pname:createInfo contains mutually exclusive parameters, such as setting ename:XR_MARKER_DETECTOR_CORNER_REFINE_METHOD_APRIL_TAG_ML with ename:XR_MARKER_TYPE_ARUCO_ML."/>
+            <enum offset="4" dir="-" extends="XrResult"        name="XR_ERROR_MARKER_INVALID_ML"                        comment="The marker id passed to the function was invalid."/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrColorSpaceFB" category="enum"/>
+        <type category="struct" name="XrSystemColorSpacePropertiesFB" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_COLOR_SPACE_PROPERTIES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*          <name>next</name></member>
+            <member><type>XrColorSpaceFB</type> <name>colorSpace</name></member>
+        </type>
+    </types>
+
+    <enums name="XrColorSpaceFB" type="enum">
+        <enum value="0"   name="XR_COLOR_SPACE_UNMANAGED_FB"/>
+        <enum value="1"   name="XR_COLOR_SPACE_REC2020_FB"/>
+        <enum value="2"   name="XR_COLOR_SPACE_REC709_FB"/>
+        <enum value="3"   name="XR_COLOR_SPACE_RIFT_CV1_FB"/>
+        <enum value="4"   name="XR_COLOR_SPACE_RIFT_S_FB"/>
+        <enum value="5"   name="XR_COLOR_SPACE_QUEST_FB"/>
+        <enum value="6"   name="XR_COLOR_SPACE_P3_FB"/>
+        <enum value="7"   name="XR_COLOR_SPACE_ADOBE_RGB_FB"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateColorSpacesFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>colorSpaceCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>colorSpaceCountOutput</name></param>
+            <param optional="true" len="colorSpaceCapacityInput"><type>XrColorSpaceFB</type>* <name>colorSpaces</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_COLOR_SPACE_UNSUPPORTED_FB,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetColorSpaceFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrColorSpaceFB</type> <name>colorSpace</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_color_space" number="109" type="instance" supported="openxr">
+        <require>
+            <enum value="3"                             name="XR_FB_color_space_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_color_space&quot;" name="XR_FB_COLOR_SPACE_EXTENSION_NAME"/>
+
+            <type name="XrColorSpaceFB"/>
+            <type name="XrSystemColorSpacePropertiesFB"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_COLOR_SPACE_PROPERTIES_FB"/>
+
+            <command name="xrEnumerateColorSpacesFB"/>
+            <command name="xrSetColorSpaceFB"/>
+            <enum offset="0" dir="-" extends="XrResult" name="XR_ERROR_COLOR_SPACE_UNSUPPORTED_FB" comment="The color space is not supported by the runtime."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

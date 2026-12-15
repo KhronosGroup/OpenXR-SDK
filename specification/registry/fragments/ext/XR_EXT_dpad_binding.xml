@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrInteractionProfileDpadBindingEXT" parentstruct="XrBindingModificationBaseHeaderKHR">
+            <member values="XR_TYPE_INTERACTION_PROFILE_DPAD_BINDING_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                               <name>next</name></member>
+            <member><type>XrPath</type>                                    <name>binding</name></member>
+            <member><type>XrActionSet</type>                               <name>actionSet</name></member>
+            <member><type>float</type>                                     <name>forceThreshold</name></member>
+            <member><type>float</type>                                     <name>forceThresholdReleased</name></member>
+            <member><type>float</type>                                     <name>centerRegion</name></member>
+            <member><type>float</type>                                     <name>wedgeAngle</name></member>
+            <member><type>XrBool32</type>                                  <name>isSticky</name></member>
+            <member optional="true">const <type>XrHapticBaseHeader</type>* <name>onHaptic</name></member>
+            <member optional="true">const <type>XrHapticBaseHeader</type>* <name>offHaptic</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_EXT_dpad_binding" number="79" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_KHR_binding_modification" ratified="openxr">
+        <require>
+            <enum value="1"                               name="XR_EXT_dpad_binding_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_dpad_binding&quot;" name="XR_EXT_DPAD_BINDING_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"    name="XR_TYPE_INTERACTION_PROFILE_DPAD_BINDING_EXT"/>
+            <type name="XrInteractionProfileDpadBindingEXT"/>
+
+            <!--
+                Only core 1.0 interaction profiles get extended here.
+                Others get this pose added in a nested <require depends="XR_EXT_dpad_binding">
+                inside the extension and/or feature that adds them.
+            -->
+            <extend interaction_profile_path="/interaction_profiles/google/daydream_controller">
+                <component subpath="/input/trackpad/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_controller">
+                <component subpath="/input/trackpad/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/go_controller">
+                <component subpath="/input/trackpad/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/touch_controller">
+                <component subpath="/input/thumbstick/dpad_up"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_down"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_left"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_right"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/microsoft/motion_controller">
+                <component subpath="/input/trackpad/dpad_up"        type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_up"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_down"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_left"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_right"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/microsoft/xbox_controller">
+                <component subpath="/input/thumbstick_left/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_left/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_left/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_left/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_right/dpad_up"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_right/dpad_down"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_right/dpad_left"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick_right/dpad_right"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/valve/index_controller">
+                <component subpath="/input/trackpad/dpad_up"        type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_up"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_down"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_left"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_right"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

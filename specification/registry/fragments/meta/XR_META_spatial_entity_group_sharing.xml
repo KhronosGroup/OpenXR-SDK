@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrShareSpacesRecipientGroupsMETA" parentstruct="XrShareSpacesRecipientBaseHeaderMETA">
+            <member values="XR_TYPE_SHARE_SPACES_RECIPIENT_GROUPS_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>uint32_t</type>                 <name>groupCount</name></member>
+            <member len="groupCount"><type>XrUuid</type>* <name>groups</name></member>
+        </type>
+        <type category="struct" name="XrSpaceGroupUuidFilterInfoMETA" structextends="XrSpaceQueryInfoBaseHeaderFB">
+            <member values="XR_TYPE_SPACE_GROUP_UUID_FILTER_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuid</type>      <name>groupUuid</name></member>
+        </type>
+        <type category="struct" name="XrSystemSpatialEntityGroupSharingPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_ENTITY_GROUP_SHARING_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialEntityGroupSharing</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_META_spatial_entity_group_sharing" number="573" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                name="XR_META_spatial_entity_group_sharing_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_spatial_entity_group_sharing&quot;" name="XR_META_SPATIAL_ENTITY_GROUP_SHARING_EXTENSION_NAME"/>
+
+            <enum offset="2"   dir="-" extends="XrResult"                  name="XR_ERROR_SPACE_GROUP_NOT_FOUND_META"                         comment="The group UUID was not found within the runtime"/>
+
+            <enum offset="0"           extends="XrStructureType"           name="XR_TYPE_SHARE_SPACES_RECIPIENT_GROUPS_META"/>
+            <enum offset="1"           extends="XrStructureType"           name="XR_TYPE_SPACE_GROUP_UUID_FILTER_INFO_META"/>
+            <enum offset="100"         extends="XrStructureType"           name="XR_TYPE_SYSTEM_SPATIAL_ENTITY_GROUP_SHARING_PROPERTIES_META"/>
+
+            <type name="XrSystemSpatialEntityGroupSharingPropertiesMETA"/>
+        </require>
+        <require depends="XR_META_spatial_entity_sharing">
+            <type name="XrShareSpacesRecipientGroupsMETA"/>
+        </require>
+        <require depends="XR_FB_spatial_entity_query">
+            <type name="XrSpaceGroupUuidFilterInfoMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

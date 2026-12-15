@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_FACIAL_EXPRESSION_EYE_COUNT_HTC</name> 14</type>
+        <type category="define">
+#define <name>XR_FACIAL_EXPRESSION_LIP_COUNT_HTC</name> 37</type>
+
+        <type category="handle" parent="XrInstance"><type>XR_DEFINE_HANDLE</type>(<name>XrFacialTrackerHTC</name>)</type>
+
+        <type name="XrFacialTrackingTypeHTC" category="enum"/>
+        <type name="XrEyeExpressionHTC" category="enum"/>
+        <type name="XrLipExpressionHTC" category="enum"/>
+
+        <type category="struct" name="XrFacialTrackerCreateInfoHTC">
+            <member values="XR_TYPE_FACIAL_TRACKER_CREATE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrFacialTrackingTypeHTC</type> <name>facialTrackingType</name></member>
+        </type>
+        <type category="struct" name="XrSystemFacialTrackingPropertiesHTC" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FACIAL_TRACKING_PROPERTIES_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportEyeFacialTracking</name></member>
+            <member><type>XrBool32</type> <name>supportLipFacialTracking</name></member>
+        </type>
+        <type category="struct" name="XrFacialExpressionsHTC">
+            <member values="XR_TYPE_FACIAL_EXPRESSIONS_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>isActive</name></member>
+            <member><type>XrTime</type>      <name>sampleTime</name></member>
+            <member><type>uint32_t</type>    <name>expressionCount</name></member>
+            <member><type>float</type>*      <name>expressionWeightings</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFacialTrackingTypeHTC" type="enum">
+        <enum value="1"   name="XR_FACIAL_TRACKING_TYPE_EYE_DEFAULT_HTC" comment="Specifies this handle will observe eye expressions, with values indexed by elink:XrEyeExpressionHTC whose count is dlink:XR_FACIAL_EXPRESSION_EYE_COUNT_HTC."/>
+        <enum value="2"   name="XR_FACIAL_TRACKING_TYPE_LIP_DEFAULT_HTC" comment="Specifies this handle will observe lip expressions, with values indexed by elink:XrLipExpressionHTC whose count is dlink:XR_FACIAL_EXPRESSION_LIP_COUNT_HTC."/>
+    </enums>
+
+    <enums name="XrEyeExpressionHTC" type="enum">
+        <enum value="0"    name="XR_EYE_EXPRESSION_LEFT_BLINK_HTC"/>
+        <enum value="1"    name="XR_EYE_EXPRESSION_LEFT_WIDE_HTC"/>
+        <enum value="2"    name="XR_EYE_EXPRESSION_RIGHT_BLINK_HTC"/>
+        <enum value="3"    name="XR_EYE_EXPRESSION_RIGHT_WIDE_HTC"/>
+        <enum value="4"    name="XR_EYE_EXPRESSION_LEFT_SQUEEZE_HTC"/>
+        <enum value="5"    name="XR_EYE_EXPRESSION_RIGHT_SQUEEZE_HTC"/>
+        <enum value="6"    name="XR_EYE_EXPRESSION_LEFT_DOWN_HTC"/>
+        <enum value="7"    name="XR_EYE_EXPRESSION_RIGHT_DOWN_HTC"/>
+        <enum value="8"    name="XR_EYE_EXPRESSION_LEFT_OUT_HTC"/>
+        <enum value="9"    name="XR_EYE_EXPRESSION_RIGHT_IN_HTC"/>
+        <enum value="10"   name="XR_EYE_EXPRESSION_LEFT_IN_HTC"/>
+        <enum value="11"   name="XR_EYE_EXPRESSION_RIGHT_OUT_HTC"/>
+        <enum value="12"   name="XR_EYE_EXPRESSION_LEFT_UP_HTC"/>
+        <enum value="13"   name="XR_EYE_EXPRESSION_RIGHT_UP_HTC"/>
+    </enums>
+
+    <enums name="XrLipExpressionHTC" type="enum">
+        <enum value="0"    name="XR_LIP_EXPRESSION_JAW_RIGHT_HTC"/>
+        <enum value="1"    name="XR_LIP_EXPRESSION_JAW_LEFT_HTC"/>
+        <enum value="2"    name="XR_LIP_EXPRESSION_JAW_FORWARD_HTC"/>
+        <enum value="3"    name="XR_LIP_EXPRESSION_JAW_OPEN_HTC"/>
+        <enum value="4"    name="XR_LIP_EXPRESSION_MOUTH_APE_SHAPE_HTC"/>
+        <enum value="5"    name="XR_LIP_EXPRESSION_MOUTH_UPPER_RIGHT_HTC"/>
+        <enum value="6"    name="XR_LIP_EXPRESSION_MOUTH_UPPER_LEFT_HTC"/>
+        <enum value="7"    name="XR_LIP_EXPRESSION_MOUTH_LOWER_RIGHT_HTC"/>
+        <enum value="8"    name="XR_LIP_EXPRESSION_MOUTH_LOWER_LEFT_HTC"/>
+        <enum value="9"    name="XR_LIP_EXPRESSION_MOUTH_UPPER_OVERTURN_HTC"/>
+        <enum value="10"   name="XR_LIP_EXPRESSION_MOUTH_LOWER_OVERTURN_HTC"/>
+        <enum value="11"   name="XR_LIP_EXPRESSION_MOUTH_POUT_HTC"/>
+        <enum value="12"   name="XR_LIP_EXPRESSION_MOUTH_RAISER_RIGHT_HTC"/>
+        <enum value="13"   name="XR_LIP_EXPRESSION_MOUTH_RAISER_LEFT_HTC"/>
+        <enum value="14"   name="XR_LIP_EXPRESSION_MOUTH_STRETCHER_RIGHT_HTC"/>
+        <enum value="15"   name="XR_LIP_EXPRESSION_MOUTH_STRETCHER_LEFT_HTC"/>
+        <enum value="16"   name="XR_LIP_EXPRESSION_CHEEK_PUFF_RIGHT_HTC"/>
+        <enum value="17"   name="XR_LIP_EXPRESSION_CHEEK_PUFF_LEFT_HTC"/>
+        <enum value="18"   name="XR_LIP_EXPRESSION_CHEEK_SUCK_HTC"/>
+        <enum value="19"   name="XR_LIP_EXPRESSION_MOUTH_UPPER_UPRIGHT_HTC"/>
+        <enum value="20"   name="XR_LIP_EXPRESSION_MOUTH_UPPER_UPLEFT_HTC"/>
+        <enum value="21"   name="XR_LIP_EXPRESSION_MOUTH_LOWER_DOWNRIGHT_HTC"/>
+        <enum value="22"   name="XR_LIP_EXPRESSION_MOUTH_LOWER_DOWNLEFT_HTC"/>
+        <enum value="23"   name="XR_LIP_EXPRESSION_MOUTH_UPPER_INSIDE_HTC"/>
+        <enum value="24"   name="XR_LIP_EXPRESSION_MOUTH_LOWER_INSIDE_HTC"/>
+        <enum value="25"   name="XR_LIP_EXPRESSION_MOUTH_LOWER_OVERLAY_HTC"/>
+        <enum value="26"   name="XR_LIP_EXPRESSION_TONGUE_LONGSTEP1_HTC"/>
+        <enum value="27"   name="XR_LIP_EXPRESSION_TONGUE_LEFT_HTC"/>
+        <enum value="28"   name="XR_LIP_EXPRESSION_TONGUE_RIGHT_HTC"/>
+        <enum value="29"   name="XR_LIP_EXPRESSION_TONGUE_UP_HTC"/>
+        <enum value="30"   name="XR_LIP_EXPRESSION_TONGUE_DOWN_HTC"/>
+        <enum value="31"   name="XR_LIP_EXPRESSION_TONGUE_ROLL_HTC"/>
+        <enum value="32"   name="XR_LIP_EXPRESSION_TONGUE_LONGSTEP2_HTC"/>
+        <enum value="33"   name="XR_LIP_EXPRESSION_TONGUE_UPRIGHT_MORPH_HTC"/>
+        <enum value="34"   name="XR_LIP_EXPRESSION_TONGUE_UPLEFT_MORPH_HTC"/>
+        <enum value="35"   name="XR_LIP_EXPRESSION_TONGUE_DOWNRIGHT_MORPH_HTC"/>
+        <enum value="36"   name="XR_LIP_EXPRESSION_TONGUE_DOWNLEFT_MORPH_HTC"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFacialTrackerHTC</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFacialTrackerCreateInfoHTC</type>* <name>createInfo</name></param>
+            <param><type>XrFacialTrackerHTC</type>* <name>facialTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFacialTrackerHTC</name></proto>
+            <param externsync="true_with_children"><type>XrFacialTrackerHTC</type> <name>facialTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFacialExpressionsHTC</name></proto>
+            <param><type>XrFacialTrackerHTC</type> <name>facialTracker</name></param>
+            <param><type>XrFacialExpressionsHTC</type>* <name>facialExpressions</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_HTC_facial_tracking" number="105" type="instance" supported="openxr">
+        <require>
+            <enum value="3"                                  name="XR_HTC_facial_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_facial_tracking&quot;" name="XR_HTC_FACIAL_TRACKING_EXTENSION_NAME"/>
+
+            <type name="XrFacialTrackerHTC"/>
+            <type name="XrSystemFacialTrackingPropertiesHTC"/>
+            <type name="XrFacialExpressionsHTC"/>
+            <type name="XrEyeExpressionHTC"/>
+            <type name="XrLipExpressionHTC"/>
+            <type name="XrFacialTrackerCreateInfoHTC"/>
+            <type name="XrFacialTrackingTypeHTC"/>
+            <type name="XR_FACIAL_EXPRESSION_EYE_COUNT_HTC"/>
+            <type name="XR_FACIAL_EXPRESSION_LIP_COUNT_HTC"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_FACIAL_TRACKER_HTC"             comment="XrFacialTrackerHTC"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_FACIAL_TRACKING_PROPERTIES_HTC"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_FACIAL_TRACKER_CREATE_INFO_HTC"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_FACIAL_EXPRESSIONS_HTC"/>
+
+            <command name="xrCreateFacialTrackerHTC"/>
+            <command name="xrDestroyFacialTrackerHTC"/>
+            <command name="xrGetFacialExpressionsHTC"/>
+
+            <enum extends="XrLipExpressionHTC" name="XR_LIP_EXPRESSION_MOUTH_SMILE_RIGHT_HTC" alias="XR_LIP_EXPRESSION_MOUTH_RAISER_RIGHT_HTC"    comment="Backward-compatibility alias for deprecated name."/>
+            <enum extends="XrLipExpressionHTC" name="XR_LIP_EXPRESSION_MOUTH_SMILE_LEFT_HTC"  alias="XR_LIP_EXPRESSION_MOUTH_RAISER_LEFT_HTC"     comment="Backward-compatibility alias for deprecated name."/>
+            <enum extends="XrLipExpressionHTC" name="XR_LIP_EXPRESSION_MOUTH_SAD_RIGHT_HTC"   alias="XR_LIP_EXPRESSION_MOUTH_STRETCHER_RIGHT_HTC" comment="Backward-compatibility alias for deprecated name."/>
+            <enum extends="XrLipExpressionHTC" name="XR_LIP_EXPRESSION_MOUTH_SAD_LEFT_HTC"    alias="XR_LIP_EXPRESSION_MOUTH_STRETCHER_LEFT_HTC"  comment="Backward-compatibility alias for deprecated name."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_FACE_EXPRESSSION_SET_DEFAULT_FB</name> XR_FACE_EXPRESSION_SET_DEFAULT_FB</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrFaceTrackerFB</name>)</type>
+
+        <type name="XrFaceExpressionFB" category="enum"/>
+        <type name="XrFaceExpressionSetFB" category="enum"/>
+        <type name="XrFaceConfidenceFB" category="enum"/>
+
+        <type category="struct" name="XrSystemFaceTrackingPropertiesFB" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FACE_TRACKING_PROPERTIES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFaceTracking</name></member>
+        </type>
+        <type category="struct" name="XrFaceTrackerCreateInfoFB">
+            <member values="XR_TYPE_FACE_TRACKER_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrFaceExpressionSetFB</type> <name>faceExpressionSet</name></member>
+        </type>
+        <type category="struct" name="XrFaceExpressionInfoFB">
+            <member values="XR_TYPE_FACE_EXPRESSION_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrFaceExpressionStatusFB">
+            <member><type>XrBool32</type> <name>isValid</name></member>
+            <member><type>XrBool32</type> <name>isEyeFollowingBlendshapesValid</name></member>
+        </type>
+        <type category="struct" name="XrFaceExpressionWeightsFB">
+            <member values="XR_TYPE_FACE_EXPRESSION_WEIGHTS_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                        <name>next</name></member>
+            <member><type>uint32_t</type>                     <name>weightCount</name></member>
+            <member len="weightCount"><type>float</type>*     <name>weights</name></member>
+            <member><type>uint32_t</type>                     <name>confidenceCount</name></member>
+            <member len="confidenceCount"><type>float</type>* <name>confidences</name></member>
+            <member><type>XrFaceExpressionStatusFB</type>     <name>status</name></member>
+            <member><type>XrTime</type>                       <name>time</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFaceExpressionFB" type="enum">
+        <enum value="0"    name="XR_FACE_EXPRESSION_BROW_LOWERER_L_FB"/>
+        <enum value="1"    name="XR_FACE_EXPRESSION_BROW_LOWERER_R_FB"/>
+        <enum value="2"    name="XR_FACE_EXPRESSION_CHEEK_PUFF_L_FB"/>
+        <enum value="3"    name="XR_FACE_EXPRESSION_CHEEK_PUFF_R_FB"/>
+        <enum value="4"    name="XR_FACE_EXPRESSION_CHEEK_RAISER_L_FB"/>
+        <enum value="5"    name="XR_FACE_EXPRESSION_CHEEK_RAISER_R_FB"/>
+        <enum value="6"    name="XR_FACE_EXPRESSION_CHEEK_SUCK_L_FB"/>
+        <enum value="7"    name="XR_FACE_EXPRESSION_CHEEK_SUCK_R_FB"/>
+        <enum value="8"    name="XR_FACE_EXPRESSION_CHIN_RAISER_B_FB"/>
+        <enum value="9"    name="XR_FACE_EXPRESSION_CHIN_RAISER_T_FB"/>
+        <enum value="10"   name="XR_FACE_EXPRESSION_DIMPLER_L_FB"/>
+        <enum value="11"   name="XR_FACE_EXPRESSION_DIMPLER_R_FB"/>
+        <enum value="12"   name="XR_FACE_EXPRESSION_EYES_CLOSED_L_FB"/>
+        <enum value="13"   name="XR_FACE_EXPRESSION_EYES_CLOSED_R_FB"/>
+        <enum value="14"   name="XR_FACE_EXPRESSION_EYES_LOOK_DOWN_L_FB"/>
+        <enum value="15"   name="XR_FACE_EXPRESSION_EYES_LOOK_DOWN_R_FB"/>
+        <enum value="16"   name="XR_FACE_EXPRESSION_EYES_LOOK_LEFT_L_FB"/>
+        <enum value="17"   name="XR_FACE_EXPRESSION_EYES_LOOK_LEFT_R_FB"/>
+        <enum value="18"   name="XR_FACE_EXPRESSION_EYES_LOOK_RIGHT_L_FB"/>
+        <enum value="19"   name="XR_FACE_EXPRESSION_EYES_LOOK_RIGHT_R_FB"/>
+        <enum value="20"   name="XR_FACE_EXPRESSION_EYES_LOOK_UP_L_FB"/>
+        <enum value="21"   name="XR_FACE_EXPRESSION_EYES_LOOK_UP_R_FB"/>
+        <enum value="22"   name="XR_FACE_EXPRESSION_INNER_BROW_RAISER_L_FB"/>
+        <enum value="23"   name="XR_FACE_EXPRESSION_INNER_BROW_RAISER_R_FB"/>
+        <enum value="24"   name="XR_FACE_EXPRESSION_JAW_DROP_FB"/>
+        <enum value="25"   name="XR_FACE_EXPRESSION_JAW_SIDEWAYS_LEFT_FB"/>
+        <enum value="26"   name="XR_FACE_EXPRESSION_JAW_SIDEWAYS_RIGHT_FB"/>
+        <enum value="27"   name="XR_FACE_EXPRESSION_JAW_THRUST_FB"/>
+        <enum value="28"   name="XR_FACE_EXPRESSION_LID_TIGHTENER_L_FB"/>
+        <enum value="29"   name="XR_FACE_EXPRESSION_LID_TIGHTENER_R_FB"/>
+        <enum value="30"   name="XR_FACE_EXPRESSION_LIP_CORNER_DEPRESSOR_L_FB"/>
+        <enum value="31"   name="XR_FACE_EXPRESSION_LIP_CORNER_DEPRESSOR_R_FB"/>
+        <enum value="32"   name="XR_FACE_EXPRESSION_LIP_CORNER_PULLER_L_FB"/>
+        <enum value="33"   name="XR_FACE_EXPRESSION_LIP_CORNER_PULLER_R_FB"/>
+        <enum value="34"   name="XR_FACE_EXPRESSION_LIP_FUNNELER_LB_FB"/>
+        <enum value="35"   name="XR_FACE_EXPRESSION_LIP_FUNNELER_LT_FB"/>
+        <enum value="36"   name="XR_FACE_EXPRESSION_LIP_FUNNELER_RB_FB"/>
+        <enum value="37"   name="XR_FACE_EXPRESSION_LIP_FUNNELER_RT_FB"/>
+        <enum value="38"   name="XR_FACE_EXPRESSION_LIP_PRESSOR_L_FB"/>
+        <enum value="39"   name="XR_FACE_EXPRESSION_LIP_PRESSOR_R_FB"/>
+        <enum value="40"   name="XR_FACE_EXPRESSION_LIP_PUCKER_L_FB"/>
+        <enum value="41"   name="XR_FACE_EXPRESSION_LIP_PUCKER_R_FB"/>
+        <enum value="42"   name="XR_FACE_EXPRESSION_LIP_STRETCHER_L_FB"/>
+        <enum value="43"   name="XR_FACE_EXPRESSION_LIP_STRETCHER_R_FB"/>
+        <enum value="44"   name="XR_FACE_EXPRESSION_LIP_SUCK_LB_FB"/>
+        <enum value="45"   name="XR_FACE_EXPRESSION_LIP_SUCK_LT_FB"/>
+        <enum value="46"   name="XR_FACE_EXPRESSION_LIP_SUCK_RB_FB"/>
+        <enum value="47"   name="XR_FACE_EXPRESSION_LIP_SUCK_RT_FB"/>
+        <enum value="48"   name="XR_FACE_EXPRESSION_LIP_TIGHTENER_L_FB"/>
+        <enum value="49"   name="XR_FACE_EXPRESSION_LIP_TIGHTENER_R_FB"/>
+        <enum value="50"   name="XR_FACE_EXPRESSION_LIPS_TOWARD_FB"/>
+        <enum value="51"   name="XR_FACE_EXPRESSION_LOWER_LIP_DEPRESSOR_L_FB"/>
+        <enum value="52"   name="XR_FACE_EXPRESSION_LOWER_LIP_DEPRESSOR_R_FB"/>
+        <enum value="53"   name="XR_FACE_EXPRESSION_MOUTH_LEFT_FB"/>
+        <enum value="54"   name="XR_FACE_EXPRESSION_MOUTH_RIGHT_FB"/>
+        <enum value="55"   name="XR_FACE_EXPRESSION_NOSE_WRINKLER_L_FB"/>
+        <enum value="56"   name="XR_FACE_EXPRESSION_NOSE_WRINKLER_R_FB"/>
+        <enum value="57"   name="XR_FACE_EXPRESSION_OUTER_BROW_RAISER_L_FB"/>
+        <enum value="58"   name="XR_FACE_EXPRESSION_OUTER_BROW_RAISER_R_FB"/>
+        <enum value="59"   name="XR_FACE_EXPRESSION_UPPER_LID_RAISER_L_FB"/>
+        <enum value="60"   name="XR_FACE_EXPRESSION_UPPER_LID_RAISER_R_FB"/>
+        <enum value="61"   name="XR_FACE_EXPRESSION_UPPER_LIP_RAISER_L_FB"/>
+        <enum value="62"   name="XR_FACE_EXPRESSION_UPPER_LIP_RAISER_R_FB"/>
+        <enum value="63"   name="XR_FACE_EXPRESSION_COUNT_FB"/>
+    </enums>
+
+    <enums name="XrFaceExpressionSetFB" type="enum">
+        <enum value="0"   name="XR_FACE_EXPRESSION_SET_DEFAULT_FB" comment="indicates that the created slink:XrFaceTrackerFB tracks the set of blend shapes described by elink:XrFaceExpressionFB enum, i.e. the flink:xrGetFaceExpressionWeightsFB function returns an array of blend shapes with the count of ename:XR_FACE_EXPRESSION_COUNT_FB and can: be indexed using elink:XrFaceExpressionFB."/>
+    </enums>
+
+    <enums name="XrFaceConfidenceFB" type="enum">
+        <enum value="0"   name="XR_FACE_CONFIDENCE_LOWER_FACE_FB"/>
+        <enum value="1"   name="XR_FACE_CONFIDENCE_UPPER_FACE_FB"/>
+        <enum value="2"   name="XR_FACE_CONFIDENCE_COUNT_FB"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFaceTrackerFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFaceTrackerCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrFaceTrackerFB</type>* <name>faceTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFaceTrackerFB</name></proto>
+            <param externsync="true_with_children"><type>XrFaceTrackerFB</type> <name>faceTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFaceExpressionWeightsFB</name></proto>
+            <param><type>XrFaceTrackerFB</type> <name>faceTracker</name></param>
+            <param>const <type>XrFaceExpressionInfoFB</type>* <name>expressionInfo</name></param>
+            <param><type>XrFaceExpressionWeightsFB</type>* <name>expressionWeights</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_face_tracking" number="202" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                               name="XR_FB_face_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_face_tracking&quot;" name="XR_FB_FACE_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrObjectType"       name="XR_OBJECT_TYPE_FACE_TRACKER_FB"     comment="XrFaceTrackerFB"/>
+            <type name="XrFaceTrackerFB"/>
+
+            <type name="XrFaceExpressionFB"/>
+            <type name="XrFaceExpressionSetFB"/>
+            <type name="XrFaceConfidenceFB"/>
+            <type name="XR_FACE_EXPRESSSION_SET_DEFAULT_FB"/>
+
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SYSTEM_FACE_TRACKING_PROPERTIES_FB"/>
+            <type name="XrSystemFaceTrackingPropertiesFB"/>
+
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_FACE_TRACKER_CREATE_INFO_FB"/>
+            <type name="XrFaceTrackerCreateInfoFB"/>
+
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_FACE_EXPRESSION_INFO_FB"/>
+            <type name="XrFaceExpressionInfoFB"/>
+
+            <type name="XrFaceExpressionStatusFB"/>
+
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_FACE_EXPRESSION_WEIGHTS_FB"/>
+            <type name="XrFaceExpressionWeightsFB"/>
+
+            <command name="xrCreateFaceTrackerFB"/>
+            <command name="xrDestroyFaceTrackerFB"/>
+            <command name="xrGetFaceExpressionWeightsFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

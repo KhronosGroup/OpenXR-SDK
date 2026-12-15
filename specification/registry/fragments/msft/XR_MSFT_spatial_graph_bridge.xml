@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpatialGraphNodeTypeMSFT" category="enum"/>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrSpatialGraphNodeBindingMSFT</name>)</type>
+        <type category="struct" name="XrSpatialGraphNodeSpaceCreateInfoMSFT">
+            <member values="XR_TYPE_SPATIAL_GRAPH_NODE_SPACE_CREATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                            <name>next</name></member>
+            <member><type>XrSpatialGraphNodeTypeMSFT</type>             <name>nodeType</name></member>
+            <member><type>uint8_t</type>                                <name>nodeId</name>[<enum>XR_GUID_SIZE_MSFT</enum>]</member>
+            <member><type>XrPosef</type>                                <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrSpatialGraphStaticNodeBindingCreateInfoMSFT">
+            <member values="XR_TYPE_SPATIAL_GRAPH_STATIC_NODE_BINDING_CREATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrPosef</type>     <name>poseInSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrSpatialGraphNodeBindingPropertiesGetInfoMSFT">
+            <member values="XR_TYPE_SPATIAL_GRAPH_NODE_BINDING_PROPERTIES_GET_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrSpatialGraphNodeBindingPropertiesMSFT">
+            <member values="XR_TYPE_SPATIAL_GRAPH_NODE_BINDING_PROPERTIES_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*   <name>next</name></member>
+            <member><type>uint8_t</type> <name>nodeId</name>[<enum>XR_GUID_SIZE_MSFT</enum>]</member>
+            <member><type>XrPosef</type> <name>poseInNodeSpace</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialGraphNodeTypeMSFT" type="enum">
+        <enum value="1"   name="XR_SPATIAL_GRAPH_NODE_TYPE_STATIC_MSFT"/>
+        <enum value="2"   name="XR_SPATIAL_GRAPH_NODE_TYPE_DYNAMIC_MSFT"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialGraphNodeSpaceMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpatialGraphNodeSpaceCreateInfoMSFT</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>space</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrTryCreateSpatialGraphStaticNodeBindingMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpatialGraphStaticNodeBindingCreateInfoMSFT</type>* <name>createInfo</name></param>
+            <param><type>XrSpatialGraphNodeBindingMSFT</type>* <name>nodeBinding</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySpatialGraphNodeBindingMSFT</name></proto>
+            <param externsync="true_with_children"><type>XrSpatialGraphNodeBindingMSFT</type> <name>nodeBinding</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpatialGraphNodeBindingPropertiesMSFT</name></proto>
+            <param><type>XrSpatialGraphNodeBindingMSFT</type> <name>nodeBinding</name></param>
+            <param optional="true">const <type>XrSpatialGraphNodeBindingPropertiesGetInfoMSFT</type>* <name>getInfo</name></param>
+            <param><type>XrSpatialGraphNodeBindingPropertiesMSFT</type>* <name>properties</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_spatial_graph_bridge" number="50" type="instance" supported="openxr" deprecatedby="">
+        <require>
+            <enum value="2"                                        name="XR_MSFT_spatial_graph_bridge_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_spatial_graph_bridge&quot;" name="XR_MSFT_SPATIAL_GRAPH_BRIDGE_EXTENSION_NAME"/>
+            <type name="XrSpatialGraphNodeBindingMSFT"/>
+            <type name="XrSpatialGraphNodeTypeMSFT"/>
+            <type name="XrSpatialGraphNodeSpaceCreateInfoMSFT"/>
+            <type name="XrSpatialGraphStaticNodeBindingCreateInfoMSFT"/>
+            <type name="XrSpatialGraphNodeBindingPropertiesGetInfoMSFT"/>
+            <type name="XrSpatialGraphNodeBindingPropertiesMSFT"/>
+            <command name="xrCreateSpatialGraphNodeSpaceMSFT"/>
+            <command name="xrTryCreateSpatialGraphStaticNodeBindingMSFT"/>
+            <command name="xrDestroySpatialGraphNodeBindingMSFT"/>
+            <command name="xrGetSpatialGraphNodeBindingPropertiesMSFT"/>
+            <enum value="16"                           name="XR_GUID_SIZE_MSFT"/>
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_SPATIAL_GRAPH_NODE_BINDING_MSFT"              comment="XrSpatialGraphNodeBindingMSFT"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_GRAPH_NODE_SPACE_CREATE_INFO_MSFT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_GRAPH_STATIC_NODE_BINDING_CREATE_INFO_MSFT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_GRAPH_NODE_BINDING_PROPERTIES_GET_INFO_MSFT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_SPATIAL_GRAPH_NODE_BINDING_PROPERTIES_MSFT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

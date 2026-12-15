@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_META_automatic_layer_filter" number="272" type="instance" depends="XR_VERSION_1_0+XR_FB_composition_layer_settings" supported="openxr">
+        <require>
+            <enum value="1"                                                 name="XR_META_automatic_layer_filter_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_automatic_layer_filter&quot;"        name="XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME"/>
+            <enum bitpos="5" extends="XrCompositionLayerSettingsFlagBitsFB" name="XR_COMPOSITION_LAYER_SETTINGS_AUTO_LAYER_FILTER_BIT_META" comment="Indicates compositor may: automatically toggle a texture filtering mechanism to improve visual quality of layer. This must: not be the only bit set. (Added by apiext:XR_META_automatic_layer_filter)"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

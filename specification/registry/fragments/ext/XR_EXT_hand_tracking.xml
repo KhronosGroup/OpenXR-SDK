@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_HAND_JOINT_COUNT_EXT</name> 26</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrHandTrackerEXT</name>)</type>
+
+        <type name="XrHandEXT" category="enum"/>
+        <type name="XrHandJointEXT" category="enum"/>
+        <type name="XrHandJointSetEXT" category="enum"/>
+
+        <type category="struct" name="XrSystemHandTrackingPropertiesEXT" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsHandTracking</name></member>
+        </type>
+        <type category="struct" name="XrHandTrackerCreateInfoEXT">
+            <member values="XR_TYPE_HAND_TRACKER_CREATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*       <name>next</name></member>
+            <member><type>XrHandEXT</type>         <name>hand</name></member>
+            <member><type>XrHandJointSetEXT</type> <name>handJointSet</name></member>
+        </type>
+        <type category="struct" name="XrHandJointsLocateInfoEXT">
+            <member values="XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrHandJointLocationEXT">
+            <member optional="true"><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>                              <name>pose</name></member>
+            <member><type>float</type>                                <name>radius</name></member>
+        </type>
+        <type category="struct" name="XrHandJointVelocityEXT" returnedonly="true">
+            <member optional="true"><type>XrSpaceVelocityFlags</type> <name>velocityFlags</name></member>
+            <member><type>XrVector3f</type>                           <name>linearVelocity</name></member>
+            <member><type>XrVector3f</type>                           <name>angularVelocity</name></member>
+        </type>
+        <type category="struct" name="XrHandJointLocationsEXT">
+            <member values="XR_TYPE_HAND_JOINT_LOCATIONS_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                    <name>next</name></member>
+            <member><type>XrBool32</type>                                 <name>isActive</name></member>
+            <member><type>uint32_t</type>                                 <name>jointCount</name></member>
+            <member len="jointCount"><type>XrHandJointLocationEXT</type>* <name>jointLocations</name></member>
+        </type>
+        <type category="struct" name="XrHandJointVelocitiesEXT" structextends="XrHandJointLocationsEXT">
+            <member values="XR_TYPE_HAND_JOINT_VELOCITIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                    <name>next</name></member>
+            <member><type>uint32_t</type>                                 <name>jointCount</name></member>
+            <member len="jointCount"><type>XrHandJointVelocityEXT</type>* <name>jointVelocities</name></member>
+        </type>
+    </types>
+
+    <enums name="XrHandEXT" type="enum">
+        <enum value="1"   name="XR_HAND_LEFT_EXT"/>
+        <enum value="2"   name="XR_HAND_RIGHT_EXT"/>
+    </enums>
+
+    <enums name="XrHandJointEXT" type="enum">
+        <enum value="0"    name="XR_HAND_JOINT_PALM_EXT"/>
+        <enum value="1"    name="XR_HAND_JOINT_WRIST_EXT"/>
+        <enum value="2"    name="XR_HAND_JOINT_THUMB_METACARPAL_EXT"/>
+        <enum value="3"    name="XR_HAND_JOINT_THUMB_PROXIMAL_EXT"/>
+        <enum value="4"    name="XR_HAND_JOINT_THUMB_DISTAL_EXT"/>
+        <enum value="5"    name="XR_HAND_JOINT_THUMB_TIP_EXT"/>
+        <enum value="6"    name="XR_HAND_JOINT_INDEX_METACARPAL_EXT"/>
+        <enum value="7"    name="XR_HAND_JOINT_INDEX_PROXIMAL_EXT"/>
+        <enum value="8"    name="XR_HAND_JOINT_INDEX_INTERMEDIATE_EXT"/>
+        <enum value="9"    name="XR_HAND_JOINT_INDEX_DISTAL_EXT"/>
+        <enum value="10"   name="XR_HAND_JOINT_INDEX_TIP_EXT"/>
+        <enum value="11"   name="XR_HAND_JOINT_MIDDLE_METACARPAL_EXT"/>
+        <enum value="12"   name="XR_HAND_JOINT_MIDDLE_PROXIMAL_EXT"/>
+        <enum value="13"   name="XR_HAND_JOINT_MIDDLE_INTERMEDIATE_EXT"/>
+        <enum value="14"   name="XR_HAND_JOINT_MIDDLE_DISTAL_EXT"/>
+        <enum value="15"   name="XR_HAND_JOINT_MIDDLE_TIP_EXT"/>
+        <enum value="16"   name="XR_HAND_JOINT_RING_METACARPAL_EXT"/>
+        <enum value="17"   name="XR_HAND_JOINT_RING_PROXIMAL_EXT"/>
+        <enum value="18"   name="XR_HAND_JOINT_RING_INTERMEDIATE_EXT"/>
+        <enum value="19"   name="XR_HAND_JOINT_RING_DISTAL_EXT"/>
+        <enum value="20"   name="XR_HAND_JOINT_RING_TIP_EXT"/>
+        <enum value="21"   name="XR_HAND_JOINT_LITTLE_METACARPAL_EXT"/>
+        <enum value="22"   name="XR_HAND_JOINT_LITTLE_PROXIMAL_EXT"/>
+        <enum value="23"   name="XR_HAND_JOINT_LITTLE_INTERMEDIATE_EXT"/>
+        <enum value="24"   name="XR_HAND_JOINT_LITTLE_DISTAL_EXT"/>
+        <enum value="25"   name="XR_HAND_JOINT_LITTLE_TIP_EXT"/>
+    </enums>
+
+    <enums name="XrHandJointSetEXT" type="enum">
+        <enum value="0"   name="XR_HAND_JOINT_SET_DEFAULT_EXT"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateHandTrackerEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrHandTrackerCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrHandTrackerEXT</type>* <name>handTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyHandTrackerEXT</name></proto>
+            <param externsync="true_with_children"><type>XrHandTrackerEXT</type> <name>handTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateHandJointsEXT</name></proto>
+            <param><type>XrHandTrackerEXT</type> <name>handTracker</name></param>
+            <param>const <type>XrHandJointsLocateInfoEXT</type>* <name>locateInfo</name></param>
+            <param><type>XrHandJointLocationsEXT</type>* <name>locations</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_hand_tracking" number="52" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="4"                                name="XR_EXT_hand_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_hand_tracking&quot;" name="XR_EXT_HAND_TRACKING_EXTENSION_NAME"/>
+
+            <command name="xrCreateHandTrackerEXT"/>
+            <command name="xrDestroyHandTrackerEXT"/>
+            <command name="xrLocateHandJointsEXT"/>
+
+            <type name="XrHandEXT"/>
+            <type name="XrHandJointEXT"/>
+            <type name="XrHandJointSetEXT"/>
+
+            <type name="XrHandTrackerEXT"/>
+            <type name="XrSystemHandTrackingPropertiesEXT"/>
+            <type name="XrHandTrackerCreateInfoEXT"/>
+            <type name="XrHandJointsLocateInfoEXT"/>
+            <type name="XrHandJointLocationEXT"/>
+            <type name="XrHandJointVelocityEXT"/>
+            <type name="XrHandJointLocationsEXT"/>
+            <type name="XrHandJointVelocitiesEXT"/>
+            <type name="XR_HAND_JOINT_COUNT_EXT"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_HAND_TRACKER_EXT"             comment="XrHandTrackerEXT"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_HAND_TRACKER_CREATE_INFO_EXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_HAND_JOINT_LOCATIONS_EXT"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_HAND_JOINT_VELOCITIES_EXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

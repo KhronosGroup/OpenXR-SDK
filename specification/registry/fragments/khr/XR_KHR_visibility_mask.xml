@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrVisibilityMaskTypeKHR" category="enum"/>
+
+        <type category="struct" name="XrEventDataVisibilityMaskChangedKHR" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VISIBILITY_MASK_CHANGED_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                 <name>next</name></member>
+            <member><type>XrSession</type>                   <name>session</name></member>
+            <member><type>XrViewConfigurationType</type>     <name>viewConfigurationType</name></member>
+            <member><type>uint32_t</type>                    <name>viewIndex</name></member>
+        </type>
+
+        <type category="struct" name="XrVisibilityMaskKHR">
+            <member values="XR_TYPE_VISIBILITY_MASK_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector2f</type>* <name>vertices</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint32_t</type>*    <name>indices</name></member>
+        </type>
+    </types>
+
+    <enums name="XrVisibilityMaskTypeKHR" type="enum" comment="">
+        <enum value="1"   name="XR_VISIBILITY_MASK_TYPE_HIDDEN_TRIANGLE_MESH_KHR"  comment="exclusive mesh; indicates that which the viewer cannot see."/>
+        <enum value="2"   name="XR_VISIBILITY_MASK_TYPE_VISIBLE_TRIANGLE_MESH_KHR" comment="inclusive mesh; indicates strictly that which the viewer can see."/>
+        <enum value="3"   name="XR_VISIBILITY_MASK_TYPE_LINE_LOOP_KHR"             comment="line loop; traces the outline of the area the viewer can see."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE,XR_ERROR_VIEW_CONFIGURATION_TYPE_UNSUPPORTED">
+            <proto><type>XrResult</type> <name>xrGetVisibilityMaskKHR</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrViewConfigurationType</type> <name>viewConfigurationType</name></param>
+            <param><type>uint32_t</type> <name>viewIndex</name></param>
+            <param><type>XrVisibilityMaskTypeKHR</type> <name>visibilityMaskType</name></param>
+            <param><type>XrVisibilityMaskKHR</type>* <name>visibilityMask</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_visibility_mask" number="32" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="2"                                  name="XR_KHR_visibility_mask_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_visibility_mask&quot;" name="XR_KHR_VISIBILITY_MASK_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"       name="XR_TYPE_VISIBILITY_MASK_KHR"/>
+            <enum offset="1" extends="XrStructureType"       name="XR_TYPE_EVENT_DATA_VISIBILITY_MASK_CHANGED_KHR"/>
+            <type name="XrVisibilityMaskTypeKHR"/>
+            <type name="XrVisibilityMaskKHR"/>
+            <type name="XrEventDataVisibilityMaskChangedKHR"/>
+            <command name="xrGetVisibilityMaskKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrGeospatialPoseFlagBitsANDROID" category="bitmask">typedef <type>XrFlags64</type> <name>XrGeospatialPoseFlagsANDROID</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrGeospatialTrackerANDROID</name>)</type>
+
+        <type name="XrGeospatialTrackerStateANDROID" category="enum"/>
+        <type name="XrGeospatialPoseFlagBitsANDROID" category="enum"/>
+        <type name="XrVPSAvailabilityANDROID" category="enum"/>
+
+        <type category="struct" name="XrSystemGeospatialPropertiesANDROID" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_GEOSPATIAL_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsGeospatial</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_GEOSPATIAL_TRACKER_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrEventDataGeospatialTrackerStateChangedANDROID" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_GEOSPATIAL_TRACKER_STATE_CHANGED_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>XrGeospatialTrackerANDROID</type>      <name>geospatialTracker</name></member>
+            <member><type>XrGeospatialTrackerStateANDROID</type> <name>state</name></member>
+            <member><type>XrResult</type>                        <name>initializationResult</name></member>
+            <member><type>XrTime</type>                          <name>time</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialPoseANDROID">
+            <member><type>XrQuaternionf</type> <name>eastUpSouthOrientation</name></member>
+            <member><type>double</type>        <name>latitude</name></member>
+            <member><type>double</type>        <name>longitude</name></member>
+            <member><type>double</type>        <name>altitude</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialPoseFromPoseLocateInfoANDROID">
+            <member values="XR_TYPE_GEOSPATIAL_POSE_FROM_POSE_LOCATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrPosef</type>     <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialPoseResultANDROID" returnedonly="true">
+            <member values="XR_TYPE_GEOSPATIAL_POSE_RESULT_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                        <name>next</name></member>
+            <member><type>XrGeospatialPoseFlagsANDROID</type> <name>poseFlags</name></member>
+            <member><type>XrGeospatialPoseANDROID</type>      <name>geospatialPose</name></member>
+            <member><type>double</type>                       <name>horizontalAccuracy</name></member>
+            <member><type>double</type>                       <name>verticalAccuracy</name></member>
+            <member><type>double</type>                       <name>orientationYawAccuracy</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialPoseLocateInfoANDROID">
+            <member values="XR_TYPE_GEOSPATIAL_POSE_LOCATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrSpace</type>                 <name>space</name></member>
+            <member><type>XrTime</type>                  <name>time</name></member>
+            <member><type>XrGeospatialPoseANDROID</type> <name>geospatialPose</name></member>
+        </type>
+        <type category="struct" name="XrVPSAvailabilityCheckCompletionANDROID" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_VPS_AVAILABILITY_CHECK_COMPLETION_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrResult</type>                 <name>futureResult</name></member>
+            <member><type>XrVPSAvailabilityANDROID</type> <name>availability</name></member>
+        </type>
+    </types>
+
+    <enums name="XrGeospatialTrackerStateANDROID" type="enum">
+        <enum value="0"   name="XR_GEOSPATIAL_TRACKER_STATE_STOPPED_ANDROID"               comment="The Geospatial Tracker is not running."/>
+        <enum value="1"   name="XR_GEOSPATIAL_TRACKER_STATE_RUNNING_ANDROID"               comment="The Geospatial tracker is running and usable."/>
+        <enum value="2"   name="XR_GEOSPATIAL_TRACKER_STATE_INITIALIZATION_FAILED_ANDROID" comment="The Geospatial Tracker failed to initialize, and will never be usable."/>
+    </enums>
+
+    <enums name="XrGeospatialPoseFlagBitsANDROID" type="bitmask">
+        <enum bitpos="0" name="XR_GEOSPATIAL_POSE_ORIENTATION_VALID_BIT_ANDROID" comment="Indicates that the orientation member contains valid data"/>
+        <enum bitpos="1" name="XR_GEOSPATIAL_POSE_POSITION_VALID_BIT_ANDROID"    comment="Indicates that the position member contains valid data"/>
+    </enums>
+
+    <enums name="XrVPSAvailabilityANDROID" type="enum">
+        <enum value="1"   name="XR_VPS_AVAILABILITY_UNAVAILABLE_ANDROID" comment="VPS is not available near the given location."/>
+        <enum value="2"   name="XR_VPS_AVAILABILITY_AVAILABLE_ANDROID"   comment="VPS is available near the given location."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateGeospatialTrackerANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrGeospatialTrackerCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrGeospatialTrackerANDROID</type>* <name>geospatialTrackerOutput</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyGeospatialTrackerANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrGeospatialTrackerANDROID</type> <name>geospatialTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateGeospatialPoseFromPoseANDROID</name></proto>
+            <param><type>XrGeospatialTrackerANDROID</type> <name>geospatialTracker</name></param>
+            <param>const <type>XrGeospatialPoseFromPoseLocateInfoANDROID</type>* <name>locateInfo</name></param>
+            <param><type>XrGeospatialPoseResultANDROID</type>* <name>geospatialPoseResult</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID,XR_ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateGeospatialPoseANDROID</name></proto>
+            <param><type>XrGeospatialTrackerANDROID</type> <name>geospatialTracker</name></param>
+            <param>const <type>XrGeospatialPoseLocateInfoANDROID</type>* <name>locateInfo</name></param>
+            <param><type>XrSpaceLocation</type>* <name>location</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCheckVpsAvailabilityAsyncANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>double</type> <name>latitude</name></param>
+            <param><type>double</type> <name>longitude</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCheckVpsAvailabilityCompleteANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrVPSAvailabilityCheckCompletionANDROID</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_geospatial" number="790" type="instance" supported="openxr" depends="XR_EXT_future">
+        <require>
+            <enum value="1"                                    name="XR_ANDROID_geospatial_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_geospatial&quot;"    name="XR_ANDROID_GEOSPATIAL_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_SYSTEM_GEOSPATIAL_PROPERTIES_ANDROID"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_GEOSPATIAL_TRACKER_CREATE_INFO_ANDROID"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_GEOSPATIAL_TRACKER_STATE_CHANGED_ANDROID"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_GEOSPATIAL_POSE_FROM_POSE_LOCATE_INFO_ANDROID"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_GEOSPATIAL_POSE_RESULT_ANDROID"/>
+            <enum offset="5"         extends="XrStructureType" name="XR_TYPE_GEOSPATIAL_POSE_LOCATE_INFO_ANDROID"/>
+            <enum offset="6"         extends="XrStructureType" name="XR_TYPE_VPS_AVAILABILITY_CHECK_COMPLETION_ANDROID"/>
+
+            <enum offset="0"         extends="XrObjectType"    name="XR_OBJECT_TYPE_GEOSPATIAL_TRACKER_ANDROID"                   comment="XrGeospatialTrackerANDROID"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID"             comment="An slink:XrGeospatialTrackerANDROID which is not in ename:XR_GEOSPATIAL_TRACKER_STATE_RUNNING_ANDROID was passed to a function."/>
+            <enum offset="1" dir="-" extends="XrResult"        name="XR_ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID"             comment="The supplied geospatial coordinates were invalid."/>
+            <enum offset="2" dir="-" extends="XrResult"        name="XR_ERROR_GEOSPATIAL_CLOUD_AUTH_FAILED_ANDROID"               comment="Cloud auth failed. A structure like slink:XrGoogleCloudAuthErrorResultANDROID in the next chain may: provide more information about the failure."/>
+
+            <type name="XrGeospatialPoseANDROID"/>
+            <type name="XrSystemGeospatialPropertiesANDROID"/>
+            <type name="XrGeospatialTrackerANDROID"/>
+            <type name="XrGeospatialTrackerStateANDROID"/>
+            <type name="XrGeospatialTrackerCreateInfoANDROID"/>
+            <type name="XrEventDataGeospatialTrackerStateChangedANDROID"/>
+            <type name="XrGeospatialPoseFlagsANDROID"/>
+            <type name="XrGeospatialPoseFlagBitsANDROID"/>
+            <type name="XrGeospatialPoseFromPoseLocateInfoANDROID"/>
+            <type name="XrGeospatialPoseResultANDROID"/>
+            <type name="XrGeospatialPoseLocateInfoANDROID"/>
+            <type name="XrVPSAvailabilityANDROID"/>
+            <type name="XrVPSAvailabilityCheckCompletionANDROID"/>
+
+            <command name="xrCreateGeospatialTrackerANDROID"/>
+            <command name="xrDestroyGeospatialTrackerANDROID"/>
+            <command name="xrLocateGeospatialPoseFromPoseANDROID"/>
+            <command name="xrLocateGeospatialPoseANDROID"/>
+            <command name="xrCheckVpsAvailabilityAsyncANDROID"/>
+            <command name="xrCheckVpsAvailabilityCompleteANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

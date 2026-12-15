@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession">
+            <type>XR_DEFINE_HANDLE</type>(<name>XrSceneObserverMSFT</name>)</type>
+        <type category="handle" parent="XrSceneObserverMSFT">
+            <type>XR_DEFINE_HANDLE</type>(<name>XrSceneMSFT</name>)</type>
+        <type name="XrSceneObjectTypeMSFT" category="enum"/>
+        <type name="XrScenePlaneAlignmentTypeMSFT" category="enum"/>
+        <type name="XrSceneComputeStateMSFT" category="enum"/>
+        <type name="XrSceneComputeFeatureMSFT" category="enum"/>
+        <type name="XrSceneComputeConsistencyMSFT" category="enum"/>
+        <type name="XrSceneComponentTypeMSFT" category="enum"/>
+        <type name="XrMeshComputeLodMSFT" category="enum"/>
+        <type category="struct" name="XrUuidMSFT">
+            <member><type>uint8_t</type> <name>bytes</name>[16]</member>
+        </type>
+        <type category="struct" name="XrSceneObserverCreateInfoMSFT">
+            <member values="XR_TYPE_SCENE_OBSERVER_CREATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrSceneCreateInfoMSFT">
+            <member values="XR_TYPE_SCENE_CREATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrNewSceneComputeInfoMSFT">
+            <member values="XR_TYPE_NEW_SCENE_COMPUTE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>uint32_t</type>                                                     <name>requestedFeatureCount</name></member>
+            <member len="requestedFeatureCount">const <type>XrSceneComputeFeatureMSFT</type>* <name>requestedFeatures</name></member>
+            <member><type>XrSceneComputeConsistencyMSFT</type>                                <name>consistency</name></member>
+            <member><type>XrSceneBoundsMSFT</type>                                            <name>bounds</name></member>
+        </type>
+        <type category="struct" name="XrVisualMeshComputeLodInfoMSFT" structextends="XrNewSceneComputeInfoMSFT">
+            <member values="XR_TYPE_VISUAL_MESH_COMPUTE_LOD_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>XrMeshComputeLodMSFT</type> <name>lod</name></member>
+        </type>
+
+        <type category="struct" name="XrSceneSphereBoundMSFT">
+            <member><type>XrVector3f</type> <name>center</name></member>
+            <member><type>float</type>      <name>radius</name></member>
+        </type>
+
+        <type category="struct" name="XrSceneOrientedBoxBoundMSFT">
+            <member><type>XrPosef</type>    <name>pose</name></member>
+            <member><type>XrVector3f</type> <name>extents</name></member>
+        </type>
+
+        <type category="struct" name="XrSceneFrustumBoundMSFT">
+            <member><type>XrPosef</type> <name>pose</name></member>
+            <member><type>XrFovf</type>  <name>fov</name></member>
+            <member><type>float</type>   <name>farDistance</name></member>
+        </type>
+
+        <type category="struct" name="XrSceneBoundsMSFT">
+            <member><type>XrSpace</type>                                                           <name>space</name></member>
+            <member><type>XrTime</type>                                                            <name>time</name></member>
+            <member optional="true"><type>uint32_t</type>                                          <name>sphereCount</name></member>
+            <member optional="true" len="sphereCount">const <type>XrSceneSphereBoundMSFT</type>*   <name>spheres</name></member>
+            <member optional="true"><type>uint32_t</type>                                          <name>boxCount</name></member>
+            <member optional="true" len="boxCount">const <type>XrSceneOrientedBoxBoundMSFT</type>* <name>boxes</name></member>
+            <member optional="true"><type>uint32_t</type>                                          <name>frustumCount</name></member>
+            <member optional="true" len="frustumCount">const <type>XrSceneFrustumBoundMSFT</type>* <name>frustums</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentMSFT">
+            <member><type>XrSceneComponentTypeMSFT</type>   <name>componentType</name></member>
+            <member><type>XrUuidMSFT</type>                 <name>id</name></member>
+            <member optional="true"><type>XrUuidMSFT</type> <name>parentId</name></member>
+            <member><type>XrTime</type>                     <name>updateTime</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_COMPONENTS_MSFT"><type>XrStructureType</type>             <name>type</name></member>
+            <member><type>void</type>*                                                              <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                           <name>componentCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                           <name>componentCountOutput</name></member>
+            <member optional="true" len="componentCapacityInput"><type>XrSceneComponentMSFT</type>* <name>components</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentsGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_COMPONENTS_GET_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrSceneComponentTypeMSFT</type> <name>componentType</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentLocationMSFT">
+            <member optional="true"><type>XrSpaceLocationFlags</type> <name>flags</name></member>
+            <member><type>XrPosef</type>                              <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentLocationsMSFT">
+            <member values="XR_TYPE_SCENE_COMPONENT_LOCATIONS_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                             <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                          <name>locationCount</name></member>
+            <member optional="true" len="locationCount"><type>XrSceneComponentLocationMSFT</type>* <name>locations</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentsLocateInfoMSFT">
+            <member values="XR_TYPE_SCENE_COMPONENTS_LOCATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                              <name>next</name></member>
+            <member><type>XrSpace</type>                                                  <name>baseSpace</name></member>
+            <member><type>XrTime</type>                                                   <name>time</name></member>
+            <member optional="true"><type>uint32_t</type>                                 <name>componentIdCount</name></member>
+            <member optional="true" len="componentIdCount">const <type>XrUuidMSFT</type>* <name>componentIds</name></member>
+        </type>
+        <type category="struct" name="XrSceneObjectMSFT">
+            <member><type>XrSceneObjectTypeMSFT</type> <name>objectType</name></member>
+        </type>
+        <type category="struct" name="XrSceneObjectsMSFT" structextends="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_OBJECTS_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                     <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                  <name>sceneObjectCount</name></member>
+            <member optional="true" len="sceneObjectCount"><type>XrSceneObjectMSFT</type>* <name>sceneObjects</name></member>
+        </type>
+        <type category="struct" name="XrSceneComponentParentFilterInfoMSFT" structextends="XrSceneComponentsGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_COMPONENT_PARENT_FILTER_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuidMSFT</type>  <name>parentId</name></member>
+        </type>
+        <type category="struct" name="XrSceneObjectTypesFilterInfoMSFT" structextends="XrSceneComponentsGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_OBJECT_TYPES_FILTER_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                        <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                           <name>objectTypeCount</name></member>
+            <member optional="true" len="objectTypeCount">const <type>XrSceneObjectTypeMSFT</type>* <name>objectTypes</name></member>
+        </type>
+        <type category="struct" name="XrScenePlaneMSFT">
+            <member><type>XrScenePlaneAlignmentTypeMSFT</type> <name>alignment</name></member>
+            <member><type>XrExtent2Df</type>                   <name>size</name></member>
+            <member><type>uint64_t</type>                      <name>meshBufferId</name></member>
+            <member><type>XrBool32</type>                      <name>supportsIndicesUint16</name></member>
+        </type>
+        <type category="struct" name="XrScenePlanesMSFT" structextends="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_PLANES_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                   <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                <name>scenePlaneCount</name></member>
+            <member optional="true" len="scenePlaneCount"><type>XrScenePlaneMSFT</type>* <name>scenePlanes</name></member>
+        </type>
+        <type category="struct" name="XrScenePlaneAlignmentFilterInfoMSFT" structextends="XrSceneComponentsGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_PLANE_ALIGNMENT_FILTER_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                  <name>alignmentCount</name></member>
+            <member optional="true" len="alignmentCount">const <type>XrScenePlaneAlignmentTypeMSFT</type>* <name>alignments</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshMSFT">
+            <member><type>uint64_t</type> <name>meshBufferId</name></member>
+            <member><type>XrBool32</type> <name>supportsIndicesUint16</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshesMSFT" structextends="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_MESHES_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>sceneMeshCount</name></member>
+            <member optional="true" len="sceneMeshCount"><type>XrSceneMeshMSFT</type>* <name>sceneMeshes</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshBuffersGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_MESH_BUFFERS_GET_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>uint64_t</type>    <name>meshBufferId</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshBuffersMSFT">
+            <member values="XR_TYPE_SCENE_MESH_BUFFERS_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshVertexBufferMSFT" structextends="XrSceneMeshBuffersMSFT">
+            <member values="XR_TYPE_SCENE_MESH_VERTEX_BUFFER_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector3f</type>* <name>vertices</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshIndicesUint32MSFT" structextends="XrSceneMeshBuffersMSFT">
+            <member values="XR_TYPE_SCENE_MESH_INDICES_UINT32_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint32_t</type>* <name>indices</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshIndicesUint16MSFT" structextends="XrSceneMeshBuffersMSFT">
+            <member values="XR_TYPE_SCENE_MESH_INDICES_UINT16_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint16_t</type>* <name>indices</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSceneObjectTypeMSFT" type="enum">
+        <enum value="-1"   name="XR_SCENE_OBJECT_TYPE_UNCATEGORIZED_MSFT"/>
+        <enum value="1"    name="XR_SCENE_OBJECT_TYPE_BACKGROUND_MSFT"/>
+        <enum value="2"    name="XR_SCENE_OBJECT_TYPE_WALL_MSFT"/>
+        <enum value="3"    name="XR_SCENE_OBJECT_TYPE_FLOOR_MSFT"/>
+        <enum value="4"    name="XR_SCENE_OBJECT_TYPE_CEILING_MSFT"/>
+        <enum value="5"    name="XR_SCENE_OBJECT_TYPE_PLATFORM_MSFT"/>
+        <enum value="6"    name="XR_SCENE_OBJECT_TYPE_INFERRED_MSFT"/>
+    </enums>
+
+    <enums name="XrScenePlaneAlignmentTypeMSFT" type="enum">
+        <enum value="0"   name="XR_SCENE_PLANE_ALIGNMENT_TYPE_NON_ORTHOGONAL_MSFT"/>
+        <enum value="1"   name="XR_SCENE_PLANE_ALIGNMENT_TYPE_HORIZONTAL_MSFT"/>
+        <enum value="2"   name="XR_SCENE_PLANE_ALIGNMENT_TYPE_VERTICAL_MSFT"/>
+    </enums>
+
+    <enums name="XrSceneComputeStateMSFT" type="enum">
+        <enum value="0"   name="XR_SCENE_COMPUTE_STATE_NONE_MSFT"/>
+        <enum value="1"   name="XR_SCENE_COMPUTE_STATE_UPDATING_MSFT"/>
+        <enum value="2"   name="XR_SCENE_COMPUTE_STATE_COMPLETED_MSFT"/>
+        <enum value="3"   name="XR_SCENE_COMPUTE_STATE_COMPLETED_WITH_ERROR_MSFT"/>
+    </enums>
+
+    <enums name="XrSceneComponentTypeMSFT" type="enum">
+        <enum value="-1"   name="XR_SCENE_COMPONENT_TYPE_INVALID_MSFT"/>
+        <enum value="1"    name="XR_SCENE_COMPONENT_TYPE_OBJECT_MSFT"/>
+        <enum value="2"    name="XR_SCENE_COMPONENT_TYPE_PLANE_MSFT"/>
+        <enum value="3"    name="XR_SCENE_COMPONENT_TYPE_VISUAL_MESH_MSFT"/>
+        <enum value="4"    name="XR_SCENE_COMPONENT_TYPE_COLLIDER_MESH_MSFT"/>
+    </enums>
+
+    <enums name="XrSceneComputeFeatureMSFT" type="enum">
+        <enum value="1"   name="XR_SCENE_COMPUTE_FEATURE_PLANE_MSFT"/>
+        <enum value="2"   name="XR_SCENE_COMPUTE_FEATURE_PLANE_MESH_MSFT"/>
+        <enum value="3"   name="XR_SCENE_COMPUTE_FEATURE_VISUAL_MESH_MSFT"/>
+        <enum value="4"   name="XR_SCENE_COMPUTE_FEATURE_COLLIDER_MESH_MSFT"/>
+    </enums>
+
+    <enums name="XrSceneComputeConsistencyMSFT" type="enum">
+        <enum value="1"   name="XR_SCENE_COMPUTE_CONSISTENCY_SNAPSHOT_COMPLETE_MSFT"/>
+        <enum value="2"   name="XR_SCENE_COMPUTE_CONSISTENCY_SNAPSHOT_INCOMPLETE_FAST_MSFT"/>
+        <enum value="3"   name="XR_SCENE_COMPUTE_CONSISTENCY_OCCLUSION_OPTIMIZED_MSFT"/>
+    </enums>
+
+    <enums name="XrMeshComputeLodMSFT" type="enum">
+        <enum value="1"   name="XR_MESH_COMPUTE_LOD_COARSE_MSFT"/>
+        <enum value="2"   name="XR_MESH_COMPUTE_LOD_MEDIUM_MSFT"/>
+        <enum value="3"   name="XR_MESH_COMPUTE_LOD_FINE_MSFT"/>
+        <enum value="4"   name="XR_MESH_COMPUTE_LOD_UNLIMITED_MSFT"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSceneComputeFeaturesMSFT</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>featureCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>featureCountOutput</name></param>
+            <param optional="true" len="featureCapacityInput"><type>XrSceneComputeFeatureMSFT</type>* <name>features</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSceneObserverMSFT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true">const <type>XrSceneObserverCreateInfoMSFT</type>* <name>createInfo</name></param>
+            <param><type>XrSceneObserverMSFT</type>* <name>sceneObserver</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySceneObserverMSFT</name></proto>
+            <param externsync="true_with_children"><type>XrSceneObserverMSFT</type> <name>sceneObserver</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSceneMSFT</name></proto>
+            <param><type>XrSceneObserverMSFT</type> <name>sceneObserver</name></param>
+            <param optional="true">const <type>XrSceneCreateInfoMSFT</type>* <name>createInfo</name></param>
+            <param><type>XrSceneMSFT</type>* <name>scene</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySceneMSFT</name></proto>
+            <param externsync="true_with_children"><type>XrSceneMSFT</type> <name>scene</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPUTE_CONSISTENCY_MISMATCH_MSFT,XR_ERROR_SCENE_COMPUTE_FEATURE_INCOMPATIBLE_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrComputeNewSceneMSFT</name></proto>
+            <param><type>XrSceneObserverMSFT</type> <name>sceneObserver</name></param>
+            <param>const <type>XrNewSceneComputeInfoMSFT</type>* <name>computeInfo</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSceneComputeStateMSFT</name></proto>
+            <param><type>XrSceneObserverMSFT</type> <name>sceneObserver</name></param>
+            <param><type>XrSceneComputeStateMSFT</type>* <name>state</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSceneComponentsMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrSceneComponentsGetInfoMSFT</type>* <name>getInfo</name></param>
+            <param><type>XrSceneComponentsMSFT</type>* <name>components</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateSceneComponentsMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrSceneComponentsLocateInfoMSFT</type>* <name>locateInfo</name></param>
+            <param><type>XrSceneComponentLocationsMSFT</type>* <name>locations</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT,XR_ERROR_SCENE_MESH_BUFFER_ID_INVALID_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSceneMeshBuffersMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrSceneMeshBuffersGetInfoMSFT</type>* <name>getInfo</name></param>
+            <param><type>XrSceneMeshBuffersMSFT</type>* <name>buffers</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_scene_understanding" number="98" type="instance" supported="openxr" obsoletedby="XR_EXT_spatial_entity">
+        <require>
+            <enum value="2"                                       name="XR_MSFT_scene_understanding_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_scene_understanding&quot;" name="XR_MSFT_SCENE_UNDERSTANDING_EXTENSION_NAME"/>
+            <type name="XrUuidMSFT"/>
+            <type name="XrSceneMSFT"/>
+            <type name="XrSceneObserverMSFT"/>
+            <type name="XrSceneObserverCreateInfoMSFT"/>
+            <type name="XrSceneCreateInfoMSFT"/>
+            <type name="XrNewSceneComputeInfoMSFT"/>
+            <type name="XrVisualMeshComputeLodInfoMSFT"/>
+            <type name="XrSceneSphereBoundMSFT"/>
+            <type name="XrSceneOrientedBoxBoundMSFT"/>
+            <type name="XrSceneFrustumBoundMSFT"/>
+            <type name="XrSceneBoundsMSFT"/>
+            <type name="XrSceneComponentMSFT"/>
+            <type name="XrSceneComponentsMSFT"/>
+            <type name="XrSceneComponentsGetInfoMSFT"/>
+            <type name="XrSceneComponentLocationMSFT"/>
+            <type name="XrSceneComponentLocationsMSFT"/>
+            <type name="XrSceneComponentsLocateInfoMSFT"/>
+            <type name="XrSceneObjectMSFT"/>
+            <type name="XrSceneObjectsMSFT"/>
+            <type name="XrSceneComponentParentFilterInfoMSFT"/>
+            <type name="XrSceneObjectTypesFilterInfoMSFT"/>
+            <type name="XrScenePlaneMSFT"/>
+            <type name="XrScenePlanesMSFT"/>
+            <type name="XrScenePlaneAlignmentFilterInfoMSFT"/>
+            <type name="XrSceneMeshMSFT"/>
+            <type name="XrSceneMeshesMSFT"/>
+            <type name="XrSceneMeshBuffersGetInfoMSFT"/>
+            <type name="XrSceneMeshBuffersMSFT"/>
+            <type name="XrSceneMeshVertexBufferMSFT"/>
+            <type name="XrSceneMeshIndicesUint32MSFT"/>
+            <type name="XrSceneMeshIndicesUint16MSFT"/>
+            <type name="XrSceneObjectTypeMSFT"/>
+            <type name="XrScenePlaneAlignmentTypeMSFT"/>
+            <type name="XrSceneComputeStateMSFT"/>
+            <type name="XrSceneComponentTypeMSFT"/>
+            <type name="XrSceneComputeFeatureMSFT"/>
+            <type name="XrSceneComputeConsistencyMSFT"/>
+            <type name="XrMeshComputeLodMSFT"/>
+            <command name="xrEnumerateSceneComputeFeaturesMSFT"/>
+            <command name="xrCreateSceneObserverMSFT"/>
+            <command name="xrDestroySceneObserverMSFT"/>
+            <command name="xrCreateSceneMSFT"/>
+            <command name="xrDestroySceneMSFT"/>
+            <command name="xrComputeNewSceneMSFT"/>
+            <command name="xrGetSceneComputeStateMSFT"/>
+            <command name="xrGetSceneComponentsMSFT"/>
+            <command name="xrLocateSceneComponentsMSFT"/>
+            <command name="xrGetSceneMeshBuffersMSFT"/>
+            <enum offset="0"          extends="XrObjectType"    name="XR_OBJECT_TYPE_SCENE_OBSERVER_MSFT"               comment="XrSceneObserverMSFT"/>
+            <enum offset="1"          extends="XrObjectType"    name="XR_OBJECT_TYPE_SCENE_MSFT"                        comment="XrSceneMSFT"/>
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_SCENE_OBSERVER_CREATE_INFO_MSFT"/>
+            <enum offset="1"          extends="XrStructureType" name="XR_TYPE_SCENE_CREATE_INFO_MSFT"/>
+            <enum offset="2"          extends="XrStructureType" name="XR_TYPE_NEW_SCENE_COMPUTE_INFO_MSFT"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_VISUAL_MESH_COMPUTE_LOD_INFO_MSFT"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_SCENE_COMPONENTS_MSFT"/>
+            <enum offset="5"          extends="XrStructureType" name="XR_TYPE_SCENE_COMPONENTS_GET_INFO_MSFT"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_SCENE_COMPONENT_LOCATIONS_MSFT"/>
+            <enum offset="7"          extends="XrStructureType" name="XR_TYPE_SCENE_COMPONENTS_LOCATE_INFO_MSFT"/>
+            <enum offset="8"          extends="XrStructureType" name="XR_TYPE_SCENE_OBJECTS_MSFT"/>
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_SCENE_COMPONENT_PARENT_FILTER_INFO_MSFT"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_SCENE_OBJECT_TYPES_FILTER_INFO_MSFT"/>
+            <enum offset="11"         extends="XrStructureType" name="XR_TYPE_SCENE_PLANES_MSFT"/>
+            <enum offset="12"         extends="XrStructureType" name="XR_TYPE_SCENE_PLANE_ALIGNMENT_FILTER_INFO_MSFT"/>
+            <enum offset="13"         extends="XrStructureType" name="XR_TYPE_SCENE_MESHES_MSFT"/>
+            <enum offset="14"         extends="XrStructureType" name="XR_TYPE_SCENE_MESH_BUFFERS_GET_INFO_MSFT"/>
+            <enum offset="15"         extends="XrStructureType" name="XR_TYPE_SCENE_MESH_BUFFERS_MSFT"/>
+            <enum offset="16"         extends="XrStructureType" name="XR_TYPE_SCENE_MESH_VERTEX_BUFFER_MSFT"/>
+            <enum offset="17"         extends="XrStructureType" name="XR_TYPE_SCENE_MESH_INDICES_UINT32_MSFT"/>
+            <enum offset="18"         extends="XrStructureType" name="XR_TYPE_SCENE_MESH_INDICES_UINT16_MSFT"/>
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT"    comment="Compute new scene not completed."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT"         comment="Scene component id invalid."/>
+            <enum offset="2"  dir="-" extends="XrResult"        name="XR_ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT"      comment="Scene component type mismatch."/>
+            <enum offset="3"  dir="-" extends="XrResult"        name="XR_ERROR_SCENE_MESH_BUFFER_ID_INVALID_MSFT"       comment="Scene mesh buffer id invalid."/>
+            <enum offset="4"  dir="-" extends="XrResult"        name="XR_ERROR_SCENE_COMPUTE_FEATURE_INCOMPATIBLE_MSFT" comment="Scene compute feature incompatible."/>
+            <enum offset="5"  dir="-" extends="XrResult"        name="XR_ERROR_SCENE_COMPUTE_CONSISTENCY_MISMATCH_MSFT" comment="Scene compute consistency mismatch."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrPerformanceMetricsCounterFlagBitsMETA" category="bitmask">typedef <type>XrFlags64</type> <name>XrPerformanceMetricsCounterFlagsMETA</name>;</type>
+
+        <type name="XrPerformanceMetricsCounterFlagBitsMETA" category="enum"/>
+        <type name="XrPerformanceMetricsCounterUnitMETA" category="enum"/>
+
+        <type category="struct" name="XrPerformanceMetricsStateMETA">
+            <member values="XR_TYPE_PERFORMANCE_METRICS_STATE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>enabled</name></member>
+        </type>
+
+        <type category="struct" name="XrPerformanceMetricsCounterMETA">
+            <member values="XR_TYPE_PERFORMANCE_METRICS_COUNTER_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                          <name>next</name></member>
+            <member optional="true"><type>XrPerformanceMetricsCounterFlagsMETA</type> <name>counterFlags</name></member>
+            <member><type>XrPerformanceMetricsCounterUnitMETA</type>                  <name>counterUnit</name></member>
+            <member><type>uint32_t</type>                                             <name>uintValue</name></member>
+            <member><type>float</type>                                                <name>floatValue</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPerformanceMetricsCounterFlagBitsMETA" type="bitmask">
+        <enum bitpos="0" name="XR_PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_META"   comment="Indicates any of the values in slink:XrPerformanceMetricsCounterMETA is valid."/>
+        <enum bitpos="1" name="XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META"  comment="Indicates the `uintValue` in slink:XrPerformanceMetricsCounterMETA is valid."/>
+        <enum bitpos="2" name="XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META" comment="Indicates the `floatValue` in slink:XrPerformanceMetricsCounterMETA is valid."/>
+    </enums>
+
+    <enums name="XrPerformanceMetricsCounterUnitMETA" type="enum">
+        <enum value="0"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_GENERIC_META"      comment="the performance counter unit is generic (unspecified)."/>
+        <enum value="1"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_PERCENTAGE_META"   comment="the performance counter unit is percentage (%)."/>
+        <enum value="2"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_MILLISECONDS_META" comment="the performance counter unit is millisecond."/>
+        <enum value="3"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_BYTES_META"        comment="the performance counter unit is byte."/>
+        <enum value="4"   name="XR_PERFORMANCE_METRICS_COUNTER_UNIT_HERTZ_META"        comment="the performance counter unit is hertz (Hz)."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumeratePerformanceMetricsCounterPathsMETA</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param optional="true"><type>uint32_t</type> <name>counterPathCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>counterPathCountOutput</name></param>
+            <param optional="true" len="counterPathCapacityInput"><type>XrPath</type>* <name>counterPaths</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetPerformanceMetricsStateMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPerformanceMetricsStateMETA</type>* <name>state</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPerformanceMetricsStateMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPerformanceMetricsStateMETA</type>* <name>state</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PATH_INVALID,XR_ERROR_PATH_UNSUPPORTED,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQueryPerformanceMetricsCounterMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPath</type> <name>counterPath</name></param>
+            <param><type>XrPerformanceMetricsCounterMETA</type>* <name>counter</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_performance_metrics" number="233" type="instance" supported="openxr">
+        <require>
+            <enum value="2"                                       name="XR_META_performance_metrics_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_performance_metrics&quot;" name="XR_META_PERFORMANCE_METRICS_EXTENSION_NAME"/>
+
+            <enum offset="1" extends="XrStructureType"            name="XR_TYPE_PERFORMANCE_METRICS_STATE_META"/>
+            <enum offset="2" extends="XrStructureType"            name="XR_TYPE_PERFORMANCE_METRICS_COUNTER_META"/>
+
+            <type name="XrPerformanceMetricsStateMETA"/>
+            <type name="XrPerformanceMetricsCounterMETA"/>
+            <type name="XrPerformanceMetricsCounterFlagsMETA"/>
+            <type name="XrPerformanceMetricsCounterFlagBitsMETA"/>
+
+            <type name="XrPerformanceMetricsCounterUnitMETA"/>
+
+            <command name="xrEnumeratePerformanceMetricsCounterPathsMETA"/>
+            <command name="xrSetPerformanceMetricsStateMETA"/>
+            <command name="xrGetPerformanceMetricsStateMETA"/>
+            <command name="xrQueryPerformanceMetricsCounterMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

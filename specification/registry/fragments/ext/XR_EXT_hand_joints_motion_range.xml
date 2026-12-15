@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrHandJointsMotionRangeEXT" category="enum"/>
+        <type category="struct" name="XrHandJointsMotionRangeInfoEXT" structextends="XrHandJointsLocateInfoEXT">
+            <member values="XR_TYPE_HAND_JOINTS_MOTION_RANGE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrHandJointsMotionRangeEXT</type> <name>handJointsMotionRange</name></member>
+        </type>
+    </types>
+
+    <enums name="XrHandJointsMotionRangeEXT" type="enum">
+        <enum value="1"   name="XR_HAND_JOINTS_MOTION_RANGE_UNOBSTRUCTED_EXT"/>
+        <enum value="2"   name="XR_HAND_JOINTS_MOTION_RANGE_CONFORMING_TO_CONTROLLER_EXT"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_EXT_hand_joints_motion_range" number="81" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_EXT_hand_tracking" ratified="openxr">
+        <require>
+            <enum value="1"                                           name="XR_EXT_hand_joints_motion_range_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_hand_joints_motion_range&quot;" name="XR_EXT_HAND_JOINTS_MOTION_RANGE_EXTENSION_NAME"/>
+
+            <type name="XrHandJointsMotionRangeEXT"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_HAND_JOINTS_MOTION_RANGE_INFO_EXT"/>
+            <type name="XrHandJointsMotionRangeInfoEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

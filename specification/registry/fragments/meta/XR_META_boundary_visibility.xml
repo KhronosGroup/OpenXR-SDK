@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrBoundaryVisibilityMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemBoundaryVisibilityPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_BOUNDARY_VISIBILITY_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsBoundaryVisibility</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataBoundaryVisibilityChangedMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_BOUNDARY_VISIBILITY_CHANGED_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrBoundaryVisibilityMETA</type> <name>boundaryVisibility</name></member>
+        </type>
+    </types>
+
+    <enums name="XrBoundaryVisibilityMETA" type="enum">
+        <enum value="1"   name="XR_BOUNDARY_VISIBILITY_NOT_SUPPRESSED_META" comment="Boundary visibility is not suppressed."/>
+        <enum value="2"   name="XR_BOUNDARY_VISIBILITY_SUPPRESSED_META"     comment="Boundary visibility is suppressed."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_BOUNDARY_VISIBILITY_SUPPRESSION_NOT_ALLOWED_META,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestBoundaryVisibilityMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrBoundaryVisibilityMETA</type> <name>boundaryVisibility</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_boundary_visibility" number="529" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                       name="XR_META_boundary_visibility_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_boundary_visibility&quot;" name="XR_META_BOUNDARY_VISIBILITY_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrResult"                   name="XR_BOUNDARY_VISIBILITY_SUPPRESSION_NOT_ALLOWED_META" comment="Runtime did not accept the request to suppress the boundary visibility"/>
+
+            <type name="XrSystemBoundaryVisibilityPropertiesMETA"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_BOUNDARY_VISIBILITY_PROPERTIES_META"/>
+            <type name="XrEventDataBoundaryVisibilityChangedMETA"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_BOUNDARY_VISIBILITY_CHANGED_META"/>
+
+            <type name="XrBoundaryVisibilityMETA"/>
+
+            <command name="xrRequestBoundaryVisibilityMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

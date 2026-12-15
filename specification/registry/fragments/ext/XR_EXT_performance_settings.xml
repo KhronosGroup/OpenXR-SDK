@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrPerfSettingsDomainEXT" category="enum"/>
+        <type name="XrPerfSettingsSubDomainEXT" category="enum"/>
+        <type name="XrPerfSettingsLevelEXT" category="enum"/>
+        <type name="XrPerfSettingsNotificationLevelEXT" category="enum"/>
+
+        <type category="struct" name="XrEventDataPerfSettingsEXT" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PERF_SETTINGS_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                        <name>next</name></member>
+            <member><type>XrPerfSettingsDomainEXT</type>            <name>domain</name></member>
+            <member><type>XrPerfSettingsSubDomainEXT</type>         <name>subDomain</name></member>
+            <member><type>XrPerfSettingsNotificationLevelEXT</type> <name>fromLevel</name></member>
+            <member><type>XrPerfSettingsNotificationLevelEXT</type> <name>toLevel</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPerfSettingsLevelEXT" type="enum">
+        <enum value="0"    name="XR_PERF_SETTINGS_LEVEL_POWER_SAVINGS_EXT"  comment="Performance settings hint used by the application to indicate that it enters a non-XR section (head-locked / static screen), during which power savings are to be prioritized"/>
+        <enum value="25"   name="XR_PERF_SETTINGS_LEVEL_SUSTAINED_LOW_EXT"  comment="Performance settings hint used by the application to indicate that it enters a low and stable complexity section, during which reducing power is more important than occasional late rendering frames"/>
+        <enum value="50"   name="XR_PERF_SETTINGS_LEVEL_SUSTAINED_HIGH_EXT" comment="Performance settings hint used by the application to indicate that it enters a high or dynamic complexity section, during which the XR Runtime strives for consistent XR compositing and frame rendering within a thermally sustainable range"/>
+        <enum value="75"   name="XR_PERF_SETTINGS_LEVEL_BOOST_EXT"          comment="Performance settings hint used by the application to indicate that the application enters a section with very high complexity, during which the XR Runtime is allowed to step up beyond the thermally sustainable range"/>
+    </enums>
+
+    <enums name="XrPerfSettingsDomainEXT" type="enum">
+        <enum value="1"   name="XR_PERF_SETTINGS_DOMAIN_CPU_EXT" comment="Indicates that the performance settings or notification applies to CPU domain"/>
+        <enum value="2"   name="XR_PERF_SETTINGS_DOMAIN_GPU_EXT" comment="Indicates that the performance settings or notification applies to GPU domain"/>
+    </enums>
+
+    <enums name="XrPerfSettingsSubDomainEXT" type="enum">
+        <enum value="1"   name="XR_PERF_SETTINGS_SUB_DOMAIN_COMPOSITING_EXT" comment="Indicates that the performance notification originates from the COMPOSITING sub-domain"/>
+        <enum value="2"   name="XR_PERF_SETTINGS_SUB_DOMAIN_RENDERING_EXT"   comment="Indicates that the performance notification originates from the RENDERING sub-domain"/>
+        <enum value="3"   name="XR_PERF_SETTINGS_SUB_DOMAIN_THERMAL_EXT"     comment="Indicates that the performance notification originates from the THERMAL sub-domain"/>
+    </enums>
+
+    <enums name="XrPerfSettingsNotificationLevelEXT" type="enum">
+        <enum value="0"    name="XR_PERF_SETTINGS_NOTIF_LEVEL_NORMAL_EXT"   comment="Notifies that the sub-domain has reached a level where no further actions other than currently applied are necessary"/>
+        <enum value="25"   name="XR_PERF_SETTINGS_NOTIF_LEVEL_WARNING_EXT"  comment="Notifies that the sub-domain has reached an early warning level where the application should start proactive mitigation actions with the goal to return to the ename:XR_PERF_SETTINGS_NOTIF_LEVEL_NORMAL_EXT level"/>
+        <enum value="75"   name="XR_PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED_EXT" comment="Notifies that the sub-domain has reached a critical level with significant performance degradation. The application should take drastic mitigation action"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPerfSettingsSetPerformanceLevelEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPerfSettingsDomainEXT</type> <name>domain</name></param>
+            <param><type>XrPerfSettingsLevelEXT</type> <name>level</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_performance_settings" number="16" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="4"                                       name="XR_EXT_performance_settings_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_performance_settings&quot;" name="XR_EXT_PERFORMANCE_SETTINGS_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"            name="XR_TYPE_EVENT_DATA_PERF_SETTINGS_EXT"/>
+            <type name="XrPerfSettingsDomainEXT"/>
+            <type name="XrPerfSettingsSubDomainEXT"/>
+            <type name="XrPerfSettingsLevelEXT"/>
+            <type name="XrPerfSettingsNotificationLevelEXT"/>
+            <type name="XrEventDataPerfSettingsEXT"/>
+            <command name="xrPerfSettingsSetPerformanceLevelEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

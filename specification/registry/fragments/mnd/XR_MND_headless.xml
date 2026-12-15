@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_MND_headless" number="43" type="instance" supported="openxr">
+        <require>
+            <enum value="3"                           name="XR_MND_headless_SPEC_VERSION"/>
+            <enum value="&quot;XR_MND_headless&quot;" name="XR_MND_HEADLESS_EXTENSION_NAME"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

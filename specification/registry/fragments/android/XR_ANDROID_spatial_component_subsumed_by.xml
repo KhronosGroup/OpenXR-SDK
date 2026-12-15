@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpatialDiscoveryUniqueEntitiesFilterANDROID" structextends="XrSpatialDiscoverySnapshotCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_DISCOVERY_UNIQUE_ENTITIES_FILTER_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentSubsumedByListANDROID" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_SUBSUMED_BY_LIST_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                             <name>next</name></member>
+            <member><type>uint32_t</type>                                          <name>subsumedUniqueIdCount</name></member>
+            <member len="subsumedUniqueIdCount"><type>XrSpatialEntityIdEXT</type>* <name>subsumedUniqueIds</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_ANDROID_spatial_component_subsumed_by" number="792" type="instance" supported="openxr" depends="XR_EXT_spatial_entity+XR_EXT_spatial_plane_tracking">
+        <require>
+            <enum value="1"                                                    name="XR_ANDROID_spatial_component_subsumed_by_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_spatial_component_subsumed_by&quot;" name="XR_ANDROID_SPATIAL_COMPONENT_SUBSUMED_BY_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpatialComponentTypeEXT"               name="XR_SPATIAL_COMPONENT_TYPE_SUBSUMED_BY_ANDROID"           comment="Component that provides entity ID of the entity subsuming the attached entity. Corresponding list structure is slink:XrSpatialComponentSubsumedByListANDROID; Corresponding data structure is basetype:XrSpatialEntityIdEXT"/>
+            <type name="XrSpatialDiscoveryUniqueEntitiesFilterANDROID"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_DISCOVERY_UNIQUE_ENTITIES_FILTER_ANDROID"/>
+            <type name="XrSpatialComponentSubsumedByListANDROID"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_SUBSUMED_BY_LIST_ANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

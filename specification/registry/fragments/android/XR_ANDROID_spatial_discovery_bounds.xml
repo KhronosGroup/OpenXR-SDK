@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpatialBoundsSpherefANDROID" structextends="XrSpatialDiscoverySnapshotCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_BOUNDS_SPHEREF_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrSpheref</type>   <name>sphere</name></member>
+        </type>
+        <type category="struct" name="XrSpatialBoundsBoxfANDROID" structextends="XrSpatialDiscoverySnapshotCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_BOUNDS_BOXF_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrBoxf</type>      <name>box</name></member>
+        </type>
+        <type category="struct" name="XrSpatialBoundsFrustumfANDROID" structextends="XrSpatialDiscoverySnapshotCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_BOUNDS_FRUSTUMF_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrFrustumf</type>  <name>frustum</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_ANDROID_spatial_discovery_bounds" number="762" type="instance" supported="openxr" depends="XR_EXT_spatial_entity">
+        <require>
+            <enum value="1"                                               name="XR_ANDROID_spatial_discovery_bounds_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_spatial_discovery_bounds&quot;" name="XR_ANDROID_SPATIAL_DISCOVERY_BOUNDS_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityFeatureEXT"      name="XR_SPATIAL_CAPABILITY_FEATURE_SPHERE_BOUNDS_FILTER_ANDROID"  comment="The runtime supports slink:XrSpatialBoundsSpherefANDROID filter for slink:XrSpatialDiscoverySnapshotCreateInfoEXT; This does not require any configuration structure to be included during spatial context creation."/>
+            <enum offset="1" extends="XrSpatialCapabilityFeatureEXT"      name="XR_SPATIAL_CAPABILITY_FEATURE_BOX_BOUNDS_FILTER_ANDROID"     comment="The runtime supports slink:XrSpatialBoundsBoxfANDROID filter for slink:XrSpatialDiscoverySnapshotCreateInfoEXT; This does not require any configuration structure to be included during spatial context creation."/>
+            <enum offset="2" extends="XrSpatialCapabilityFeatureEXT"      name="XR_SPATIAL_CAPABILITY_FEATURE_FRUSTUM_BOUNDS_FILTER_ANDROID" comment="The runtime supports slink:XrSpatialBoundsFrustumfANDROID filter for slink:XrSpatialDiscoverySnapshotCreateInfoEXT; This does not require any configuration structure to be included during spatial context creation."/>
+
+            <type name="XrSpatialBoundsSpherefANDROID"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_BOUNDS_SPHEREF_ANDROID"/>
+            <type name="XrSpatialBoundsBoxfANDROID"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_BOUNDS_BOXF_ANDROID"/>
+            <type name="XrSpatialBoundsFrustumfANDROID"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_BOUNDS_FRUSTUMF_ANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

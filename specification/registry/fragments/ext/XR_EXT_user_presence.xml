@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemUserPresencePropertiesEXT" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_USER_PRESENCE_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsUserPresence</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataUserPresenceChangedEXT" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_USER_PRESENCE_CHANGED_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSession</type>   <name>session</name></member>
+            <member><type>XrBool32</type>    <name>isUserPresent</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_EXT_user_presence" number="471" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                name="XR_EXT_user_presence_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_user_presence&quot;" name="XR_EXT_USER_PRESENCE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"     name="XR_TYPE_EVENT_DATA_USER_PRESENCE_CHANGED_EXT"/>
+            <enum offset="1" extends="XrStructureType"     name="XR_TYPE_SYSTEM_USER_PRESENCE_PROPERTIES_EXT"/>
+
+            <type name="XrEventDataUserPresenceChangedEXT"/>
+            <type name="XrSystemUserPresencePropertiesEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrVulkanSwapchainFormatListCreateInfoKHR" structextends="XrSwapchainCreateInfo">
+            <member values="XR_TYPE_VULKAN_SWAPCHAIN_FORMAT_LIST_CREATE_INFO_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                            <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>               <name>viewFormatCount</name></member>
+            <member len="viewFormatCount">const <type>VkFormat</type>*  <name>viewFormats</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_KHR_vulkan_swapchain_format_list" number="15" type="instance" depends="XR_VERSION_1_0+XR_KHR_vulkan_enable,XR_VERSION_1_0+XR_KHR_vulkan_enable2" supported="openxr" protect="XR_USE_GRAPHICS_API_VULKAN" ratified="openxr">
+        <require>
+            <enum value="5"                                               name="XR_KHR_vulkan_swapchain_format_list_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_vulkan_swapchain_format_list&quot;" name="XR_KHR_VULKAN_SWAPCHAIN_FORMAT_LIST_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"                    name="XR_TYPE_VULKAN_SWAPCHAIN_FORMAT_LIST_CREATE_INFO_KHR"/>
+            <type name="XrVulkanSwapchainFormatListCreateInfoKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

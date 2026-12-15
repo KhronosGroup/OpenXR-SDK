@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrForceFeedbackCurlLocationMNDX" category="enum"/>
+
+        <type category="struct" name="XrSystemForceFeedbackCurlPropertiesMNDX" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_FORCE_FEEDBACK_CURL_PROPERTIES_MNDX"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsForceFeedbackCurl</name></member>
+        </type>
+
+        <type category="struct" name="XrForceFeedbackCurlApplyLocationsMNDX">
+            <member values="XR_TYPE_FORCE_FEEDBACK_CURL_APPLY_LOCATIONS_MNDX"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                               <name>next</name></member>
+            <member><type>uint32_t</type>                                                  <name>locationCount</name></member>
+            <member len="locationCount"><type>XrForceFeedbackCurlApplyLocationMNDX</type>* <name>locations</name></member>
+        </type>
+
+        <type category="struct" name="XrForceFeedbackCurlApplyLocationMNDX">
+            <member><type>XrForceFeedbackCurlLocationMNDX</type> <name>location</name></member>
+            <member><type>float</type>                           <name>value</name></member>
+        </type>
+    </types>
+
+    <enums name="XrForceFeedbackCurlLocationMNDX" type="enum">
+        <enum value="0"   name="XR_FORCE_FEEDBACK_CURL_LOCATION_THUMB_CURL_MNDX"  comment="force feedback for thumb curl"/>
+        <enum value="1"   name="XR_FORCE_FEEDBACK_CURL_LOCATION_INDEX_CURL_MNDX"  comment="force feedback for index finger curl"/>
+        <enum value="2"   name="XR_FORCE_FEEDBACK_CURL_LOCATION_MIDDLE_CURL_MNDX" comment="force feedback for middle finger curl"/>
+        <enum value="3"   name="XR_FORCE_FEEDBACK_CURL_LOCATION_RING_CURL_MNDX"   comment="force feedback for ring finger curl"/>
+        <enum value="4"   name="XR_FORCE_FEEDBACK_CURL_LOCATION_LITTLE_CURL_MNDX" comment="force feedback for little finger curl"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING,XR_SESSION_NOT_FOCUSED" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrApplyForceFeedbackCurlMNDX</name></proto>
+            <param><type>XrHandTrackerEXT</type> <name>handTracker</name></param>
+            <param>const <type>XrForceFeedbackCurlApplyLocationsMNDX</type>* <name>locations</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MNDX_force_feedback_curl" number="376" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_EXT_hand_tracking" provisional="true">
+        <require>
+            <enum value="1"                                       name="XR_MNDX_force_feedback_curl_SPEC_VERSION"/>
+            <enum value="&quot;XR_MNDX_force_feedback_curl&quot;" name="XR_MNDX_FORCE_FEEDBACK_CURL_EXTENSION_NAME"/>
+
+            <command name="xrApplyForceFeedbackCurlMNDX"/>
+
+            <type name="XrSystemForceFeedbackCurlPropertiesMNDX"/>
+            <type name="XrForceFeedbackCurlLocationMNDX"/>
+            <type name="XrForceFeedbackCurlApplyLocationsMNDX"/>
+            <type name="XrForceFeedbackCurlApplyLocationMNDX"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_FORCE_FEEDBACK_CURL_PROPERTIES_MNDX"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_FORCE_FEEDBACK_CURL_APPLY_LOCATIONS_MNDX"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_MSFT_first_person_observer" number="55" type="instance" depends="XR_VERSION_1_0+XR_MSFT_secondary_view_configuration" supported="openxr" deprecatedby="">
+        <require>
+            <enum value="1"                                         name="XR_MSFT_first_person_observer_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_first_person_observer&quot;" name="XR_MSFT_FIRST_PERSON_OBSERVER_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrViewConfigurationType"      name="XR_VIEW_CONFIGURATION_TYPE_SECONDARY_MONO_FIRST_PERSON_OBSERVER_MSFT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

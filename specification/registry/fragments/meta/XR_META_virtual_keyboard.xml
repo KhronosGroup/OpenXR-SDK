@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrVirtualKeyboardInputStateFlagBitsMETA" category="bitmask">typedef <type>XrFlags64</type> <name>XrVirtualKeyboardInputStateFlagsMETA</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrVirtualKeyboardMETA</name>)</type>
+
+        <type name="XrVirtualKeyboardLocationTypeMETA" category="enum"/>
+        <type name="XrVirtualKeyboardInputSourceMETA" category="enum"/>
+        <type name="XrVirtualKeyboardInputStateFlagBitsMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemVirtualKeyboardPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_VIRTUAL_KEYBOARD_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsVirtualKeyboard</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardCreateInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardSpaceCreateInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_SPACE_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member><type>XrVirtualKeyboardLocationTypeMETA</type> <name>locationType</name></member>
+            <member><type>XrSpace</type>                           <name>space</name></member>
+            <member><type>XrPosef</type>                           <name>poseInSpace</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardLocationInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_LOCATION_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member><type>XrVirtualKeyboardLocationTypeMETA</type> <name>locationType</name></member>
+            <member><type>XrSpace</type>                           <name>space</name></member>
+            <member><type>XrPosef</type>                           <name>poseInSpace</name></member>
+            <member><type>float</type>                             <name>scale</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardModelVisibilitySetInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_MODEL_VISIBILITY_SET_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrBool32</type>           <name>visible</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardAnimationStateMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_ANIMATION_STATE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*   <name>next</name></member>
+            <member><type>int32_t</type> <name>animationIndex</name></member>
+            <member><type>float</type>   <name>fraction</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardModelAnimationStatesMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_MODEL_ANIMATION_STATES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                         <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                      <name>stateCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                      <name>stateCountOutput</name></member>
+            <member len="stateCapacityInput" optional="true"><type>XrVirtualKeyboardAnimationStateMETA</type>* <name>states</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardTextureDataMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_TEXTURE_DATA_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member><type>uint32_t</type>                                           <name>textureWidth</name></member>
+            <member><type>uint32_t</type>                                           <name>textureHeight</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>bufferCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>bufferCountOutput</name></member>
+            <member len="bufferCapacityInput" optional="true"><type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardInputInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_INPUT_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                          <name>next</name></member>
+            <member><type>XrVirtualKeyboardInputSourceMETA</type>                     <name>inputSource</name></member>
+            <member optional="true"><type>XrSpace</type>                              <name>inputSpace</name></member>
+            <member optional="true"><type>XrPosef</type>                              <name>inputPoseInSpace</name></member>
+            <member optional="true"><type>XrVirtualKeyboardInputStateFlagsMETA</type> <name>inputState</name></member>
+        </type>
+
+        <type category="struct" name="XrVirtualKeyboardTextContextChangeInfoMETA">
+            <member values="XR_TYPE_VIRTUAL_KEYBOARD_TEXT_CONTEXT_CHANGE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member len="null-terminated">const <type>char</type>* <name>textContext</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataVirtualKeyboardCommitTextMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_COMMIT_TEXT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></member>
+            <member><type>char</type>                  <name>text</name>[<enum>XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META</enum>]</member>
+        </type>
+
+        <type category="struct" name="XrEventDataVirtualKeyboardBackspaceMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_BACKSPACE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataVirtualKeyboardEnterMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_ENTER_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataVirtualKeyboardShownMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_SHOWN_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataVirtualKeyboardHiddenMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_HIDDEN_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></member>
+        </type>
+    </types>
+
+    <enums name="XrVirtualKeyboardLocationTypeMETA" type="enum">
+        <enum value="0"   name="XR_VIRTUAL_KEYBOARD_LOCATION_TYPE_CUSTOM_META" comment="Indicates that the application will provide the position and scale of the keyboard."/>
+        <enum value="1"   name="XR_VIRTUAL_KEYBOARD_LOCATION_TYPE_FAR_META"    comment="Indicates that the runtime will set the position and scale for far field keyboard."/>
+        <enum value="2"   name="XR_VIRTUAL_KEYBOARD_LOCATION_TYPE_DIRECT_META" comment="Indicates that the runtime will set the position and scale for direct interaction keyboard."/>
+    </enums>
+
+    <enums name="XrVirtualKeyboardInputSourceMETA" type="enum">
+        <enum value="1"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_RAY_LEFT_META"         comment="Left controller ray."/>
+        <enum value="2"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_RAY_RIGHT_META"        comment="Right controller ray."/>
+        <enum value="3"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_RAY_LEFT_META"               comment="Left hand ray."/>
+        <enum value="4"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_RAY_RIGHT_META"              comment="Right hand ray."/>
+        <enum value="5"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_DIRECT_LEFT_META"      comment="Left controller direct touch."/>
+        <enum value="6"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_DIRECT_RIGHT_META"     comment="Right controller direct touch."/>
+        <enum value="7"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_DIRECT_INDEX_TIP_LEFT_META"  comment="Left hand direct touch."/>
+        <enum value="8"   name="XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_DIRECT_INDEX_TIP_RIGHT_META" comment="Right hand direct touch."/>
+    </enums>
+
+    <enums name="XrVirtualKeyboardInputStateFlagBitsMETA" type="bitmask">
+        <enum bitpos="0" name="XR_VIRTUAL_KEYBOARD_INPUT_STATE_PRESSED_BIT_META" comment="If the input source is considered 'pressed' at all. Pinch for hands, Primary button for controllers."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateVirtualKeyboardMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrVirtualKeyboardCreateInfoMETA</type>* <name>createInfo</name></param>
+            <param><type>XrVirtualKeyboardMETA</type>* <name>keyboard</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyVirtualKeyboardMETA</name></proto>
+            <param externsync="true_with_children"><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateVirtualKeyboardSpaceMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param>const <type>XrVirtualKeyboardSpaceCreateInfoMETA</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>keyboardSpace</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSuggestVirtualKeyboardLocationMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param>const <type>XrVirtualKeyboardLocationInfoMETA</type>* <name>locationInfo</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetVirtualKeyboardScaleMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param><type>float</type>* <name>scale</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetVirtualKeyboardModelVisibilityMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param>const <type>XrVirtualKeyboardModelVisibilitySetInfoMETA</type>* <name>modelVisibility</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetVirtualKeyboardModelAnimationStatesMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param><type>XrVirtualKeyboardModelAnimationStatesMETA</type>* <name>animationStates</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetVirtualKeyboardDirtyTexturesMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param optional="true"><type>uint32_t</type> <name>textureIdCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>textureIdCountOutput</name></param>
+            <param optional="true" len="textureIdCapacityInput"><type>uint64_t</type>* <name>textureIds</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetVirtualKeyboardTextureDataMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param><type>uint64_t</type> <name>textureId</name></param>
+            <param><type>XrVirtualKeyboardTextureDataMETA</type>* <name>textureData</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSendVirtualKeyboardInputMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param>const <type>XrVirtualKeyboardInputInfoMETA</type>* <name>info</name></param>
+            <param><type>XrPosef</type>* <name>interactorRootPose</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrChangeVirtualKeyboardTextContextMETA</name></proto>
+            <param><type>XrVirtualKeyboardMETA</type> <name>keyboard</name></param>
+            <param>const <type>XrVirtualKeyboardTextContextChangeInfoMETA</type>* <name>changeInfo</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_virtual_keyboard" number="220" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                    name="XR_META_virtual_keyboard_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_virtual_keyboard&quot;" name="XR_META_VIRTUAL_KEYBOARD_EXTENSION_NAME"/>
+
+            <enum value="3992"                                 name="XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META"/>
+
+            <enum offset="0" extends="XrObjectType"            name="XR_OBJECT_TYPE_VIRTUAL_KEYBOARD_META"          comment="XrVirtualKeyboardMETA"/>
+
+            <type name="XrVirtualKeyboardLocationTypeMETA"/>
+            <type name="XrVirtualKeyboardInputSourceMETA"/>
+
+            <type name="XrVirtualKeyboardMETA"/>
+            <type name="XrSystemVirtualKeyboardPropertiesMETA"/>
+            <type name="XrVirtualKeyboardCreateInfoMETA"/>
+            <type name="XrVirtualKeyboardSpaceCreateInfoMETA"/>
+            <type name="XrVirtualKeyboardLocationInfoMETA"/>
+            <type name="XrVirtualKeyboardModelVisibilitySetInfoMETA"/>
+            <type name="XrVirtualKeyboardAnimationStateMETA"/>
+            <type name="XrVirtualKeyboardModelAnimationStatesMETA"/>
+            <type name="XrVirtualKeyboardTextureDataMETA"/>
+            <type name="XrVirtualKeyboardInputInfoMETA"/>
+            <type name="XrVirtualKeyboardInputStateFlagsMETA"/>
+            <type name="XrVirtualKeyboardInputStateFlagBitsMETA"/>
+            <type name="XrVirtualKeyboardTextContextChangeInfoMETA"/>
+            <type name="XrEventDataVirtualKeyboardCommitTextMETA"/>
+            <type name="XrEventDataVirtualKeyboardBackspaceMETA"/>
+            <type name="XrEventDataVirtualKeyboardEnterMETA"/>
+            <type name="XrEventDataVirtualKeyboardShownMETA"/>
+            <type name="XrEventDataVirtualKeyboardHiddenMETA"/>
+
+            <enum offset="1"  extends="XrStructureType" name="XR_TYPE_SYSTEM_VIRTUAL_KEYBOARD_PROPERTIES_META"/>
+            <enum offset="2"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_CREATE_INFO_META"/>
+            <enum offset="3"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_SPACE_CREATE_INFO_META"/>
+            <enum offset="4"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_LOCATION_INFO_META"/>
+            <enum offset="5"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_MODEL_VISIBILITY_SET_INFO_META"/>
+            <enum offset="6"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_ANIMATION_STATE_META"/>
+            <enum offset="7"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_MODEL_ANIMATION_STATES_META"/>
+            <enum offset="9"  extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_TEXTURE_DATA_META"/>
+            <enum offset="10" extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_INPUT_INFO_META"/>
+            <enum offset="11" extends="XrStructureType" name="XR_TYPE_VIRTUAL_KEYBOARD_TEXT_CONTEXT_CHANGE_INFO_META"/>
+            <enum offset="14" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_COMMIT_TEXT_META"/>
+            <enum offset="15" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_BACKSPACE_META"/>
+            <enum offset="16" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_ENTER_META"/>
+            <enum offset="17" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_SHOWN_META"/>
+            <enum offset="18" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_HIDDEN_META"/>
+
+            <command name="xrCreateVirtualKeyboardMETA"/>
+            <command name="xrDestroyVirtualKeyboardMETA"/>
+            <command name="xrCreateVirtualKeyboardSpaceMETA"/>
+            <command name="xrSuggestVirtualKeyboardLocationMETA"/>
+            <command name="xrGetVirtualKeyboardScaleMETA"/>
+            <command name="xrSetVirtualKeyboardModelVisibilityMETA"/>
+            <command name="xrGetVirtualKeyboardModelAnimationStatesMETA"/>
+            <command name="xrGetVirtualKeyboardDirtyTexturesMETA"/>
+            <command name="xrGetVirtualKeyboardTextureDataMETA"/>
+            <command name="xrSendVirtualKeyboardInputMETA"/>
+            <command name="xrChangeVirtualKeyboardTextContextMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

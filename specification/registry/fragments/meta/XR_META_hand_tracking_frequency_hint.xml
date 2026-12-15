@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="enum" name="XrHandTrackingFrequencyHintMETA"/>
+    </types>
+
+    <enums name="XrHandTrackingFrequencyHintMETA" type="enum">
+        <enum value="1"   name="XR_HAND_TRACKING_FREQUENCY_HINT_DEFAULT_META"/>
+        <enum value="2"   name="XR_HAND_TRACKING_FREQUENCY_HINT_HIGH_META"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetHandTrackingFrequencyHintMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrHandTrackingFrequencyHintMETA</type> <name>frequencyHint</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_hand_tracking_frequency_hint" number="695" depends="XR_VERSION_1_0+XR_EXT_hand_tracking" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                name="XR_META_hand_tracking_frequency_hint_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_hand_tracking_frequency_hint&quot;" name="XR_META_HAND_TRACKING_FREQUENCY_HINT_EXTENSION_NAME"/>
+
+            <type name="XrHandTrackingFrequencyHintMETA"/>
+            <command name="xrSetHandTrackingFrequencyHintMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

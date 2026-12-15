@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrHdrMetadataSONY">
+            <member values="XR_TYPE_HDR_METADATA_SONY"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*   <name>next</name></member>
+            <member><type>XrXYColorSONY</type> <name>displayPrimaryRed</name></member>
+            <member><type>XrXYColorSONY</type> <name>displayPrimaryGreen</name></member>
+            <member><type>XrXYColorSONY</type> <name>displayPrimaryBlue</name></member>
+            <member><type>XrXYColorSONY</type> <name>whitePoint</name></member>
+            <member><type>float</type>         <name>maxLuminance</name></member>
+            <member><type>float</type>         <name>minLuminance</name></member>
+            <member><type>float</type>         <name>maxContentLightLevel</name></member>
+            <member><type>float</type>         <name>maxFrameAverageLightLevel</name></member>
+        </type>
+
+        <type category="struct" name="XrXYColorSONY">
+            <member><type>float</type> <name>x</name></member>
+            <member><type>float</type> <name>y</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetHdrMetadataSONY</name></proto>
+            <param><type>XrSwapchain</type> <name>swapchain</name></param>
+            <param>const <type>XrHdrMetadataSONY</type>* <name>hdrMetadata</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_SONY_hdr_metadata" number="778" type="instance" supported="openxr" depends="XR_SONY_swapchain_color_space">
+        <require>
+            <enum value="1"                                name="XR_SONY_hdr_metadata_SPEC_VERSION"/>
+            <enum value="&quot;XR_SONY_hdr_metadata&quot;" name="XR_SONY_HDR_METADATA_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"     name="XR_TYPE_HDR_METADATA_SONY"/>
+
+            <type name="XrHdrMetadataSONY"/>
+            <type name="XrXYColorSONY"/>
+
+            <command name="xrSetHdrMetadataSONY"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

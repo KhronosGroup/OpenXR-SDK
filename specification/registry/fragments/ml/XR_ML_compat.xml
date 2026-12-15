@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrCoordinateSpaceCreateInfoML">
+            <member values="XR_TYPE_COORDINATE_SPACE_CREATE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>MLCoordinateFrameUID</type> <name>cfuid</name></member>
+            <member><type>XrPosef</type>              <name>poseInCoordinateSpace</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpaceFromCoordinateFrameUIDML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrCoordinateSpaceCreateInfoML</type> *<name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>space</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_compat" number="138" type="instance" supported="openxr" protect="XR_USE_PLATFORM_ML">
+        <require>
+            <enum value="1"                            name="XR_ML_compat_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_compat&quot;"     name="XR_ML_COMPAT_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_COORDINATE_SPACE_CREATE_INFO_ML"/>
+            <command name="xrCreateSpaceFromCoordinateFrameUIDML"/>
+            <type name="XrCoordinateSpaceCreateInfoML"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

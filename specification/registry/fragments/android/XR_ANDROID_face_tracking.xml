@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrFaceTrackerANDROID</name>)</type>
+
+        <type name="XrFaceParameterIndicesANDROID" category="enum"/>
+        <type name="XrFaceTrackingStateANDROID" category="enum"/>
+        <type name="XrFaceConfidenceRegionsANDROID" category="enum"/>
+
+        <type category="struct" name="XrFaceTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_FACE_TRACKER_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrFaceStateGetInfoANDROID">
+            <member values="XR_TYPE_FACE_STATE_GET_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrFaceStateANDROID">
+            <member values="XR_TYPE_FACE_STATE_ANDROID"><type>XrStructureType</type>         <name>type</name></member>
+            <member><type>void</type>*                                                       <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>parametersCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>parametersCountOutput</name></member>
+            <member optional="true" len="parametersCapacityInput"><type>float</type>*        <name>parameters</name></member>
+            <member><type>XrFaceTrackingStateANDROID</type>                                  <name>faceTrackingState</name></member>
+            <member><type>XrTime</type>                                                      <name>sampleTime</name></member>
+            <member><type>XrBool32</type>                                                    <name>isValid</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>regionConfidencesCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>regionConfidencesCountOutput</name></member>
+            <member optional="true" len="regionConfidencesCapacityInput"><type>float</type>* <name>regionConfidences</name></member>
+        </type>
+        <type category="struct" name="XrSystemFaceTrackingPropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FACE_TRACKING_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFaceTracking</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFaceParameterIndicesANDROID" type="enum">
+        <enum value="0"    name="XR_FACE_PARAMETER_INDICES_BROW_LOWERER_L_ANDROID"         comment="The left brow lowerer blendshape parameter."/>
+        <enum value="1"    name="XR_FACE_PARAMETER_INDICES_BROW_LOWERER_R_ANDROID"         comment="The right brow lowerer blendshape parameter."/>
+        <enum value="2"    name="XR_FACE_PARAMETER_INDICES_CHEEK_PUFF_L_ANDROID"           comment="The left cheek puff blendshape parameter."/>
+        <enum value="3"    name="XR_FACE_PARAMETER_INDICES_CHEEK_PUFF_R_ANDROID"           comment="The right cheek puff blendshape parameter."/>
+        <enum value="4"    name="XR_FACE_PARAMETER_INDICES_CHEEK_RAISER_L_ANDROID"         comment="The left cheek raiser blendshape parameter."/>
+        <enum value="5"    name="XR_FACE_PARAMETER_INDICES_CHEEK_RAISER_R_ANDROID"         comment="The right cheek raiser blendshape parameter."/>
+        <enum value="6"    name="XR_FACE_PARAMETER_INDICES_CHEEK_SUCK_L_ANDROID"           comment="The left cheek suck blendshape parameter."/>
+        <enum value="7"    name="XR_FACE_PARAMETER_INDICES_CHEEK_SUCK_R_ANDROID"           comment="The right cheek suck blendshape parameter."/>
+        <enum value="8"    name="XR_FACE_PARAMETER_INDICES_CHIN_RAISER_B_ANDROID"          comment="The bottom chin raiser blendshape parameter."/>
+        <enum value="9"    name="XR_FACE_PARAMETER_INDICES_CHIN_RAISER_T_ANDROID"          comment="The top chin raiser blendshape parameter."/>
+        <enum value="10"   name="XR_FACE_PARAMETER_INDICES_DIMPLER_L_ANDROID"              comment="The left dimpler blendshape parameter."/>
+        <enum value="11"   name="XR_FACE_PARAMETER_INDICES_DIMPLER_R_ANDROID"              comment="The right dimpler lowerer blendshape parameter."/>
+        <enum value="12"   name="XR_FACE_PARAMETER_INDICES_EYES_CLOSED_L_ANDROID"          comment="The left eyes closed blendshape parameter."/>
+        <enum value="13"   name="XR_FACE_PARAMETER_INDICES_EYES_CLOSED_R_ANDROID"          comment="The right eyes closed blendshape parameter."/>
+        <enum value="14"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_DOWN_L_ANDROID"       comment="The left eyes look down blendshape parameter."/>
+        <enum value="15"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_DOWN_R_ANDROID"       comment="The right eyes look down blendshape parameter."/>
+        <enum value="16"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_LEFT_L_ANDROID"       comment="The left look left blendshape parameter."/>
+        <enum value="17"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_LEFT_R_ANDROID"       comment="The left look right blendshape parameter."/>
+        <enum value="18"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_RIGHT_L_ANDROID"      comment="The right look left blendshape parameter."/>
+        <enum value="19"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_RIGHT_R_ANDROID"      comment="The right look right blendshape parameter."/>
+        <enum value="20"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_UP_L_ANDROID"         comment="The left eyes look up blendshape parameter."/>
+        <enum value="21"   name="XR_FACE_PARAMETER_INDICES_EYES_LOOK_UP_R_ANDROID"         comment="The right eyes look up blendshape parameter."/>
+        <enum value="22"   name="XR_FACE_PARAMETER_INDICES_INNER_BROW_RAISER_L_ANDROID"    comment="The left inner brow raiser blendshape parameter."/>
+        <enum value="23"   name="XR_FACE_PARAMETER_INDICES_INNER_BROW_RAISER_R_ANDROID"    comment="The right inner brow raiser blendshape parameter."/>
+        <enum value="24"   name="XR_FACE_PARAMETER_INDICES_JAW_DROP_ANDROID"               comment="The jaw drop blendshape parameter."/>
+        <enum value="25"   name="XR_FACE_PARAMETER_INDICES_JAW_SIDEWAYS_LEFT_ANDROID"      comment="The left jaw sideways blendshape parameter."/>
+        <enum value="26"   name="XR_FACE_PARAMETER_INDICES_JAW_SIDEWAYS_RIGHT_ANDROID"     comment="The right jaw sideways blendshape parameter."/>
+        <enum value="27"   name="XR_FACE_PARAMETER_INDICES_JAW_THRUST_ANDROID"             comment="The jaw thrust blendshape parameter."/>
+        <enum value="28"   name="XR_FACE_PARAMETER_INDICES_LID_TIGHTENER_L_ANDROID"        comment="The left lid tightener blendshape parameter."/>
+        <enum value="29"   name="XR_FACE_PARAMETER_INDICES_LID_TIGHTENER_R_ANDROID"        comment="The right lid tightener blendshape parameter."/>
+        <enum value="30"   name="XR_FACE_PARAMETER_INDICES_LIP_CORNER_DEPRESSOR_L_ANDROID" comment="The left corner lip depressor blendshape parameter."/>
+        <enum value="31"   name="XR_FACE_PARAMETER_INDICES_LIP_CORNER_DEPRESSOR_R_ANDROID" comment="The right corner lip depressor blendshape parameter."/>
+        <enum value="32"   name="XR_FACE_PARAMETER_INDICES_LIP_CORNER_PULLER_L_ANDROID"    comment="The left corner lip puller blendshape parameter."/>
+        <enum value="33"   name="XR_FACE_PARAMETER_INDICES_LIP_CORNER_PULLER_R_ANDROID"    comment="The right corner lip puller blendshape parameter."/>
+        <enum value="34"   name="XR_FACE_PARAMETER_INDICES_LIP_FUNNELER_LB_ANDROID"        comment="The left bottom lip funneler blendshape parameter."/>
+        <enum value="35"   name="XR_FACE_PARAMETER_INDICES_LIP_FUNNELER_LT_ANDROID"        comment="The left top lip funneler blendshape parameter."/>
+        <enum value="36"   name="XR_FACE_PARAMETER_INDICES_LIP_FUNNELER_RB_ANDROID"        comment="The right bottom lip funneler blendshape parameter."/>
+        <enum value="37"   name="XR_FACE_PARAMETER_INDICES_LIP_FUNNELER_RT_ANDROID"        comment="The right top lip funneler blendshape parameter."/>
+        <enum value="38"   name="XR_FACE_PARAMETER_INDICES_LIP_PRESSOR_L_ANDROID"          comment="The left lip pressor blendshape parameter."/>
+        <enum value="39"   name="XR_FACE_PARAMETER_INDICES_LIP_PRESSOR_R_ANDROID"          comment="The right lip pressor blendshape parameter."/>
+        <enum value="40"   name="XR_FACE_PARAMETER_INDICES_LIP_PUCKER_L_ANDROID"           comment="The left lip pucker blendshape parameter."/>
+        <enum value="41"   name="XR_FACE_PARAMETER_INDICES_LIP_PUCKER_R_ANDROID"           comment="The right lip pucker blendshape parameter."/>
+        <enum value="42"   name="XR_FACE_PARAMETER_INDICES_LIP_STRETCHER_L_ANDROID"        comment="The left lip stretcher blendshape parameter."/>
+        <enum value="43"   name="XR_FACE_PARAMETER_INDICES_LIP_STRETCHER_R_ANDROID"        comment="The right lip stretcher blendshape parameter."/>
+        <enum value="44"   name="XR_FACE_PARAMETER_INDICES_LIP_SUCK_LB_ANDROID"            comment="The left bottom lip suck blendshape parameter."/>
+        <enum value="45"   name="XR_FACE_PARAMETER_INDICES_LIP_SUCK_LT_ANDROID"            comment="The left top lip suck blendshape parameter."/>
+        <enum value="46"   name="XR_FACE_PARAMETER_INDICES_LIP_SUCK_RB_ANDROID"            comment="The right bottom lip suck blendshape parameter."/>
+        <enum value="47"   name="XR_FACE_PARAMETER_INDICES_LIP_SUCK_RT_ANDROID"            comment="The right top lip suck blendshape parameter."/>
+        <enum value="48"   name="XR_FACE_PARAMETER_INDICES_LIP_TIGHTENER_L_ANDROID"        comment="The left lip tightener blendshape parameter."/>
+        <enum value="49"   name="XR_FACE_PARAMETER_INDICES_LIP_TIGHTENER_R_ANDROID"        comment="The right lip tightener blendshape parameter."/>
+        <enum value="50"   name="XR_FACE_PARAMETER_INDICES_LIPS_TOWARD_ANDROID"            comment="The lips toward blendshape parameter."/>
+        <enum value="51"   name="XR_FACE_PARAMETER_INDICES_LOWER_LIP_DEPRESSOR_L_ANDROID"  comment="The left lower lip depressor blendshape parameter."/>
+        <enum value="52"   name="XR_FACE_PARAMETER_INDICES_LOWER_LIP_DEPRESSOR_R_ANDROID"  comment="The right lower lip depressor blendshape parameter."/>
+        <enum value="53"   name="XR_FACE_PARAMETER_INDICES_MOUTH_LEFT_ANDROID"             comment="The mouth move left blendshape parameter."/>
+        <enum value="54"   name="XR_FACE_PARAMETER_INDICES_MOUTH_RIGHT_ANDROID"            comment="The mouth move right blendshape parameter."/>
+        <enum value="55"   name="XR_FACE_PARAMETER_INDICES_NOSE_WRINKLER_L_ANDROID"        comment="The left nose wrinkler blendshape parameter."/>
+        <enum value="56"   name="XR_FACE_PARAMETER_INDICES_NOSE_WRINKLER_R_ANDROID"        comment="The right nose wrinkler blendshape parameter."/>
+        <enum value="57"   name="XR_FACE_PARAMETER_INDICES_OUTER_BROW_RAISER_L_ANDROID"    comment="The left outer brow raiser blendshape parameter."/>
+        <enum value="58"   name="XR_FACE_PARAMETER_INDICES_OUTER_BROW_RAISER_R_ANDROID"    comment="The right outer brow raiser blendshape parameter."/>
+        <enum value="59"   name="XR_FACE_PARAMETER_INDICES_UPPER_LID_RAISER_L_ANDROID"     comment="The left lid raiser blendshape parameter."/>
+        <enum value="60"   name="XR_FACE_PARAMETER_INDICES_UPPER_LID_RAISER_R_ANDROID"     comment="The right lid raiser blendshape parameter."/>
+        <enum value="61"   name="XR_FACE_PARAMETER_INDICES_UPPER_LIP_RAISER_L_ANDROID"     comment="The left lip raiser blendshape parameter."/>
+        <enum value="62"   name="XR_FACE_PARAMETER_INDICES_UPPER_LIP_RAISER_R_ANDROID"     comment="The right lip raiser blendshape parameter."/>
+        <enum value="63"   name="XR_FACE_PARAMETER_INDICES_TONGUE_OUT_ANDROID"             comment="The tongue out blendshape parameter."/>
+        <enum value="64"   name="XR_FACE_PARAMETER_INDICES_TONGUE_LEFT_ANDROID"            comment="The tongue left puller blendshape parameter."/>
+        <enum value="65"   name="XR_FACE_PARAMETER_INDICES_TONGUE_RIGHT_ANDROID"           comment="The right right puller blendshape parameter."/>
+        <enum value="66"   name="XR_FACE_PARAMETER_INDICES_TONGUE_UP_ANDROID"              comment="The right up puller blendshape parameter."/>
+        <enum value="67"   name="XR_FACE_PARAMETER_INDICES_TONGUE_DOWN_ANDROID"            comment="The right down puller blendshape parameter."/>
+    </enums>
+
+    <enums name="XrFaceTrackingStateANDROID" type="enum">
+        <enum value="0"   name="XR_FACE_TRACKING_STATE_PAUSED_ANDROID"   comment="Indicates that face tracking is paused but may be resumed in the future."/>
+        <enum value="1"   name="XR_FACE_TRACKING_STATE_STOPPED_ANDROID"  comment="Tracking has stopped but the client still has an active face tracker."/>
+        <enum value="2"   name="XR_FACE_TRACKING_STATE_TRACKING_ANDROID" comment="The face is currently tracked and its pose is current."/>
+    </enums>
+
+    <enums name="XrFaceConfidenceRegionsANDROID" type="enum">
+        <enum value="0"   name="XR_FACE_CONFIDENCE_REGIONS_LOWER_ANDROID"       comment="Confidence corresponding to the lower region."/>
+        <enum value="1"   name="XR_FACE_CONFIDENCE_REGIONS_LEFT_UPPER_ANDROID"  comment="Confidence corresponding to the left upper region."/>
+        <enum value="2"   name="XR_FACE_CONFIDENCE_REGIONS_RIGHT_UPPER_ANDROID" comment="Confidence corresponding to the right upper region."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFaceTrackerANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFaceTrackerCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrFaceTrackerANDROID</type>* <name>faceTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFaceTrackerANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrFaceTrackerANDROID</type> <name>faceTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SERVICE_NOT_READY_ANDROID,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFaceStateANDROID</name></proto>
+            <param><type>XrFaceTrackerANDROID</type> <name>faceTracker</name></param>
+            <param>const <type>XrFaceStateGetInfoANDROID</type>* <name>getInfo</name></param>
+            <param><type>XrFaceStateANDROID</type>* <name>faceStateOutput</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFaceCalibrationStateANDROID</name></proto>
+            <param><type>XrFaceTrackerANDROID</type> <name>faceTracker</name></param>
+            <param><type>XrBool32</type>* <name>faceIsCalibratedOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_face_tracking" number="459" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                    name="XR_ANDROID_face_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_face_tracking&quot;" name="XR_ANDROID_FACE_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_FACE_TRACKER_CREATE_INFO_ANDROID"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_FACE_STATE_GET_INFO_ANDROID"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_FACE_STATE_ANDROID"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_SYSTEM_FACE_TRACKING_PROPERTIES_ANDROID"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_SERVICE_NOT_READY_ANDROID"              comment="The underlying tracking service is not yet ready."/>
+
+            <enum offset="0"         extends="XrObjectType"    name="XR_OBJECT_TYPE_FACE_TRACKER_ANDROID"             comment="XrFaceTrackerANDROID"/>
+
+            <enum value="68"                                   name="XR_FACE_PARAMETER_COUNT_ANDROID"/>
+            <enum value="3"                                    name="XR_FACE_REGION_CONFIDENCE_COUNT_ANDROID"/>
+
+            <type name="XrFaceTrackerANDROID"/>
+            <type name="XrFaceParameterIndicesANDROID"/>
+            <type name="XrFaceTrackingStateANDROID"/>
+            <type name="XrFaceConfidenceRegionsANDROID"/>
+            <type name="XrFaceTrackerCreateInfoANDROID"/>
+            <type name="XrFaceStateGetInfoANDROID"/>
+            <type name="XrFaceStateANDROID"/>
+            <type name="XrSystemFaceTrackingPropertiesANDROID"/>
+
+            <command name="xrCreateFaceTrackerANDROID"/>
+            <command name="xrDestroyFaceTrackerANDROID"/>
+            <command name="xrGetFaceStateANDROID"/>
+            <command name="xrGetFaceCalibrationStateANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrSpatialEntityIdBD</name>)</type>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrSenseDataProviderBD</name>)</type>
+        <type category="handle" parent="XrSenseDataProviderBD"><type>XR_DEFINE_HANDLE</type>(<name>XrSenseDataSnapshotBD</name>)</type>
+        <type category="handle" parent="XrSenseDataProviderBD"><type>XR_DEFINE_HANDLE</type>(<name>XrAnchorBD</name>)</type>
+
+        <type name="XrSenseDataProviderTypeBD" category="enum"/>
+        <type name="XrSemanticLabelBD" category="enum"/>
+        <type name="XrSpatialEntityComponentTypeBD" category="enum"/>
+        <type name="XrSenseDataProviderStateBD" category="enum"/>
+
+        <type category="struct" name="XrSystemSpatialSensingPropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_SENSING_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialSensing</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentGetInfoBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                    <name>next</name></member>
+            <member><type>XrSpatialEntityIdBD</type>            <name>entityId</name></member>
+            <member><type>XrSpatialEntityComponentTypeBD</type> <name>componentType</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*           <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityLocationGetInfoBD" structextends="XrSpatialEntityComponentGetInfoBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_LOCATION_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataLocationBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_LOCATION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*           <name>next</name></member>
+            <member><type>XrSpaceLocation</type> <name>location</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataSemanticBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_SEMANTIC_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                       <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>labelCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>labelCountOutput</name></member>
+            <member optional="true" len="labelCapacityInput"><type>XrSemanticLabelBD</type>* <name>labels</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataBoundingBox2DBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_BOUNDING_BOX_2D_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*     <name>next</name></member>
+            <member><type>XrRect2Df</type> <name>boundingBox2D</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataPolygonBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_POLYGON_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector2f</type>* <name>vertices</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataBoundingBox3DBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_BOUNDING_BOX_3D_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*  <name>next</name></member>
+            <member><type>XrBoxf</type> <name>boundingBox3D</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataTriangleMeshBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_TRIANGLE_MESH_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector3f</type>* <name>vertices</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint16_t</type>*    <name>indices</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataSphereBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_SPHERE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*     <name>next</name></member>
+            <member><type>XrSpheref</type> <name>sphere</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataProviderCreateInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*               <name>next</name></member>
+            <member><type>XrSenseDataProviderTypeBD</type> <name>providerType</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataProviderStartInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_PROVIDER_START_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSenseDataProviderStateChangedBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_SENSE_DATA_PROVIDER_STATE_CHANGED_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrSenseDataProviderBD</type>      <name>provider</name></member>
+            <member><type>XrSenseDataProviderStateBD</type> <name>newState</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSenseDataUpdatedBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_SENSE_DATA_UPDATED_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrSenseDataProviderBD</type> <name>provider</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataQueryInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_QUERY_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataFilterUuidBD" structextends="XrSenseDataQueryInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_FILTER_UUID_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>uint32_t</type>                         <name>uuidCount</name></member>
+            <member len="uuidCount">const <type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataFilterSemanticBD" structextends="XrSenseDataQueryInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_FILTER_SEMANTIC_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                               <name>next</name></member>
+            <member><type>uint32_t</type>                                  <name>labelCount</name></member>
+            <member len="labelCount">const <type>XrSemanticLabelBD</type>* <name>labels</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataQueryCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SENSE_DATA_QUERY_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                 <name>next</name></member>
+            <member><type>XrResult</type>              <name>futureResult</name></member>
+            <member><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></member>
+        </type>
+
+        <type category="struct" name="XrQueriedSenseDataGetInfoBD">
+            <member values="XR_TYPE_QUERIED_SENSE_DATA_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrQueriedSenseDataBD">
+            <member values="XR_TYPE_QUERIED_SENSE_DATA_BD"><type>XrStructureType</type>           <name>type</name></member>
+            <member><type>void</type>*                                                            <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                         <name>stateCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                         <name>stateCountOutput</name></member>
+            <member optional="true" len="stateCapacityInput"><type>XrSpatialEntityStateBD</type>* <name>states</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityStateBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_STATE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*               <name>next</name></member>
+            <member><type>XrSpatialEntityIdBD</type> <name>entityId</name></member>
+            <member><type>XrTime</type>              <name>lastUpdateTime</name></member>
+            <member><type>XrUuidEXT</type>           <name>uuid</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityAnchorCreateInfoBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_ANCHOR_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*           <name>next</name></member>
+            <member><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></member>
+            <member><type>XrSpatialEntityIdBD</type>   <name>entityId</name></member>
+        </type>
+
+        <type category="struct" name="XrAnchorSpaceCreateInfoBD">
+            <member values="XR_TYPE_ANCHOR_SPACE_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrAnchorBD</type>  <name>anchor</name></member>
+            <member><type>XrPosef</type>     <name>poseInAnchorSpace</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSenseDataProviderTypeBD" type="enum">
+        <!-- contents from other extensions -->
+    </enums>
+
+    <enums name="XrSemanticLabelBD" type="enum">
+        <enum value="0"    name="XR_SEMANTIC_LABEL_UNKNOWN_BD"         comment="Semantic label that the runtime does not know."/>
+        <enum value="1"    name="XR_SEMANTIC_LABEL_FLOOR_BD"           comment="Semantic label of floor."/>
+        <enum value="2"    name="XR_SEMANTIC_LABEL_CEILING_BD"         comment="Semantic label of ceiling."/>
+        <enum value="3"    name="XR_SEMANTIC_LABEL_WALL_BD"            comment="Semantic label of wall."/>
+        <enum value="4"    name="XR_SEMANTIC_LABEL_DOOR_BD"            comment="Semantic label of door."/>
+        <enum value="5"    name="XR_SEMANTIC_LABEL_WINDOW_BD"          comment="Semantic label of window."/>
+        <enum value="6"    name="XR_SEMANTIC_LABEL_OPENING_BD"         comment="Semantic label of opening, usually refers to a space that something or someone can pass through."/>
+        <enum value="7"    name="XR_SEMANTIC_LABEL_TABLE_BD"           comment="Semantic label of table."/>
+        <enum value="8"    name="XR_SEMANTIC_LABEL_SOFA_BD"            comment="Semantic label of sofa, usually refers to a seat that multiple people can sit on."/>
+        <enum value="9"    name="XR_SEMANTIC_LABEL_CHAIR_BD"           comment="Semantic label of chair, usually refers to a seat that for one person."/>
+        <enum value="10"   name="XR_SEMANTIC_LABEL_HUMAN_BD"           comment="Semantic label of human."/>
+        <enum value="11"   name="XR_SEMANTIC_LABEL_BEAM_BD"            comment="Semantic label of beam, which usually supports weight in a building or other structure."/>
+        <enum value="12"   name="XR_SEMANTIC_LABEL_COLUMN_BD"          comment="Semantic label of column, which is vertical and used as a support for the roof of a building."/>
+        <enum value="13"   name="XR_SEMANTIC_LABEL_CURTAIN_BD"         comment="Semantic label of curtain."/>
+        <enum value="14"   name="XR_SEMANTIC_LABEL_CABINET_BD"         comment="Semantic label of cabinet."/>
+        <enum value="15"   name="XR_SEMANTIC_LABEL_BED_BD"             comment="Semantic label of bed."/>
+        <enum value="16"   name="XR_SEMANTIC_LABEL_PLANT_BD"           comment="Semantic label of plant."/>
+        <enum value="17"   name="XR_SEMANTIC_LABEL_SCREEN_BD"          comment="Semantic label of screen."/>
+        <enum value="18"   name="XR_SEMANTIC_LABEL_VIRTUAL_WALL_BD"    comment="Semantic label of virtual wall, which is generated by the system scene capture app in order to create a closed space for users."/>
+        <enum value="19"   name="XR_SEMANTIC_LABEL_REFRIGERATOR_BD"    comment="Semantic label of refrigerator."/>
+        <enum value="20"   name="XR_SEMANTIC_LABEL_WASHING_MACHINE_BD" comment="Semantic label of washing machine."/>
+        <enum value="21"   name="XR_SEMANTIC_LABEL_AIR_CONDITIONER_BD" comment="Semantic label of air conditioner."/>
+        <enum value="22"   name="XR_SEMANTIC_LABEL_LAMP_BD"            comment="Semantic label of lamp."/>
+        <enum value="23"   name="XR_SEMANTIC_LABEL_WALL_ART_BD"        comment="Semantic label of wall art, like a painting or a photo frame."/>
+        <enum value="24"   name="XR_SEMANTIC_LABEL_STAIRWAY_BD"        comment="Semantic label of stairway."/>
+        <enum value="25"   name="XR_SEMANTIC_LABEL_KEYBOARD_BD"        comment="Semantic label of keyboard, added in extension revision 3."/>
+        <enum value="26"   name="XR_SEMANTIC_LABEL_MOUSE_BD"           comment="Semantic label of mouse, added in extension revision 3."/>
+        <enum value="27"   name="XR_SEMANTIC_LABEL_LAPTOP_BD"          comment="Semantic label of laptop, added in extension revision 3."/>
+    </enums>
+
+    <enums name="XrSpatialEntityComponentTypeBD" type="enum">
+        <enum value="0"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_LOCATION_BD"        comment="The location including position and rotation. Corresponds to component data structure slink:XrSpatialEntityComponentDataLocationBD."/>
+        <enum value="1"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_SEMANTIC_BD"        comment="The semantic label. Corresponds to component data structure slink:XrSpatialEntityComponentDataSemanticBD."/>
+        <enum value="2"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_BOUNDING_BOX_2D_BD" comment="The two-dimensional bounding box. Corresponds to component data structure slink:XrSpatialEntityComponentDataBoundingBox2DBD."/>
+        <enum value="3"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_POLYGON_BD"         comment="The two-dimensional polygon. Corresponds to component data structure slink:XrSpatialEntityComponentDataPolygonBD."/>
+        <enum value="4"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_BOUNDING_BOX_3D_BD" comment="The three-dimensional bounding box. Corresponds to component data structure slink:XrSpatialEntityComponentDataBoundingBox3DBD."/>
+        <enum value="5"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_TRIANGLE_MESH_BD"   comment="The triangle mesh. Corresponds to component data structure slink:XrSpatialEntityComponentDataTriangleMeshBD."/>
+        <enum value="6"   name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_SPHERE_BD"          comment="The Sphere. Corresponds to component data structure slink:XrSpatialEntityComponentDataSphereBD."/>
+    </enums>
+
+    <enums name="XrSenseDataProviderStateBD" type="enum">
+        <enum value="0"   name="XR_SENSE_DATA_PROVIDER_STATE_INITIALIZED_BD" comment="The state after the provider is successfully created, which means the provider is ready to start."/>
+        <enum value="1"   name="XR_SENSE_DATA_PROVIDER_STATE_RUNNING_BD"     comment="The state when the provider is running normally."/>
+        <enum value="2"   name="XR_SENSE_DATA_PROVIDER_STATE_STOPPED_BD"     comment="The state after the provider is successfully stopped, or when an unexpected error occurs."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_ENTITY_ID_INVALID_BD,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpatialEntityUuidBD</name></proto>
+            <param><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></param>
+            <param><type>XrSpatialEntityIdBD</type> <name>entityId</name></param>
+            <param><type>XrUuidEXT</type>* <name>uuid</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPATIAL_ENTITY_ID_INVALID_BD,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSpatialEntityComponentTypesBD</name></proto>
+            <param><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></param>
+            <param><type>XrSpatialEntityIdBD</type> <name>entityId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>componentTypeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>componentTypeCountOutput</name></param>
+            <param optional="true" len="componentTypeCapacityInput"><type>XrSpatialEntityComponentTypeBD</type>* <name>componentTypes</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPATIAL_ENTITY_ID_INVALID_BD,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpatialEntityComponentDataBD</name></proto>
+            <param><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></param>
+            <param>const <type>XrSpatialEntityComponentGetInfoBD</type>* <name>getInfo</name></param>
+            <param><type>XrSpatialEntityComponentDataBaseHeaderBD</type>* <name>componentData</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSenseDataProviderBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSenseDataProviderCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrSenseDataProviderBD</type>* <name>provider</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStartSenseDataProviderAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSenseDataProviderStartInfoBD</type>* <name>startInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStartSenseDataProviderCompleteBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrFutureCompletionEXT</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSenseDataProviderStateBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrSenseDataProviderStateBD</type>* <name>state</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQuerySenseDataAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSenseDataQueryInfoBD</type>* <name>queryInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrQuerySenseDataCompleteBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSenseDataQueryCompletionBD</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD">
+            <proto><type>XrResult</type> <name>xrDestroySenseDataSnapshotBD</name></proto>
+            <param externsync="true_with_children"><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetQueriedSenseDataBD</name></proto>
+            <param><type>XrSenseDataSnapshotBD</type> <name>snapshot</name></param>
+            <param><type>XrQueriedSenseDataGetInfoBD</type>* <name>getInfo</name></param>
+            <param><type>XrQueriedSenseDataBD</type>* <name>queriedSenseData</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStopSenseDataProviderBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD">
+            <proto><type>XrResult</type> <name>xrDestroySenseDataProviderBD</name></proto>
+            <param externsync="true_with_children"><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialEntityAnchorBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSpatialEntityAnchorCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrAnchorBD</type>* <name>anchor</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD">
+            <proto><type>XrResult</type> <name>xrDestroyAnchorBD</name></proto>
+            <param externsync="true_with_children"><type>XrAnchorBD</type> <name>anchor</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetAnchorUuidBD</name></proto>
+            <param><type>XrAnchorBD</type> <name>anchor</name></param>
+            <param><type>XrUuidEXT</type>* <name>uuid</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateAnchorSpaceBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrAnchorSpaceCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>space</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_spatial_sensing" number="390" depends="XR_VERSION_1_0+XR_EXT_future" type="instance" supported="openxr">
+        <require>
+            <enum value="3"                                     name="XR_BD_spatial_sensing_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_sensing&quot;"     name="XR_BD_SPATIAL_SENSING_EXTENSION_NAME"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_ENTITY_ID_INVALID_BD"                    comment="The spatial entity id is invalid."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD"          comment="The spatial sensing service is unavailable."/>
+            <enum offset="2"  dir="-" extends="XrResult"        name="XR_ERROR_ANCHOR_NOT_SUPPORTED_FOR_ENTITY_BD"              comment="The spatial entity does not support anchor."/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_SYSTEM_SPATIAL_SENSING_PROPERTIES_BD"/>
+            <enum offset="1"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_GET_INFO_BD"/>
+            <enum offset="2"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_LOCATION_GET_INFO_BD"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_LOCATION_BD"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_SEMANTIC_BD"/>
+            <enum offset="5"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_BOUNDING_BOX_2D_BD"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_POLYGON_BD"/>
+            <enum offset="7"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_BOUNDING_BOX_3D_BD"/>
+            <enum offset="8"          extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_TRIANGLE_MESH_BD"/>
+
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_BD"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_SENSE_DATA_PROVIDER_START_INFO_BD"/>
+            <enum offset="11"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SENSE_DATA_PROVIDER_STATE_CHANGED_BD"/>
+            <enum offset="12"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SENSE_DATA_UPDATED_BD"/>
+            <enum offset="13"         extends="XrStructureType" name="XR_TYPE_SENSE_DATA_QUERY_INFO_BD"/>
+            <enum offset="14"         extends="XrStructureType" name="XR_TYPE_SENSE_DATA_QUERY_COMPLETION_BD"/>
+            <enum offset="15"         extends="XrStructureType" name="XR_TYPE_SENSE_DATA_FILTER_UUID_BD"/>
+            <enum offset="16"         extends="XrStructureType" name="XR_TYPE_SENSE_DATA_FILTER_SEMANTIC_BD"/>
+            <enum offset="17"         extends="XrStructureType" name="XR_TYPE_QUERIED_SENSE_DATA_GET_INFO_BD"/>
+            <enum offset="18"         extends="XrStructureType" name="XR_TYPE_QUERIED_SENSE_DATA_BD"/>
+            <enum offset="19"         extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_STATE_BD"/>
+            <enum offset="20"         extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_ANCHOR_CREATE_INFO_BD"/>
+            <enum offset="21"         extends="XrStructureType" name="XR_TYPE_ANCHOR_SPACE_CREATE_INFO_BD"/>
+            <enum offset="22"         extends="XrStructureType" name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_SPHERE_BD"/>
+
+            <enum offset="0"          extends="XrObjectType"    name="XR_OBJECT_TYPE_SENSE_DATA_PROVIDER_BD"                    comment="XrSenseDataProviderBD"/>
+            <enum offset="1"          extends="XrObjectType"    name="XR_OBJECT_TYPE_SENSE_DATA_SNAPSHOT_BD"                    comment="XrSenseDataSnapshotBD"/>
+            <enum offset="2"          extends="XrObjectType"    name="XR_OBJECT_TYPE_ANCHOR_BD"                                 comment="XrAnchorBD"/>
+
+            <type name="XrSpatialEntityIdBD"/>
+            <type name="XrSpatialEntityComponentTypeBD"/>
+            <type name="XrSemanticLabelBD"/>
+
+            <type name="XrSenseDataProviderBD"/>
+            <type name="XrSenseDataSnapshotBD"/>
+            <type name="XrSenseDataProviderTypeBD"/>
+            <type name="XrSenseDataProviderStateBD"/>
+
+            <type name="XrSystemSpatialSensingPropertiesBD"/>
+            <type name="XrSpatialEntityComponentGetInfoBD"/>
+            <type name="XrSpatialEntityComponentDataBaseHeaderBD"/>
+            <type name="XrSpatialEntityLocationGetInfoBD"/>
+            <type name="XrSpatialEntityComponentDataLocationBD"/>
+            <type name="XrSpatialEntityComponentDataSemanticBD"/>
+            <type name="XrSpatialEntityComponentDataBoundingBox2DBD"/>
+            <type name="XrSpatialEntityComponentDataPolygonBD"/>
+            <type name="XrSpatialEntityComponentDataBoundingBox3DBD"/>
+            <type name="XrSpatialEntityComponentDataTriangleMeshBD"/>
+            <type name="XrSpatialEntityComponentDataSphereBD"/>
+
+            <type name="XrSenseDataProviderCreateInfoBD"/>
+            <type name="XrSenseDataProviderStartInfoBD"/>
+            <type name="XrEventDataSenseDataProviderStateChangedBD"/>
+            <type name="XrEventDataSenseDataUpdatedBD"/>
+            <type name="XrSenseDataQueryInfoBD"/>
+            <type name="XrSenseDataQueryCompletionBD"/>
+            <type name="XrQueriedSenseDataGetInfoBD"/>
+            <type name="XrQueriedSenseDataBD"/>
+            <type name="XrSpatialEntityStateBD"/>
+            <type name="XrSenseDataFilterUuidBD"/>
+            <type name="XrSenseDataFilterSemanticBD"/>
+
+            <type name="XrAnchorBD"/>
+            <type name="XrSpatialEntityAnchorCreateInfoBD"/>
+            <type name="XrAnchorSpaceCreateInfoBD"/>
+
+
+            <command name="xrEnumerateSpatialEntityComponentTypesBD"/>
+            <command name="xrGetSpatialEntityUuidBD"/>
+            <command name="xrGetSpatialEntityComponentDataBD"/>
+
+            <command name="xrCreateSenseDataProviderBD"/>
+            <command name="xrStartSenseDataProviderAsyncBD"/>
+            <command name="xrStartSenseDataProviderCompleteBD"/>
+            <command name="xrGetSenseDataProviderStateBD"/>
+            <command name="xrQuerySenseDataAsyncBD"/>
+            <command name="xrQuerySenseDataCompleteBD"/>
+            <command name="xrDestroySenseDataSnapshotBD"/>
+            <command name="xrGetQueriedSenseDataBD"/>
+            <command name="xrStopSenseDataProviderBD"/>
+            <command name="xrDestroySenseDataProviderBD"/>
+
+            <command name="xrCreateSpatialEntityAnchorBD"/>
+            <command name="xrDestroyAnchorBD"/>
+            <command name="xrGetAnchorUuidBD"/>
+            <command name="xrCreateAnchorSpaceBD"/>
+
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrDeviceAnchorPersistenceANDROID</name>)</type>
+
+        <type name="XrAnchorPersistStateANDROID" category="enum"/>
+
+        <type category="struct" name="XrDeviceAnchorPersistenceCreateInfoANDROID">
+            <member values="XR_TYPE_DEVICE_ANCHOR_PERSISTENCE_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrPersistedAnchorSpaceCreateInfoANDROID">
+            <member values="XR_TYPE_PERSISTED_ANCHOR_SPACE_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuidEXT</type>   <name>anchorId</name></member>
+        </type>
+        <type category="struct" name="XrPersistedAnchorSpaceInfoANDROID">
+            <member values="XR_TYPE_PERSISTED_ANCHOR_SPACE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>anchor</name></member>
+        </type>
+        <type category="struct" name="XrSystemDeviceAnchorPersistencePropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_DEVICE_ANCHOR_PERSISTENCE_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsAnchorPersistence</name></member>
+        </type>
+    </types>
+
+    <enums name="XrAnchorPersistStateANDROID" type="enum">
+        <enum value="0"   name="XR_ANCHOR_PERSIST_STATE_PERSIST_NOT_REQUESTED_ANDROID" comment="Anchor has not been requested to be persisted by the app."/>
+        <enum value="1"   name="XR_ANCHOR_PERSIST_STATE_PERSIST_PENDING_ANDROID"       comment="Anchor has been requested to be persisted but not persisted yet."/>
+        <enum value="2"   name="XR_ANCHOR_PERSIST_STATE_PERSISTED_ANDROID"             comment="Anchor has been successfully persisted by the runtime."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSupportedPersistenceAnchorTypesANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>trackableTypeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>trackableTypeCountOutput</name></param>
+            <param optional="true" len="trackableTypeCapacityInput"><type>XrTrackableTypeANDROID</type>* <name>trackableTypes</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateDeviceAnchorPersistenceANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrDeviceAnchorPersistenceCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type>* <name>outHandle</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyDeviceAnchorPersistenceANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_ANCHOR_NOT_OWNED_BY_CALLER_ANDROID,XR_ERROR_ANCHOR_NOT_TRACKING_ANDROID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPersistAnchorANDROID</name></proto>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+            <param>const <type>XrPersistedAnchorSpaceInfoANDROID</type>* <name>persistedInfo</name></param>
+            <param><type>XrUuidEXT</type>* <name>anchorIdOutput</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_ANCHOR_ID_NOT_FOUND_ANDROID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetAnchorPersistStateANDROID</name></proto>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+            <param>const <type>XrUuidEXT</type>* <name>anchorId</name></param>
+            <param><type>XrAnchorPersistStateANDROID</type>* <name>persistState</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_ANCHOR_ID_NOT_FOUND_ANDROID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePersistedAnchorSpaceANDROID</name></proto>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+            <param>const <type>XrPersistedAnchorSpaceCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>anchorOutput</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumeratePersistedAnchorsANDROID</name></proto>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+            <param optional="true"><type>uint32_t</type> <name>anchorIdCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>anchorIdCountOutput</name></param>
+            <param optional="true" len="anchorIdCapacityInput"><type>XrUuidEXT</type>* <name>anchorIds</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_ANCHOR_ID_NOT_FOUND_ANDROID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUnpersistAnchorANDROID</name></proto>
+            <param><type>XrDeviceAnchorPersistenceANDROID</type> <name>handle</name></param>
+            <param>const <type>XrUuidEXT</type>* <name>anchorId</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_device_anchor_persistence" number="458" type="instance" depends="XR_ANDROID_trackables" supported="openxr" deprecatedby="XR_EXT_spatial_persistence+XR_EXT_spatial_persistence_operations">
+        <require>
+            <enum value="1"                                                name="XR_ANDROID_device_anchor_persistence_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_device_anchor_persistence&quot;" name="XR_ANDROID_DEVICE_ANCHOR_PERSISTENCE_EXTENSION_NAME"/>
+
+            <enum offset="1"         extends="XrStructureType"             name="XR_TYPE_PERSISTED_ANCHOR_SPACE_CREATE_INFO_ANDROID"/>
+            <enum offset="2"         extends="XrStructureType"             name="XR_TYPE_PERSISTED_ANCHOR_SPACE_INFO_ANDROID"/>
+            <enum offset="3"         extends="XrStructureType"             name="XR_TYPE_DEVICE_ANCHOR_PERSISTENCE_CREATE_INFO_ANDROID"/>
+            <enum offset="4"         extends="XrStructureType"             name="XR_TYPE_SYSTEM_DEVICE_ANCHOR_PERSISTENCE_PROPERTIES_ANDROID"/>
+
+            <enum offset="0" dir="-" extends="XrResult"                    name="XR_ERROR_ANCHOR_ID_NOT_FOUND_ANDROID"                        comment="slink:XrUuidEXT passed to the function was not found to be a persisted anchor."/>
+            <enum offset="1" dir="-" extends="XrResult"                    name="XR_ERROR_ANCHOR_ALREADY_PERSISTED_ANDROID"                   comment="slink:XrUuidEXT passed to the function was already marked to be persisted."/>
+            <enum offset="2" dir="-" extends="XrResult"                    name="XR_ERROR_ANCHOR_NOT_TRACKING_ANDROID"                        comment="ANchor cannot be persisted because it is not tracking."/>
+            <enum offset="3" dir="-" extends="XrResult"                    name="XR_ERROR_PERSISTED_DATA_NOT_READY_ANDROID"                   comment="Persisted data stored by this app has not been loaded yet."/>
+
+            <enum offset="0"         extends="XrObjectType"                name="XR_OBJECT_TYPE_DEVICE_ANCHOR_PERSISTENCE_ANDROID"            comment="XrDeviceAnchorPersistenceANDROID"/>
+
+            <type name="XrDeviceAnchorPersistenceANDROID"/>
+            <type name="XrDeviceAnchorPersistenceCreateInfoANDROID"/>
+            <type name="XrPersistedAnchorSpaceCreateInfoANDROID"/>
+            <type name="XrPersistedAnchorSpaceInfoANDROID"/>
+            <type name="XrAnchorPersistStateANDROID"/>
+            <type name="XrSystemDeviceAnchorPersistencePropertiesANDROID"/>
+
+            <command name="xrEnumerateSupportedPersistenceAnchorTypesANDROID"/>
+            <command name="xrCreateDeviceAnchorPersistenceANDROID"/>
+            <command name="xrDestroyDeviceAnchorPersistenceANDROID"/>
+            <command name="xrPersistAnchorANDROID"/>
+            <command name="xrGetAnchorPersistStateANDROID"/>
+            <command name="xrCreatePersistedAnchorSpaceANDROID"/>
+            <command name="xrEnumeratePersistedAnchorsANDROID"/>
+            <command name="xrUnpersistAnchorANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_META_hand_tracking_wide_motion_mode2" number="696" depends="XR_VERSION_1_0+XR_EXT_hand_tracking+XR_EXT_hand_tracking_data_source" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                   name="XR_META_hand_tracking_wide_motion_mode2_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_hand_tracking_wide_motion_mode2&quot;" name="XR_META_HAND_TRACKING_WIDE_MOTION_MODE2_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrHandTrackingDataSourceEXT"            name="XR_HAND_TRACKING_DATA_SOURCE_UNOBSTRUCTED_WIDE_MOTION_META" comment="This data source value indicates that the hand tracking system should use wide motion mode inference to provide hand poses when the hands are not directly visible to the tracking cameras"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrVulkanSwapchainCreateInfoMETA" structextends="XrSwapchainCreateInfo">
+            <member values="XR_TYPE_VULKAN_SWAPCHAIN_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>VkImageCreateFlags</type>   <name>additionalCreateFlags</name></member>
+            <member><type>VkImageUsageFlags</type>    <name>additionalUsageFlags</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_META_vulkan_swapchain_create_info" number="228" type="instance" protect="XR_USE_GRAPHICS_API_VULKAN" supported="openxr">
+        <require>
+            <enum value="1"                                                name="XR_META_vulkan_swapchain_create_info_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_vulkan_swapchain_create_info&quot;" name="XR_META_VULKAN_SWAPCHAIN_CREATE_INFO_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                     name="XR_TYPE_VULKAN_SWAPCHAIN_CREATE_INFO_META"/>
+
+            <type name="XrVulkanSwapchainCreateInfoMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

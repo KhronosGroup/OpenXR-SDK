@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrViewLocateFoveatedRenderingVARJO" structextends="XrViewLocateInfo">
+            <member values="XR_TYPE_VIEW_LOCATE_FOVEATED_RENDERING_VARJO"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>foveatedRenderingActive</name></member>
+        </type>
+
+        <type category="struct" name="XrFoveatedViewConfigurationViewVARJO" structextends="XrViewConfigurationView">
+            <member values="XR_TYPE_FOVEATED_VIEW_CONFIGURATION_VIEW_VARJO"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*          <name>next</name></member>
+            <member><type>XrBool32</type>       <name>foveatedRenderingActive</name></member>
+        </type>
+
+        <type category="struct" name="XrSystemFoveatedRenderingPropertiesVARJO" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FOVEATED_RENDERING_PROPERTIES_VARJO"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*          <name>next</name></member>
+            <member><type>XrBool32</type>       <name>supportsFoveatedRendering</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_VARJO_foveated_rendering" number="122" type="instance" depends="XR_VERSION_1_0+XR_VARJO_quad_views" supported="openxr">
+        <require>
+            <enum value="3"                                       name="XR_VARJO_foveated_rendering_SPEC_VERSION"/>
+            <enum value="&quot;XR_VARJO_foveated_rendering&quot;" name="XR_VARJO_FOVEATED_RENDERING_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"            name="XR_TYPE_VIEW_LOCATE_FOVEATED_RENDERING_VARJO"/>
+            <enum offset="1" extends="XrStructureType"            name="XR_TYPE_FOVEATED_VIEW_CONFIGURATION_VIEW_VARJO"/>
+            <enum offset="2" extends="XrStructureType"            name="XR_TYPE_SYSTEM_FOVEATED_RENDERING_PROPERTIES_VARJO"/>
+
+            <enum offset="0" extends="XrReferenceSpaceType"       name="XR_REFERENCE_SPACE_TYPE_COMBINED_EYE_VARJO"/>
+
+            <type name="XrViewLocateFoveatedRenderingVARJO"/>
+            <type name="XrFoveatedViewConfigurationViewVARJO"/>
+            <type name="XrSystemFoveatedRenderingPropertiesVARJO"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

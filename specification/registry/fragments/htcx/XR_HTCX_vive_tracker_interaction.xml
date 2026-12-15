@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrViveTrackerPathsHTCX" returnedonly="true">
+            <member values="XR_TYPE_VIVE_TRACKER_PATHS_HTCX"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                  <name>next</name></member>
+            <member><type>XrPath</type>                 <name>persistentPath</name></member>
+            <member optional="true"><type>XrPath</type> <name>rolePath</name></member>
+        </type>
+        <type category="struct" name="XrEventDataViveTrackerConnectedHTCX" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_VIVE_TRACKER_CONNECTED_HTCX"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                   <name>next</name></member>
+            <member><type>XrViveTrackerPathsHTCX</type>*       <name>paths</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateViveTrackerPathsHTCX</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param optional="true"><type>uint32_t</type> <name>pathCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>pathCountOutput</name></param>
+            <param optional="true" len="pathCapacityInput"><type>XrViveTrackerPathsHTCX</type>* <name>paths</name></param>
+        </command>
+    </commands>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/htc/vive_tracker_htcx" title="HTC VIVE Tracker">
+            <user_path path="/user/vive_tracker_htcx/role/handheld_object"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_foot"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_foot"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_shoulder"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_shoulder"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_elbow"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_elbow"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_knee"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_knee"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_wrist"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_wrist"/>
+            <user_path path="/user/vive_tracker_htcx/role/left_ankle"/>
+            <user_path path="/user/vive_tracker_htcx/role/right_ankle"/>
+            <user_path path="/user/vive_tracker_htcx/role/waist"/>
+            <user_path path="/user/vive_tracker_htcx/role/chest"/>
+            <user_path path="/user/vive_tracker_htcx/role/camera"/>
+            <user_path path="/user/vive_tracker_htcx/role/keyboard"/>
+
+            <component subpath="/input/system/click"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"    system="true"/>
+            <component subpath="/input/menu/click"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trigger/click"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/squeeze/click"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trigger/value"    type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad"         type="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
+            <component subpath="/input/trackpad/x"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad/y"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad/click"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trackpad/touch"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/grip/pose"        type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/output/haptic"          type="XR_ACTION_TYPE_VIBRATION_OUTPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_HTCX_vive_tracker_interaction" number="104" type="instance" provisional="true" supported="openxr">
+        <require>
+            <enum value="3"                                            name="XR_HTCX_vive_tracker_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTCX_vive_tracker_interaction&quot;" name="XR_HTCX_VIVE_TRACKER_INTERACTION_EXTENSION_NAME"/>
+            <type name="XrViveTrackerPathsHTCX"/>
+            <type name="XrEventDataViveTrackerConnectedHTCX"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_VIVE_TRACKER_PATHS_HTCX"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_VIVE_TRACKER_CONNECTED_HTCX"/>
+            <command name="xrEnumerateViveTrackerPathsHTCX"/>
+            <interaction_profile name="/interaction_profiles/htc/vive_tracker_htcx"/>
+        </require>
+        <require depends="XR_EXT_dpad_binding">
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_tracker_htcx">
+                <component subpath="/input/trackpad/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

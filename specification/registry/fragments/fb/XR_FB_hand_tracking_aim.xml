@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrHandTrackingAimFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrHandTrackingAimFlagsFB</name>;</type>
+
+        <type name="XrHandTrackingAimFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrHandTrackingAimStateFB" returnedonly="true" structextends="XrHandJointLocationsEXT">
+            <member values="XR_TYPE_HAND_TRACKING_AIM_STATE_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                    <name>next</name></member>
+            <member optional="true"><type>XrHandTrackingAimFlagsFB</type> <name>status</name></member>
+            <member><type>XrPosef</type>                                  <name>aimPose</name></member>
+            <member><type>float</type>                                    <name>pinchStrengthIndex</name></member>
+            <member><type>float</type>                                    <name>pinchStrengthMiddle</name></member>
+            <member><type>float</type>                                    <name>pinchStrengthRing</name></member>
+            <member><type>float</type>                                    <name>pinchStrengthLittle</name></member>
+        </type>
+    </types>
+
+    <enums name="XrHandTrackingAimFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_HAND_TRACKING_AIM_COMPUTED_BIT_FB"        comment="Aiming data is computed from additional sources beyond the hand data in the base structure"/>
+        <enum bitpos="1" name="XR_HAND_TRACKING_AIM_VALID_BIT_FB"           comment="Aiming data is valid"/>
+        <enum bitpos="2" name="XR_HAND_TRACKING_AIM_INDEX_PINCHING_BIT_FB"  comment="Index finger pinch discrete signal"/>
+        <enum bitpos="3" name="XR_HAND_TRACKING_AIM_MIDDLE_PINCHING_BIT_FB" comment="Middle finger pinch discrete signal"/>
+        <enum bitpos="4" name="XR_HAND_TRACKING_AIM_RING_PINCHING_BIT_FB"   comment="Ring finger pinch discrete signal"/>
+        <enum bitpos="5" name="XR_HAND_TRACKING_AIM_LITTLE_PINCHING_BIT_FB" comment="Little finger pinch discrete signal"/>
+        <enum bitpos="6" name="XR_HAND_TRACKING_AIM_SYSTEM_GESTURE_BIT_FB"  comment="System gesture is active"/>
+        <enum bitpos="7" name="XR_HAND_TRACKING_AIM_DOMINANT_HAND_BIT_FB"   comment="Hand is currently marked as dominant for the system"/>
+        <enum bitpos="8" name="XR_HAND_TRACKING_AIM_MENU_PRESSED_BIT_FB"    comment="System menu gesture is active"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_hand_tracking_aim" number="112" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_EXT_hand_tracking">
+        <require>
+            <enum value="2"                                   name="XR_FB_hand_tracking_aim_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_hand_tracking_aim&quot;" name="XR_FB_HAND_TRACKING_AIM_EXTENSION_NAME"/>
+
+            <type name="XrHandTrackingAimStateFB"/>
+            <type name="XrHandTrackingAimFlagsFB"/>
+            <type name="XrHandTrackingAimFlagBitsFB"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_HAND_TRACKING_AIM_STATE_FB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

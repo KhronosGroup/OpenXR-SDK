@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrObjectLabelANDROID" category="enum"/>
+
+        <type category="struct" name="XrTrackableObjectANDROID">
+            <member values="XR_TYPE_TRACKABLE_OBJECT_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                  <name>next</name></member>
+            <member><type>XrTrackingStateANDROID</type> <name>trackingState</name></member>
+            <member><type>XrPosef</type>                <name>centerPose</name></member>
+            <member><type>XrExtent3DfEXT</type>         <name>extents</name></member>
+            <member><type>XrObjectLabelANDROID</type>   <name>objectLabel</name></member>
+            <member><type>XrTime</type>                 <name>lastUpdatedTime</name></member>
+        </type>
+        <type category="struct" name="XrTrackableObjectConfigurationANDROID" structextends="XrTrackableTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_TRACKABLE_OBJECT_CONFIGURATION_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                        <name>next</name></member>
+            <member><type>uint32_t</type>                                     <name>labelCount</name></member>
+            <member len="labelCount">const <type>XrObjectLabelANDROID</type>* <name>activeLabels</name></member>
+        </type>
+    </types>
+
+    <enums name="XrObjectLabelANDROID" type="enum">
+        <enum value="0"   name="XR_OBJECT_LABEL_UNKNOWN_ANDROID"  comment="It was not possible to label the object."/>
+        <enum value="1"   name="XR_OBJECT_LABEL_KEYBOARD_ANDROID" comment="The object is a keyboard."/>
+        <enum value="2"   name="XR_OBJECT_LABEL_MOUSE_ANDROID"    comment="The object is a mouse."/>
+        <enum value="3"   name="XR_OBJECT_LABEL_LAPTOP_ANDROID"   comment="The object is a laptop."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MISMATCHING_TRACKABLE_TYPE_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetTrackableObjectANDROID</name></proto>
+            <param><type>XrTrackableTrackerANDROID</type> <name>tracker</name></param>
+            <param>const <type>XrTrackableGetInfoANDROID</type>* <name>getInfo</name></param>
+            <param><type>XrTrackableObjectANDROID</type>* <name>objectOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_trackables_object" number="467" type="instance" supported="openxr" depends="XR_ANDROID_trackables" deprecatedby="XR_ANDROID_spatial_object_tracking">
+        <require>
+            <enum value="2"                                        name="XR_ANDROID_trackables_object_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_trackables_object&quot;" name="XR_ANDROID_TRACKABLES_OBJECT_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"             name="XR_TYPE_TRACKABLE_OBJECT_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"             name="XR_TYPE_TRACKABLE_OBJECT_CONFIGURATION_ANDROID"/>
+            <enum offset="0" extends="XrTrackableTypeANDROID"      name="XR_TRACKABLE_TYPE_OBJECT_ANDROID"               comment="Indicates that the trackable is the object."/>
+
+            <type name="XrObjectLabelANDROID"/>
+            <type name="XrTrackableObjectANDROID"/>
+            <type name="XrTrackableObjectConfigurationANDROID"/>
+
+            <command name="xrGetTrackableObjectANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

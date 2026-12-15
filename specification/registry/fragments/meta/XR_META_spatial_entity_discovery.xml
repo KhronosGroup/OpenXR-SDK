@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSystemSpaceDiscoveryPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_SPACE_DISCOVERY_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>supportsSpaceDiscovery</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceFilterBaseHeaderMETA">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceDiscoveryInfoMETA">
+            <member values="XR_TYPE_SPACE_DISCOVERY_INFO_META"><type>XrStructureType</type>                   <name>type</name></member>
+            <member>const <type>void</type>*                                                                  <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>filterCount</name></member>
+            <member optional="true" len="filterCount">const <type>XrSpaceFilterBaseHeaderMETA</type>* const * <name>filters</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceFilterUuidMETA" parentstruct="XrSpaceFilterBaseHeaderMETA">
+            <member values="XR_TYPE_SPACE_FILTER_UUID_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>uint32_t</type>                         <name>uuidCount</name></member>
+            <member len="uuidCount">const <type>XrUuidEXT</type>* <name>uuids</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceFilterComponentMETA" parentstruct="XrSpaceFilterBaseHeaderMETA">
+            <member values="XR_TYPE_SPACE_FILTER_COMPONENT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*            <name>next</name></member>
+            <member><type>XrSpaceComponentTypeFB</type> <name>componentType</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceDiscoveryResultMETA" returnedonly="true">
+            <member><type>XrSpace</type>   <name>space</name></member>
+            <member><type>XrUuidEXT</type> <name>uuid</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceDiscoveryResultsMETA">
+            <member values="XR_TYPE_SPACE_DISCOVERY_RESULTS_META"><type>XrStructureType</type>         <name>type</name></member>
+            <member>const <type>void</type>*                                                           <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                              <name>resultCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                              <name>resultCountOutput</name></member>
+            <member optional="true" len="resultCapacityInput"><type>XrSpaceDiscoveryResultMETA</type>* <name>results</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSpaceDiscoveryResultsAvailableMETA" returnedonly="true" parentstruct="XrEventDataBaseHeader">
+            <member values="XR_TYPE_EVENT_DATA_SPACE_DISCOVERY_RESULTS_AVAILABLE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataSpaceDiscoveryCompleteMETA" returnedonly="true" parentstruct="XrEventDataBaseHeader">
+            <member values="XR_TYPE_EVENT_DATA_SPACE_DISCOVERY_COMPLETE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*        <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type> <name>requestId</name></member>
+            <member><type>XrResult</type>           <name>result</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INITIALIZATION_FAILED,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPACE_RATE_LIMITED_META,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrDiscoverSpacesMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpaceDiscoveryInfoMETA</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRetrieveSpaceDiscoveryResultsMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrAsyncRequestIdFB</type> <name>requestId</name></param>
+            <param><type>XrSpaceDiscoveryResultsMETA</type>* <name>results</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_spatial_entity_discovery" number="248" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                            name="XR_META_spatial_entity_discovery_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_spatial_entity_discovery&quot;" name="XR_META_SPATIAL_ENTITY_DISCOVERY_EXTENSION_NAME"/>
+
+            <type name="XrSystemSpaceDiscoveryPropertiesMETA"/>
+            <type name="XrSpaceFilterBaseHeaderMETA"/>
+            <type name="XrSpaceDiscoveryInfoMETA"/>
+            <type name="XrSpaceFilterUuidMETA"/>
+            <type name="XrSpaceFilterComponentMETA"/>
+            <type name="XrSpaceDiscoveryResultMETA"/>
+            <type name="XrSpaceDiscoveryResultsMETA"/>
+            <type name="XrEventDataSpaceDiscoveryResultsAvailableMETA"/>
+            <type name="XrEventDataSpaceDiscoveryCompleteMETA"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_SPACE_DISCOVERY_PROPERTIES_META"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPACE_DISCOVERY_INFO_META"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_SPACE_FILTER_UUID_META"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SPACE_FILTER_COMPONENT_META"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_SPACE_DISCOVERY_RESULT_META"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_SPACE_DISCOVERY_RESULTS_META"/>
+            <enum offset="7" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SPACE_DISCOVERY_RESULTS_AVAILABLE_META"/>
+            <enum offset="8" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_SPACE_DISCOVERY_COMPLETE_META"/>
+
+            <command name="xrDiscoverSpacesMETA"/>
+            <command name="xrRetrieveSpaceDiscoveryResultsMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

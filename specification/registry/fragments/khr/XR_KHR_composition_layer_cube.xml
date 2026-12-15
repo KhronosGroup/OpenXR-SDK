@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrCompositionLayerCubeKHR" parentstruct="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_CUBE_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                             <name>next</name></member>
+            <member optional="true"><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
+            <member><type>XrSpace</type>                                 <name>space</name></member>
+            <member><type>XrEyeVisibility</type>                         <name>eyeVisibility</name></member>
+            <member><type>XrSwapchain</type>                             <name>swapchain</name></member>
+            <member><type>uint32_t</type>                                <name>imageArrayIndex</name></member>
+            <member><type>XrQuaternionf</type>                           <name>orientation</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_KHR_composition_layer_cube" number="7" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="8"                                         name="XR_KHR_composition_layer_cube_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_composition_layer_cube&quot;" name="XR_KHR_COMPOSITION_LAYER_CUBE_EXTENSION_NAME"/>
+            <type name="XrCompositionLayerCubeKHR"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_COMPOSITION_LAYER_CUBE_KHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

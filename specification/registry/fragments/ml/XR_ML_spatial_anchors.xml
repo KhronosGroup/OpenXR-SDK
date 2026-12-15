@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpatialAnchorConfidenceML" category="enum"/>
+
+        <type category="struct" name="XrSpatialAnchorsCreateInfoBaseHeaderML">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorsCreateInfoFromPoseML" parentstruct="XrSpatialAnchorsCreateInfoBaseHeaderML">
+            <member values="XR_TYPE_SPATIAL_ANCHORS_CREATE_INFO_FROM_POSE_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrPosef</type>     <name>poseInBaseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrCreateSpatialAnchorsCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_CREATE_SPATIAL_ANCHORS_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                     <name>next</name></member>
+            <member optional="true"><type>XrResult</type>                  <name>futureResult</name></member>
+            <member optional="true"><type>uint32_t</type>                  <name>spaceCount</name></member>
+            <member optional="true" len="spaceCount"><type>XrSpace</type>* <name>spaces</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorStateML">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_STATE_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                       <name>next</name></member>
+            <member optional="true"><type>XrSpatialAnchorConfidenceML</type> <name>confidence</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialAnchorConfidenceML" type="enum">
+        <enum value="0"   name="XR_SPATIAL_ANCHOR_CONFIDENCE_LOW_ML"    comment="Low quality, this anchor can be expected to move significantly."/>
+        <enum value="1"   name="XR_SPATIAL_ANCHOR_CONFIDENCE_MEDIUM_ML" comment="Medium quality, this anchor may move slightly."/>
+        <enum value="2"   name="XR_SPATIAL_ANCHOR_CONFIDENCE_HIGH_ML"   comment="High quality, this anchor is stable and suitable for digital content attachment."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_ANCHORS_PERMISSION_DENIED_ML,XR_ERROR_SPATIAL_ANCHORS_SPACE_NOT_LOCATABLE_ML,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorsAsyncML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpatialAnchorsCreateInfoBaseHeaderML</type>* <name>createInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorsCompleteML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrCreateSpatialAnchorsCompletionML</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpatialAnchorStateML</name></proto>
+            <param><type>XrSpace</type> <name>anchor</name></param>
+            <param><type>XrSpatialAnchorStateML</type>* <name>state</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_spatial_anchors" number="141" type="instance" depends="XR_EXT_future" supported="openxr">
+        <require>
+            <enum value="1"                                    name="XR_ML_spatial_anchors_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_spatial_anchors&quot;"    name="XR_ML_SPATIAL_ANCHORS_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_SPATIAL_ANCHORS_CREATE_INFO_FROM_POSE_ML"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_CREATE_SPATIAL_ANCHORS_COMPLETION_ML"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_SPATIAL_ANCHOR_STATE_ML"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_ANCHORS_PERMISSION_DENIED_ML"    comment="The com.magicleap.permission.SPATIAL_ANCHOR permission was not granted."/>
+            <enum offset="1" dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_ANCHORS_NOT_LOCALIZED_ML"        comment="Operation failed because the system is not localized into a localization map."/>
+            <enum offset="2" dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_ANCHORS_OUT_OF_MAP_BOUNDS_ML"    comment="Operation failed because it is performed outside of the localization map."/>
+            <enum offset="3" dir="-" extends="XrResult"        name="XR_ERROR_SPATIAL_ANCHORS_SPACE_NOT_LOCATABLE_ML"  comment="Operation failed because the space referenced cannot be located."/>
+
+
+            <type name="XrSpatialAnchorsCreateInfoBaseHeaderML"/>
+            <type name="XrSpatialAnchorsCreateInfoFromPoseML"/>
+            <type name="XrCreateSpatialAnchorsCompletionML"/>
+            <type name="XrSpatialAnchorStateML"/>
+            <type name="XrSpatialAnchorConfidenceML"/>
+
+            <command name="xrCreateSpatialAnchorsAsyncML"/>
+            <command name="xrCreateSpatialAnchorsCompleteML"/>
+            <command name="xrGetSpatialAnchorStateML"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

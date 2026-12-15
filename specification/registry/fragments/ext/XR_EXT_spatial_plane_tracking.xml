@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpatialPlaneAlignmentEXT" category="enum"/>
+        <type name="XrSpatialPlaneSemanticLabelEXT" category="enum"/>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationPlaneTrackingEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentPlaneAlignmentListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_PLANE_ALIGNMENT_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member><type>uint32_t</type>                                              <name>planeAlignmentCount</name></member>
+            <member len="planeAlignmentCount"><type>XrSpatialPlaneAlignmentEXT</type>* <name>planeAlignments</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentMesh2DListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_MESH_2D_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                 <name>next</name></member>
+            <member><type>uint32_t</type>                              <name>meshCount</name></member>
+            <member len="meshCount"><type>XrSpatialMeshDataEXT</type>* <name>meshes</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialPolygon2DDataEXT">
+            <member><type>XrPosef</type>            <name>origin</name></member>
+            <member><type>XrSpatialBufferEXT</type> <name>vertexBuffer</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentPolygon2DListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_POLYGON_2D_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                         <name>next</name></member>
+            <member><type>uint32_t</type>                                      <name>polygonCount</name></member>
+            <member len="polygonCount"><type>XrSpatialPolygon2DDataEXT</type>* <name>polygons</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentPlaneSemanticLabelListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_PLANE_SEMANTIC_LABEL_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                    <name>next</name></member>
+            <member><type>uint32_t</type>                                                 <name>semanticLabelCount</name></member>
+            <member len="semanticLabelCount"><type>XrSpatialPlaneSemanticLabelEXT</type>* <name>semanticLabels</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialPlaneAlignmentEXT" type="enum">
+        <enum value="0"   name="XR_SPATIAL_PLANE_ALIGNMENT_HORIZONTAL_UPWARD_EXT"   comment="The entity is horizontal and faces upward (e.g. floor)."/>
+        <enum value="1"   name="XR_SPATIAL_PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD_EXT" comment="The entity is horizontal and faces downward (e.g. ceiling)."/>
+        <enum value="2"   name="XR_SPATIAL_PLANE_ALIGNMENT_VERTICAL_EXT"            comment="The entity is vertical (e.g. wall)."/>
+        <enum value="3"   name="XR_SPATIAL_PLANE_ALIGNMENT_ARBITRARY_EXT"           comment="The entity has an arbitrary, non-vertical and non-horizontal orientation."/>
+    </enums>
+
+    <enums name="XrSpatialPlaneSemanticLabelEXT" type="enum">
+        <enum value="1"   name="XR_SPATIAL_PLANE_SEMANTIC_LABEL_UNCATEGORIZED_EXT" comment="The runtime was unable to classify this entity."/>
+        <enum value="2"   name="XR_SPATIAL_PLANE_SEMANTIC_LABEL_FLOOR_EXT"         comment="The entity is a floor."/>
+        <enum value="3"   name="XR_SPATIAL_PLANE_SEMANTIC_LABEL_WALL_EXT"          comment="The entity is a wall."/>
+        <enum value="4"   name="XR_SPATIAL_PLANE_SEMANTIC_LABEL_CEILING_EXT"       comment="The entity is a ceiling."/>
+        <enum value="5"   name="XR_SPATIAL_PLANE_SEMANTIC_LABEL_TABLE_EXT"         comment="The entity is a table."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_EXT_spatial_plane_tracking" number="742" type="instance" supported="openxr" depends="XR_EXT_spatial_entity" ratified="openxr">
+        <require>
+            <enum value="1"                                         name="XR_EXT_spatial_plane_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_spatial_plane_tracking&quot;" name="XR_EXT_SPATIAL_PLANE_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityEXT"       name="XR_SPATIAL_CAPABILITY_PLANE_TRACKING_EXT"           comment="Plane tracking"/>
+
+            <enum offset="0" extends="XrSpatialComponentTypeEXT"    name="XR_SPATIAL_COMPONENT_TYPE_PLANE_ALIGNMENT_EXT"      comment="Component that provides the plane alignment enum for a spatial entity. Corresponding list structure is slink:XrSpatialComponentPlaneAlignmentListEXT; Corresponding data structure is elink:XrSpatialPlaneAlignmentEXT"/>
+            <enum offset="1" extends="XrSpatialComponentTypeEXT"    name="XR_SPATIAL_COMPONENT_TYPE_MESH_2D_EXT"              comment="Component that provides a 2D mesh for a spatial entity. Corresponding list structure is slink:XrSpatialComponentMesh2DListEXT; Corresponding data structure is slink:XrSpatialMeshDataEXT"/>
+            <enum offset="2" extends="XrSpatialComponentTypeEXT"    name="XR_SPATIAL_COMPONENT_TYPE_POLYGON_2D_EXT"           comment="Component that provides a 2D boundary polygon for a spatial entity. Corresponding list structure is slink:XrSpatialComponentPolygon2DListEXT; Corresponding data structure is slink:XrSpatialPolygon2DDataEXT"/>
+            <enum offset="3" extends="XrSpatialComponentTypeEXT"    name="XR_SPATIAL_COMPONENT_TYPE_PLANE_SEMANTIC_LABEL_EXT" comment="Component that provides a semantic label for a plane. Corresponding list structure is slink:XrSpatialComponentPlaneSemanticLabelListEXT; Corresponding data structure is elink:XrSpatialPlaneSemanticLabelEXT"/>
+
+            <type name="XrSpatialPlaneAlignmentEXT"/>
+            <type name="XrSpatialPlaneSemanticLabelEXT"/>
+
+            <type name="XrSpatialCapabilityConfigurationPlaneTrackingEXT"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT"/>
+            <type name="XrSpatialComponentPlaneAlignmentListEXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_PLANE_ALIGNMENT_LIST_EXT"/>
+            <type name="XrSpatialComponentMesh2DListEXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_MESH_2D_LIST_EXT"/>
+            <type name="XrSpatialPolygon2DDataEXT"/>
+            <type name="XrSpatialComponentPolygon2DListEXT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_POLYGON_2D_LIST_EXT"/>
+            <type name="XrSpatialComponentPlaneSemanticLabelListEXT"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_PLANE_SEMANTIC_LABEL_LIST_EXT"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

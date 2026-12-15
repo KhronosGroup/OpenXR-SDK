@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/bytedance/motion_tracker_bd" title="ByteDance motion tracker">
+            <user_path path="/user/motion_tracker_bd/tracker1"/>
+            <user_path path="/user/motion_tracker_bd/tracker2"/>
+            <user_path path="/user/motion_tracker_bd/tracker3"/>
+            <user_path path="/user/motion_tracker_bd/tracker4"/>
+            <user_path path="/user/motion_tracker_bd/tracker5"/>
+
+            <component subpath="/input/primary/click"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/centroid_bd/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_BD_motion_tracker" number="750" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                name="XR_BD_motion_tracker_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_motion_tracker&quot;" name="XR_BD_MOTION_TRACKER_EXTENSION_NAME"/>
+            <interaction_profile name="/interaction_profiles/bytedance/motion_tracker_bd"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

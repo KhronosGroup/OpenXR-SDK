@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrPlaneDetectorFlagBitsEXT"            category="bitmask">typedef <type>XrFlags64</type> <name>XrPlaneDetectorFlagsEXT</name>;</type>
+        <type bitvalues="XrPlaneDetectionCapabilityFlagBitsEXT" category="bitmask">typedef <type>XrFlags64</type> <name>XrPlaneDetectionCapabilityFlagsEXT</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPlaneDetectorEXT</name>)</type>
+
+        <type name="XrPlaneDetectionStateEXT" category="enum"/>
+        <type name="XrPlaneDetectorOrientationEXT" category="enum"/>
+        <type name="XrPlaneDetectorSemanticTypeEXT" category="enum"/>
+        <type name="XrPlaneDetectorFlagBitsEXT" category="enum"/>
+        <type name="XrPlaneDetectionCapabilityFlagBitsEXT" category="enum"/>
+
+        <type category="struct" name="XrExtent3DfEXT" alias="XrExtent3Df"/>
+
+        <type category="struct" name="XrSystemPlaneDetectionPropertiesEXT" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_PLANE_DETECTION_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                              <name>next</name></member>
+            <member><type>XrPlaneDetectionCapabilityFlagsEXT</type> <name>supportedFeatures</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorCreateInfoEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_CREATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                             <name>next</name></member>
+            <member optional="true"><type>XrPlaneDetectorFlagsEXT</type> <name>flags</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorBeginInfoEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_BEGIN_INFO_EXT"><type>XrStructureType</type>                <name>type</name></member>
+            <member>const <type>void</type>*                                                                   <name>next</name></member>
+            <member><type>XrSpace</type>                                                                       <name>baseSpace</name></member>
+            <member><type>XrTime</type>                                                                        <name>time</name></member>
+            <member optional="true"><type>uint32_t</type>                                                      <name>orientationCount</name></member>
+            <member optional="true" len="orientationCount">const <type>XrPlaneDetectorOrientationEXT</type>*   <name>orientations</name></member>
+            <member optional="true"><type>uint32_t</type>                                                      <name>semanticTypeCount</name></member>
+            <member optional="true" len="semanticTypeCount">const <type>XrPlaneDetectorSemanticTypeEXT</type>* <name>semanticTypes</name></member>
+            <member><type>uint32_t</type>                                                                      <name>maxPlanes</name></member>
+            <member><type>float</type>                                                                         <name>minArea</name></member>
+            <member><type>XrPosef</type>                                                                       <name>boundingBoxPose</name></member>
+            <member><type>XrExtent3DfEXT</type>                                                                <name>boundingBoxExtent</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorGetInfoEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_GET_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorLocationsEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_LOCATIONS_EXT"><type>XrStructureType</type>                <name>type</name></member>
+            <member><type>void</type>*                                                                        <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>planeLocationCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                      	              <name>planeLocationCountOutput</name></member>
+            <member optional="true" len="planeLocationCapacityInput"><type>XrPlaneDetectorLocationEXT</type>* <name>planeLocations</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorLocationEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_LOCATION_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                          <name>next</name></member>
+            <member optional="true"><type>uint64_t</type>                       <name>planeId</name></member>
+            <member optional="true"><type>XrSpaceLocationFlags</type>           <name>locationFlags</name></member>
+            <member optional="true"><type>XrPosef</type>                        <name>pose</name></member>
+            <member optional="true"><type>XrExtent2Df</type>                    <name>extents</name></member>
+            <member optional="true"><type>XrPlaneDetectorOrientationEXT</type>  <name>orientation</name></member>
+            <member optional="true"><type>XrPlaneDetectorSemanticTypeEXT</type> <name>semanticType</name></member>
+            <member optional="true"><type>uint32_t</type>                       <name>polygonBufferCount</name></member>
+        </type>
+
+        <type category="struct" name="XrPlaneDetectorPolygonBufferEXT">
+            <member values="XR_TYPE_PLANE_DETECTOR_POLYGON_BUFFER_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector2f</type>* <name>vertices</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPlaneDetectorFlagBitsEXT" type="bitmask">
+        <enum bitpos="0" name="XR_PLANE_DETECTOR_ENABLE_CONTOUR_BIT_EXT" comment="populate the plane contour information"/>
+    </enums>
+
+    <enums name="XrPlaneDetectionCapabilityFlagBitsEXT" type="bitmask">
+        <enum bitpos="0" name="XR_PLANE_DETECTION_CAPABILITY_PLANE_DETECTION_BIT_EXT"   comment="plane detection is supported"/>
+        <enum bitpos="1" name="XR_PLANE_DETECTION_CAPABILITY_PLANE_HOLES_BIT_EXT"       comment="polygon buffers for holes in planes can be generated"/>
+        <enum bitpos="2" name="XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_CEILING_BIT_EXT"  comment="plane detection supports ceiling semantic classification"/>
+        <enum bitpos="3" name="XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_FLOOR_BIT_EXT"    comment="plane detection supports floor semantic classification"/>
+        <enum bitpos="4" name="XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_WALL_BIT_EXT"     comment="plane detection supports wall semantic classification"/>
+        <enum bitpos="5" name="XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_PLATFORM_BIT_EXT" comment="plane detection supports platform semantic classification (for example table tops)"/>
+        <enum bitpos="6" name="XR_PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT"       comment="plane detection supports plane orientation classification. If not supported planes are always classified as ARBITRARY."/>
+    </enums>
+
+    <enums name="XrPlaneDetectionStateEXT" type="enum">
+        <enum value="0"   name="XR_PLANE_DETECTION_STATE_NONE_EXT"/>
+        <enum value="1"   name="XR_PLANE_DETECTION_STATE_PENDING_EXT"/>
+        <enum value="2"   name="XR_PLANE_DETECTION_STATE_DONE_EXT"/>
+        <enum value="3"   name="XR_PLANE_DETECTION_STATE_ERROR_EXT"/>
+        <enum value="4"   name="XR_PLANE_DETECTION_STATE_FATAL_EXT"/>
+    </enums>
+
+    <enums name="XrPlaneDetectorOrientationEXT" type="enum">
+        <enum value="0"   name="XR_PLANE_DETECTOR_ORIENTATION_HORIZONTAL_UPWARD_EXT"   comment="The detected plane is horizontal and faces upward (e.g. floor)."/>
+        <enum value="1"   name="XR_PLANE_DETECTOR_ORIENTATION_HORIZONTAL_DOWNWARD_EXT" comment="The detected plane is horizontal and faces downward (e.g. ceiling)."/>
+        <enum value="2"   name="XR_PLANE_DETECTOR_ORIENTATION_VERTICAL_EXT"            comment="The detected plane is vertical (e.g. wall)."/>
+        <enum value="3"   name="XR_PLANE_DETECTOR_ORIENTATION_ARBITRARY_EXT"           comment="The detected plane has an arbitrary, non-vertical and non-horizontal orientation."/>
+    </enums>
+
+    <enums name="XrPlaneDetectorSemanticTypeEXT" type="enum">
+        <enum value="0"   name="XR_PLANE_DETECTOR_SEMANTIC_TYPE_UNDEFINED_EXT" comment="The runtime was unable to classify this plane."/>
+        <enum value="1"   name="XR_PLANE_DETECTOR_SEMANTIC_TYPE_CEILING_EXT"   comment="The detected plane is a ceiling."/>
+        <enum value="2"   name="XR_PLANE_DETECTOR_SEMANTIC_TYPE_FLOOR_EXT"     comment="The detected plane is a floor."/>
+        <enum value="3"   name="XR_PLANE_DETECTOR_SEMANTIC_TYPE_WALL_EXT"      comment="The detected plane is a wall."/>
+        <enum value="4"   name="XR_PLANE_DETECTOR_SEMANTIC_TYPE_PLATFORM_EXT"  comment="The detected plane is a platform, like a table."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PLANE_DETECTION_PERMISSION_DENIED_EXT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePlaneDetectorEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPlaneDetectorCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrPlaneDetectorEXT</type>* <name>planeDetector</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPlaneDetectorEXT</name></proto>
+            <param externsync="true_with_children"><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrBeginPlaneDetectionEXT</name></proto>
+            <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
+            <param>const <type>XrPlaneDetectorBeginInfoEXT</type>* <name>beginInfo</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPlaneDetectionStateEXT</name></proto>
+            <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
+            <param><type>XrPlaneDetectionStateEXT</type>* <name>state</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPlaneDetectionsEXT</name></proto>
+            <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
+            <param>const <type>XrPlaneDetectorGetInfoEXT</type>* <name>info</name></param>
+            <param><type>XrPlaneDetectorLocationsEXT</type>* <name>locations</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPlanePolygonBufferEXT</name></proto>
+            <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
+            <param><type>uint64_t</type> <name>planeId</name></param>
+            <param><type>uint32_t</type> <name>polygonBufferIndex</name></param>
+            <param><type>XrPlaneDetectorPolygonBufferEXT</type>* <name>polygonBuffer</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_plane_detection" number="430" type="instance" supported="openxr" deprecatedby="XR_EXT_spatial_plane_tracking">
+        <require>
+            <enum value="2"                                  name="XR_EXT_plane_detection_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_plane_detection&quot;" name="XR_EXT_PLANE_DETECTION_EXTENSION_NAME"/>
+
+            <enum offset="0" dir="-" extends="XrResult"      name="XR_ERROR_SPACE_NOT_LOCATABLE_EXT"               comment="The space passed to the function was not locatable."/>
+            <enum offset="1" dir="-" extends="XrResult"      name="XR_ERROR_PLANE_DETECTION_PERMISSION_DENIED_EXT" comment="The permission for this resource was not granted."/>
+
+            <command name="xrCreatePlaneDetectorEXT"/>
+            <command name="xrDestroyPlaneDetectorEXT"/>
+            <command name="xrBeginPlaneDetectionEXT"/>
+            <command name="xrGetPlaneDetectionStateEXT"/>
+            <command name="xrGetPlaneDetectionsEXT"/>
+            <command name="xrGetPlanePolygonBufferEXT"/>
+
+            <type name="XrSystemPlaneDetectionPropertiesEXT"/>
+            <type name="XrPlaneDetectionCapabilityFlagsEXT"/>
+            <type name="XrPlaneDetectionCapabilityFlagBitsEXT"/>
+            <type name="XrPlaneDetectorEXT"/>
+            <type name="XrPlaneDetectorCreateInfoEXT"/>
+            <type name="XrPlaneDetectorBeginInfoEXT"/>
+            <type name="XrPlaneDetectionStateEXT"/>
+            <type name="XrPlaneDetectorGetInfoEXT"/>
+            <type name="XrPlaneDetectorLocationEXT"/>
+            <type name="XrPlaneDetectorLocationsEXT"/>
+            <type name="XrPlaneDetectorPolygonBufferEXT"/>
+            <type name="XrPlaneDetectorFlagsEXT"/>
+            <type name="XrPlaneDetectorFlagBitsEXT"/>
+            <type name="XrPlaneDetectorSemanticTypeEXT"/>
+            <type name="XrPlaneDetectorOrientationEXT"/>
+            <type name="XrExtent3DfEXT"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_PLANE_DETECTOR_EXT"             comment="XrPlaneDetectorEXT"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_CREATE_INFO_EXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_BEGIN_INFO_EXT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_GET_INFO_EXT"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_LOCATIONS_EXT"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_LOCATION_EXT"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_PLANE_DETECTOR_POLYGON_BUFFER_EXT"/>
+            <enum offset="7" extends="XrStructureType" name="XR_TYPE_SYSTEM_PLANE_DETECTION_PROPERTIES_EXT"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

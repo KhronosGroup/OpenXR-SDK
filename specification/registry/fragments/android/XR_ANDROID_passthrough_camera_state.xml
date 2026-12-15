@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrPassthroughCameraStateANDROID" category="enum"/>
+
+        <type category="struct" name="XrSystemPassthroughCameraStatePropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_PASSTHROUGH_CAMERA_STATE_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                                    <name>next</name></member>
+            <member><type>XrBool32</type>                                                                 <name>supportsPassthroughCameraState</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughCameraStateGetInfoANDROID">
+            <member values="XR_TYPE_PASSTHROUGH_CAMERA_STATE_GET_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                                <name>next</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPassthroughCameraStateANDROID" type="enum">
+        <enum value="0"   name="XR_PASSTHROUGH_CAMERA_STATE_DISABLED_ANDROID"     comment="The camera has been disabled by an app, the system or the user."/>
+        <enum value="1"   name="XR_PASSTHROUGH_CAMERA_STATE_INITIALIZING_ANDROID" comment="The camera is still coming online and not yet ready to use. The runtime may: render a black background where the passthrough video is supposed to appear."/>
+        <enum value="2"   name="XR_PASSTHROUGH_CAMERA_STATE_READY_ANDROID"        comment="The camera is ready to use."/>
+        <enum value="3"   name="XR_PASSTHROUGH_CAMERA_STATE_ERROR_ANDROID"        comment="The camera is in an unrecoverable error state."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetPassthroughCameraStateANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPassthroughCameraStateGetInfoANDROID</type>* <name>getInfo</name></param>
+            <param><type>XrPassthroughCameraStateANDROID</type>* <name>cameraStateOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_passthrough_camera_state" number="461" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                               name="XR_ANDROID_passthrough_camera_state_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_passthrough_camera_state&quot;" name="XR_ANDROID_PASSTHROUGH_CAMERA_STATE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                    name="XR_TYPE_PASSTHROUGH_CAMERA_STATE_GET_INFO_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                    name="XR_TYPE_SYSTEM_PASSTHROUGH_CAMERA_STATE_PROPERTIES_ANDROID"/>
+
+            <type name="XrSystemPassthroughCameraStatePropertiesANDROID"/>
+            <type name="XrPassthroughCameraStateANDROID"/>
+            <type name="XrPassthroughCameraStateGetInfoANDROID"/>
+
+            <command name="xrGetPassthroughCameraStateANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

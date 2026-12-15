@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrThermalGetTemperatureTrendEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPerfSettingsDomainEXT</type> <name>domain</name></param>
+            <param><type>XrPerfSettingsNotificationLevelEXT</type>* <name>notificationLevel</name></param>
+            <param><type>float</type>* <name>tempHeadroom</name></param>
+            <param><type>float</type>* <name>tempSlope</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_thermal_query" number="17" type="instance" supported="openxr">
+        <require>
+            <enum value="2"                                name="XR_EXT_thermal_query_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_thermal_query&quot;" name="XR_EXT_THERMAL_QUERY_EXTENSION_NAME"/>
+            <type name="XrPerfSettingsDomainEXT"/>
+            <type name="XrPerfSettingsNotificationLevelEXT"/>
+            <command name="xrThermalGetTemperatureTrendEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

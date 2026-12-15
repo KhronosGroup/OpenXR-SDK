@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrFullBodyJointMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemPropertiesBodyTrackingFullBodyMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_PROPERTIES_BODY_TRACKING_FULL_BODY_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFullBodyTracking</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFullBodyJointMETA" type="enum">
+        <enum value="0"    name="XR_FULL_BODY_JOINT_ROOT_META"/>
+        <enum value="1"    name="XR_FULL_BODY_JOINT_HIPS_META"/>
+        <enum value="2"    name="XR_FULL_BODY_JOINT_SPINE_LOWER_META"/>
+        <enum value="3"    name="XR_FULL_BODY_JOINT_SPINE_MIDDLE_META"/>
+        <enum value="4"    name="XR_FULL_BODY_JOINT_SPINE_UPPER_META"/>
+        <enum value="5"    name="XR_FULL_BODY_JOINT_CHEST_META"/>
+        <enum value="6"    name="XR_FULL_BODY_JOINT_NECK_META"/>
+        <enum value="7"    name="XR_FULL_BODY_JOINT_HEAD_META"/>
+        <enum value="8"    name="XR_FULL_BODY_JOINT_LEFT_SHOULDER_META"/>
+        <enum value="9"    name="XR_FULL_BODY_JOINT_LEFT_SCAPULA_META"/>
+        <enum value="10"   name="XR_FULL_BODY_JOINT_LEFT_ARM_UPPER_META"/>
+        <enum value="11"   name="XR_FULL_BODY_JOINT_LEFT_ARM_LOWER_META"/>
+        <enum value="12"   name="XR_FULL_BODY_JOINT_LEFT_HAND_WRIST_TWIST_META"/>
+        <enum value="13"   name="XR_FULL_BODY_JOINT_RIGHT_SHOULDER_META"/>
+        <enum value="14"   name="XR_FULL_BODY_JOINT_RIGHT_SCAPULA_META"/>
+        <enum value="15"   name="XR_FULL_BODY_JOINT_RIGHT_ARM_UPPER_META"/>
+        <enum value="16"   name="XR_FULL_BODY_JOINT_RIGHT_ARM_LOWER_META"/>
+        <enum value="17"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_WRIST_TWIST_META"/>
+        <enum value="18"   name="XR_FULL_BODY_JOINT_LEFT_HAND_PALM_META"/>
+        <enum value="19"   name="XR_FULL_BODY_JOINT_LEFT_HAND_WRIST_META"/>
+        <enum value="20"   name="XR_FULL_BODY_JOINT_LEFT_HAND_THUMB_METACARPAL_META"/>
+        <enum value="21"   name="XR_FULL_BODY_JOINT_LEFT_HAND_THUMB_PROXIMAL_META"/>
+        <enum value="22"   name="XR_FULL_BODY_JOINT_LEFT_HAND_THUMB_DISTAL_META"/>
+        <enum value="23"   name="XR_FULL_BODY_JOINT_LEFT_HAND_THUMB_TIP_META"/>
+        <enum value="24"   name="XR_FULL_BODY_JOINT_LEFT_HAND_INDEX_METACARPAL_META"/>
+        <enum value="25"   name="XR_FULL_BODY_JOINT_LEFT_HAND_INDEX_PROXIMAL_META"/>
+        <enum value="26"   name="XR_FULL_BODY_JOINT_LEFT_HAND_INDEX_INTERMEDIATE_META"/>
+        <enum value="27"   name="XR_FULL_BODY_JOINT_LEFT_HAND_INDEX_DISTAL_META"/>
+        <enum value="28"   name="XR_FULL_BODY_JOINT_LEFT_HAND_INDEX_TIP_META"/>
+        <enum value="29"   name="XR_FULL_BODY_JOINT_LEFT_HAND_MIDDLE_METACARPAL_META"/>
+        <enum value="30"   name="XR_FULL_BODY_JOINT_LEFT_HAND_MIDDLE_PROXIMAL_META"/>
+        <enum value="31"   name="XR_FULL_BODY_JOINT_LEFT_HAND_MIDDLE_INTERMEDIATE_META"/>
+        <enum value="32"   name="XR_FULL_BODY_JOINT_LEFT_HAND_MIDDLE_DISTAL_META"/>
+        <enum value="33"   name="XR_FULL_BODY_JOINT_LEFT_HAND_MIDDLE_TIP_META"/>
+        <enum value="34"   name="XR_FULL_BODY_JOINT_LEFT_HAND_RING_METACARPAL_META"/>
+        <enum value="35"   name="XR_FULL_BODY_JOINT_LEFT_HAND_RING_PROXIMAL_META"/>
+        <enum value="36"   name="XR_FULL_BODY_JOINT_LEFT_HAND_RING_INTERMEDIATE_META"/>
+        <enum value="37"   name="XR_FULL_BODY_JOINT_LEFT_HAND_RING_DISTAL_META"/>
+        <enum value="38"   name="XR_FULL_BODY_JOINT_LEFT_HAND_RING_TIP_META"/>
+        <enum value="39"   name="XR_FULL_BODY_JOINT_LEFT_HAND_LITTLE_METACARPAL_META"/>
+        <enum value="40"   name="XR_FULL_BODY_JOINT_LEFT_HAND_LITTLE_PROXIMAL_META"/>
+        <enum value="41"   name="XR_FULL_BODY_JOINT_LEFT_HAND_LITTLE_INTERMEDIATE_META"/>
+        <enum value="42"   name="XR_FULL_BODY_JOINT_LEFT_HAND_LITTLE_DISTAL_META"/>
+        <enum value="43"   name="XR_FULL_BODY_JOINT_LEFT_HAND_LITTLE_TIP_META"/>
+        <enum value="44"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_PALM_META"/>
+        <enum value="45"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_WRIST_META"/>
+        <enum value="46"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_THUMB_METACARPAL_META"/>
+        <enum value="47"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_THUMB_PROXIMAL_META"/>
+        <enum value="48"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_THUMB_DISTAL_META"/>
+        <enum value="49"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_THUMB_TIP_META"/>
+        <enum value="50"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_INDEX_METACARPAL_META"/>
+        <enum value="51"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_INDEX_PROXIMAL_META"/>
+        <enum value="52"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_INDEX_INTERMEDIATE_META"/>
+        <enum value="53"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_INDEX_DISTAL_META"/>
+        <enum value="54"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_INDEX_TIP_META"/>
+        <enum value="55"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_MIDDLE_METACARPAL_META"/>
+        <enum value="56"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_MIDDLE_PROXIMAL_META"/>
+        <enum value="57"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_MIDDLE_INTERMEDIATE_META"/>
+        <enum value="58"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_MIDDLE_DISTAL_META"/>
+        <enum value="59"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_MIDDLE_TIP_META"/>
+        <enum value="60"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_RING_METACARPAL_META"/>
+        <enum value="61"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_RING_PROXIMAL_META"/>
+        <enum value="62"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_RING_INTERMEDIATE_META"/>
+        <enum value="63"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_RING_DISTAL_META"/>
+        <enum value="64"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_RING_TIP_META"/>
+        <enum value="65"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_LITTLE_METACARPAL_META"/>
+        <enum value="66"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_LITTLE_PROXIMAL_META"/>
+        <enum value="67"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_LITTLE_INTERMEDIATE_META"/>
+        <enum value="68"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_LITTLE_DISTAL_META"/>
+        <enum value="69"   name="XR_FULL_BODY_JOINT_RIGHT_HAND_LITTLE_TIP_META"/>
+        <enum value="70"   name="XR_FULL_BODY_JOINT_LEFT_UPPER_LEG_META"/>
+        <enum value="71"   name="XR_FULL_BODY_JOINT_LEFT_LOWER_LEG_META"/>
+        <enum value="72"   name="XR_FULL_BODY_JOINT_LEFT_FOOT_ANKLE_TWIST_META"/>
+        <enum value="73"   name="XR_FULL_BODY_JOINT_LEFT_FOOT_ANKLE_META"/>
+        <enum value="74"   name="XR_FULL_BODY_JOINT_LEFT_FOOT_SUBTALAR_META"/>
+        <enum value="75"   name="XR_FULL_BODY_JOINT_LEFT_FOOT_TRANSVERSE_META"/>
+        <enum value="76"   name="XR_FULL_BODY_JOINT_LEFT_FOOT_BALL_META"/>
+        <enum value="77"   name="XR_FULL_BODY_JOINT_RIGHT_UPPER_LEG_META"/>
+        <enum value="78"   name="XR_FULL_BODY_JOINT_RIGHT_LOWER_LEG_META"/>
+        <enum value="79"   name="XR_FULL_BODY_JOINT_RIGHT_FOOT_ANKLE_TWIST_META"/>
+        <enum value="80"   name="XR_FULL_BODY_JOINT_RIGHT_FOOT_ANKLE_META"/>
+        <enum value="81"   name="XR_FULL_BODY_JOINT_RIGHT_FOOT_SUBTALAR_META"/>
+        <enum value="82"   name="XR_FULL_BODY_JOINT_RIGHT_FOOT_TRANSVERSE_META"/>
+        <enum value="83"   name="XR_FULL_BODY_JOINT_RIGHT_FOOT_BALL_META"/>
+        <enum value="84"   name="XR_FULL_BODY_JOINT_COUNT_META"/>
+
+        <!-- used as a sentinel value for root-parent joint -->
+        <enum value="85"   name="XR_FULL_BODY_JOINT_NONE_META"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_META_body_tracking_full_body" number="275" type="instance" supported="openxr" depends="XR_FB_body_tracking">
+        <require>
+            <enum value="1"                                           name="XR_META_body_tracking_full_body_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_body_tracking_full_body&quot;" name="XR_META_BODY_TRACKING_FULL_BODY_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                name="XR_TYPE_SYSTEM_PROPERTIES_BODY_TRACKING_FULL_BODY_META"/>
+            <enum offset="0" extends="XrBodyJointSetFB"               name="XR_BODY_JOINT_SET_FULL_BODY_META"                       comment="Indicates that the created slink:XrBodyTrackerFB tracks the set of body joints described by elink:XrFullBodyJointMETA enum, i.e. the flink:xrLocateBodyJointsFB function returns an array of joint locations with the count of ename:XR_FULL_BODY_JOINT_COUNT_META and can be indexed using elink:XrFullBodyJointMETA. This extends the joints of ename:XR_BODY_JOINT_SET_DEFAULT_FB by also including the lower body."/>
+
+            <type name="XrFullBodyJointMETA"/>
+            <type name="XrSystemPropertiesBodyTrackingFullBodyMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

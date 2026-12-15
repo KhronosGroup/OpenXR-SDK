@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSwapchainStateSamplerOpenGLESFB" parentstruct="XrSwapchainStateBaseHeaderFB" protect="XR_USE_GRAPHICS_API_OPENGL_ES">
+            <member values="XR_TYPE_SWAPCHAIN_STATE_SAMPLER_OPENGL_ES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*     <name>next</name></member>
+            <member><type>EGLenum</type>   <name>minFilter</name></member>
+            <member><type>EGLenum</type>   <name>magFilter</name></member>
+            <member><type>EGLenum</type>   <name>wrapModeS</name></member>
+            <member><type>EGLenum</type>   <name>wrapModeT</name></member>
+            <member><type>EGLenum</type>   <name>swizzleRed</name></member>
+            <member><type>EGLenum</type>   <name>swizzleGreen</name></member>
+            <member><type>EGLenum</type>   <name>swizzleBlue</name></member>
+            <member><type>EGLenum</type>   <name>swizzleAlpha</name></member>
+            <member><type>float</type>     <name>maxAnisotropy</name></member>
+            <member><type>XrColor4f</type> <name>borderColor</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_FB_swapchain_update_state_opengl_es" number="163" type="instance" supported="openxr" protect="XR_USE_GRAPHICS_API_OPENGL_ES" depends="XR_KHR_opengl_es_enable+XR_FB_swapchain_update_state">
+        <require>
+            <enum value="1"                                                  name="XR_FB_swapchain_update_state_opengl_es_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_swapchain_update_state_opengl_es&quot;" name="XR_FB_SWAPCHAIN_UPDATE_STATE_OPENGL_ES_EXTENSION_NAME"/>
+            <type name="XrSwapchainStateSamplerOpenGLESFB"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SWAPCHAIN_STATE_SAMPLER_OPENGL_ES_FB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

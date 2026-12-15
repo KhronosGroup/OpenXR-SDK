@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrGraphicsBindingMetalKHR" structextends="XrSessionCreateInfo">
+            <member values="XR_TYPE_GRAPHICS_BINDING_METAL_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>void</type>*       <name>commandQueue</name></member>
+        </type>
+
+        <type category="struct" name="XrSwapchainImageMetalKHR" parentstruct="XrSwapchainImageBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_SWAPCHAIN_IMAGE_METAL_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*       <name>next</name></member>
+            <member><type>void</type>*       <name>texture</name></member>
+        </type>
+
+        <type category="struct" name="XrGraphicsRequirementsMetalKHR">
+            <member values="XR_TYPE_GRAPHICS_REQUIREMENTS_METAL_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>* <name>next</name></member>
+            <member><type>void</type>* <name>metalDevice</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetMetalGraphicsRequirementsKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param><type>XrGraphicsRequirementsMetalKHR</type>* <name>graphicsRequirements</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_metal_enable" number="30" type="instance" protect="XR_USE_GRAPHICS_API_METAL" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="3"                               name="XR_KHR_metal_enable_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_metal_enable&quot;" name="XR_KHR_METAL_ENABLE_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"    name="XR_TYPE_GRAPHICS_BINDING_METAL_KHR"/>
+            <enum offset="1" extends="XrStructureType"    name="XR_TYPE_SWAPCHAIN_IMAGE_METAL_KHR"/>
+            <enum offset="2" extends="XrStructureType"    name="XR_TYPE_GRAPHICS_REQUIREMENTS_METAL_KHR"/>
+            <type name="XrGraphicsBindingMetalKHR"/>
+            <type name="XrSwapchainImageMetalKHR"/>
+            <type name="XrGraphicsRequirementsMetalKHR"/>
+            <command name="xrGetMetalGraphicsRequirementsKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

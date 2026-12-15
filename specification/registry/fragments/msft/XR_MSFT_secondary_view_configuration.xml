@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSecondaryViewConfigurationSessionBeginInfoMSFT" structextends="XrSessionBeginInfo">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SESSION_BEGIN_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                 <name>next</name></member>
+            <member><type>uint32_t</type>                                                    <name>viewConfigurationCount</name></member>
+            <member len="viewConfigurationCount">const <type>XrViewConfigurationType</type>* <name>enabledViewConfigurationTypes</name></member>
+        </type>
+        <type category="struct" name="XrSecondaryViewConfigurationStateMSFT">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_STATE_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                   <name>next</name></member>
+            <member><type>XrViewConfigurationType</type> <name>viewConfigurationType</name></member>
+            <member><type>XrBool32</type>                <name>active</name></member>
+        </type>
+        <type category="struct" name="XrSecondaryViewConfigurationFrameStateMSFT" structextends="XrFrameState">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_STATE_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                               <name>next</name></member>
+            <member><type>uint32_t</type>                                                            <name>viewConfigurationCount</name></member>
+            <member len="viewConfigurationCount"><type>XrSecondaryViewConfigurationStateMSFT</type>* <name>viewConfigurationStates</name></member>
+        </type>
+        <type category="struct" name="XrSecondaryViewConfigurationFrameEndInfoMSFT" structextends="XrFrameEndInfo">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_END_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                                   <name>next</name></member>
+            <member><type>uint32_t</type>                                                                      <name>viewConfigurationCount</name></member>
+            <member len="viewConfigurationCount">const <type>XrSecondaryViewConfigurationLayerInfoMSFT</type>* <name>viewConfigurationLayersInfo</name></member>
+        </type>
+        <type category="struct" name="XrSecondaryViewConfigurationLayerInfoMSFT">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_LAYER_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                 <name>next</name></member>
+            <member><type>XrViewConfigurationType</type>                                     <name>viewConfigurationType</name></member>
+            <member><type>XrEnvironmentBlendMode</type>                                      <name>environmentBlendMode</name></member>
+            <member><type>uint32_t</type>                                                    <name>layerCount</name></member>
+            <member len="layerCount">const <type>XrCompositionLayerBaseHeader</type>* const* <name>layers</name></member>
+        </type>
+        <type category="struct" name="XrSecondaryViewConfigurationSwapchainCreateInfoMSFT" structextends="XrSwapchainCreateInfo">
+            <member values="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SWAPCHAIN_CREATE_INFO_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrViewConfigurationType</type> <name>viewConfigurationType</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_MSFT_secondary_view_configuration" number="54" type="instance" supported="openxr" deprecatedby="">
+        <require>
+            <enum value="1"                                                name="XR_MSFT_secondary_view_configuration_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_secondary_view_configuration&quot;" name="XR_MSFT_SECONDARY_VIEW_CONFIGURATION_EXTENSION_NAME"/>
+            <type name="XrSecondaryViewConfigurationSessionBeginInfoMSFT"/>
+            <type name="XrSecondaryViewConfigurationStateMSFT"/>
+            <type name="XrSecondaryViewConfigurationFrameStateMSFT"/>
+            <type name="XrSecondaryViewConfigurationFrameEndInfoMSFT"/>
+            <type name="XrSecondaryViewConfigurationLayerInfoMSFT"/>
+            <type name="XrSecondaryViewConfigurationSwapchainCreateInfoMSFT"/>
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SESSION_BEGIN_INFO_MSFT"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_STATE_MSFT"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_STATE_MSFT"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_END_INFO_MSFT"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_LAYER_INFO_MSFT"/>
+            <enum offset="5"         extends="XrStructureType" name="XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SWAPCHAIN_CREATE_INFO_MSFT"/>
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_SECONDARY_VIEW_CONFIGURATION_TYPE_NOT_ENABLED_MSFT"     comment="The secondary view configuration was not enabled when creating the session."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

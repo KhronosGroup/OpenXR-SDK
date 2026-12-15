@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_BODY_JOINT_COUNT_HTC</name> 26</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrBodyTrackerHTC</name>)</type>
+
+        <type name="XrBodyJointHTC" category="enum"/>
+        <type name="XrBodyJointSetHTC" category="enum"/>
+        <type name="XrBodyJointConfidenceHTC" category="enum"/>
+
+        <type category="struct" name="XrSystemBodyTrackingPropertiesHTC" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsBodyTracking</name></member>
+        </type>
+        <type category="struct" name="XrBodyTrackerCreateInfoHTC">
+            <member values="XR_TYPE_BODY_TRACKER_CREATE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*       <name>next</name></member>
+            <member><type>XrBodyJointSetHTC</type> <name>bodyJointSet</name></member>
+        </type>
+        <type category="struct" name="XrBodySkeletonJointHTC">
+            <member><type>XrPosef</type> <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrBodySkeletonHTC">
+            <member values="XR_TYPE_BODY_SKELETON_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                    <name>next</name></member>
+            <member><type>uint32_t</type>                                 <name>jointCount</name></member>
+            <member len="jointCount"><type>XrBodySkeletonJointHTC</type>* <name>joints</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointsLocateInfoHTC">
+            <member values="XR_TYPE_BODY_JOINTS_LOCATE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationHTC" returnedonly="true">
+            <member optional="true"><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>                              <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationsHTC">
+            <member values="XR_TYPE_BODY_JOINT_LOCATIONS_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                            <name>next</name></member>
+            <member optional="true"><type>XrSpaceLocationFlags</type>             <name>combinedLocationFlags</name></member>
+            <member><type>XrBodyJointConfidenceHTC</type>                         <name>confidenceLevel</name></member>
+            <member><type>uint32_t</type>                                         <name>jointLocationCount</name></member>
+            <member len="jointLocationCount"><type>XrBodyJointLocationHTC</type>* <name>jointLocations</name></member>
+            <member><type>uint32_t</type>                                         <name>skeletonGenerationId</name></member>
+        </type>
+    </types>
+
+    <enums name="XrBodyJointHTC" type="enum">
+        <enum value="0"    name="XR_BODY_JOINT_PELVIS_HTC"/>
+        <enum value="1"    name="XR_BODY_JOINT_LEFT_HIP_HTC"/>
+        <enum value="2"    name="XR_BODY_JOINT_LEFT_KNEE_HTC"/>
+        <enum value="3"    name="XR_BODY_JOINT_LEFT_ANKLE_HTC"/>
+        <enum value="4"    name="XR_BODY_JOINT_LEFT_FEET_HTC"/>
+        <enum value="5"    name="XR_BODY_JOINT_RIGHT_HIP_HTC"/>
+        <enum value="6"    name="XR_BODY_JOINT_RIGHT_KNEE_HTC"/>
+        <enum value="7"    name="XR_BODY_JOINT_RIGHT_ANKLE_HTC"/>
+        <enum value="8"    name="XR_BODY_JOINT_RIGHT_FEET_HTC"/>
+        <enum value="9"    name="XR_BODY_JOINT_WAIST_HTC"/>
+        <enum value="10"   name="XR_BODY_JOINT_SPINE_LOWER_HTC"/>
+        <enum value="11"   name="XR_BODY_JOINT_SPINE_MIDDLE_HTC"/>
+        <enum value="12"   name="XR_BODY_JOINT_SPINE_HIGH_HTC"/>
+        <enum value="13"   name="XR_BODY_JOINT_CHEST_HTC"/>
+        <enum value="14"   name="XR_BODY_JOINT_NECK_HTC"/>
+        <enum value="15"   name="XR_BODY_JOINT_HEAD_HTC"/>
+        <enum value="16"   name="XR_BODY_JOINT_LEFT_CLAVICLE_HTC"/>
+        <enum value="17"   name="XR_BODY_JOINT_LEFT_SCAPULA_HTC"/>
+        <enum value="18"   name="XR_BODY_JOINT_LEFT_ARM_HTC"/>
+        <enum value="19"   name="XR_BODY_JOINT_LEFT_ELBOW_HTC"/>
+        <enum value="20"   name="XR_BODY_JOINT_LEFT_WRIST_HTC"/>
+        <enum value="21"   name="XR_BODY_JOINT_RIGHT_CLAVICLE_HTC"/>
+        <enum value="22"   name="XR_BODY_JOINT_RIGHT_SCAPULA_HTC"/>
+        <enum value="23"   name="XR_BODY_JOINT_RIGHT_ARM_HTC"/>
+        <enum value="24"   name="XR_BODY_JOINT_RIGHT_ELBOW_HTC"/>
+        <enum value="25"   name="XR_BODY_JOINT_RIGHT_WRIST_HTC"/>
+    </enums>
+
+    <enums name="XrBodyJointSetHTC" type="enum">
+        <enum value="0"   name="XR_BODY_JOINT_SET_FULL_HTC"/>
+    </enums>
+
+    <enums name="XrBodyJointConfidenceHTC" type="enum">
+        <enum value="0"   name="XR_BODY_JOINT_CONFIDENCE_NONE_HTC"/>
+        <enum value="1"   name="XR_BODY_JOINT_CONFIDENCE_LOW_HTC"/>
+        <enum value="2"   name="XR_BODY_JOINT_CONFIDENCE_HIGH_HTC"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateBodyTrackerHTC</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrBodyTrackerCreateInfoHTC</type>* <name>createInfo</name></param>
+            <param><type>XrBodyTrackerHTC</type>* <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyBodyTrackerHTC</name></proto>
+            <param externsync="true_with_children"><type>XrBodyTrackerHTC</type> <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateBodyJointsHTC</name></proto>
+            <param><type>XrBodyTrackerHTC</type> <name>bodyTracker</name></param>
+            <param>const <type>XrBodyJointsLocateInfoHTC</type>* <name>locateInfo</name></param>
+            <param><type>XrBodyJointLocationsHTC</type>* <name>locations</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetBodySkeletonHTC</name></proto>
+            <param><type>XrBodyTrackerHTC</type> <name>bodyTracker</name></param>
+            <param><type>XrSpace</type> <name>baseSpace</name></param>
+            <param><type>uint32_t</type> <name>skeletonGenerationId</name></param>
+            <param><type>XrBodySkeletonHTC</type>* <name>skeleton</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_HTC_body_tracking" number="321" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                name="XR_HTC_body_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_body_tracking&quot;" name="XR_HTC_BODY_TRACKING_EXTENSION_NAME"/>
+
+            <command name="xrCreateBodyTrackerHTC"/>
+            <command name="xrDestroyBodyTrackerHTC"/>
+            <command name="xrLocateBodyJointsHTC"/>
+            <command name="xrGetBodySkeletonHTC"/>
+
+            <type name="XrBodyJointHTC"/>
+            <type name="XrBodyJointSetHTC"/>
+            <type name="XrBodyJointConfidenceHTC"/>
+
+            <type name="XrBodyTrackerHTC"/>
+            <type name="XrSystemBodyTrackingPropertiesHTC"/>
+            <type name="XrBodyTrackerCreateInfoHTC"/>
+            <type name="XrBodyJointsLocateInfoHTC"/>
+            <type name="XrBodyJointLocationsHTC"/>
+            <type name="XrBodyJointLocationHTC"/>
+            <type name="XrBodySkeletonHTC"/>
+            <type name="XrBodySkeletonJointHTC"/>
+
+            <type name="XR_BODY_JOINT_COUNT_HTC"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_BODY_TRACKER_HTC"             comment="XrBodyTrackerHTC"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_HTC"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_BODY_TRACKER_CREATE_INFO_HTC"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_BODY_JOINTS_LOCATE_INFO_HTC"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_BODY_JOINT_LOCATIONS_HTC"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_BODY_SKELETON_HTC"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

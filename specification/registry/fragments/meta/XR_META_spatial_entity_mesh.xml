@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpaceTriangleMeshGetInfoMETA">
+            <member values="XR_TYPE_SPACE_TRIANGLE_MESH_GET_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrSpaceTriangleMeshMETA" returnedonly="true">
+            <member values="XR_TYPE_SPACE_TRIANGLE_MESH_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector3f</type>* <name>vertices</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint32_t</type>*    <name>indices</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpaceTriangleMeshMETA</name></proto>
+            <param><type>XrSpace</type> <name>space</name></param>
+            <param>const <type>XrSpaceTriangleMeshGetInfoMETA</type>* <name>getInfo</name></param>
+            <param><type>XrSpaceTriangleMeshMETA</type>* <name>triangleMeshOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_spatial_entity_mesh" number="270" type="instance" depends="XR_VERSION_1_0+XR_FB_spatial_entity" supported="openxr">
+        <require>
+            <enum value="1"                                       name="XR_META_spatial_entity_mesh_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_spatial_entity_mesh&quot;" name="XR_META_SPATIAL_ENTITY_MESH_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpaceComponentTypeFB"     name="XR_SPACE_COMPONENT_TYPE_TRIANGLE_MESH_META" comment="Triangle mesh component."/>
+
+            <enum offset="1" extends="XrStructureType"            name="XR_TYPE_SPACE_TRIANGLE_MESH_GET_INFO_META"/>
+            <enum offset="2" extends="XrStructureType"            name="XR_TYPE_SPACE_TRIANGLE_MESH_META"/>
+
+            <type name="XrSpaceTriangleMeshGetInfoMETA"/>
+            <type name="XrSpaceTriangleMeshMETA"/>
+
+            <command name="xrGetSpaceTriangleMeshMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

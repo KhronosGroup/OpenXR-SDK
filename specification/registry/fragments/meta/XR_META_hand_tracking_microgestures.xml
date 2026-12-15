@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_META_hand_tracking_microgestures" number="253" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_EXT_hand_interaction">
+        <require>
+            <enum value="1"                                               name="XR_META_hand_tracking_microgestures_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_hand_tracking_microgestures&quot;" name="XR_META_HAND_TRACKING_MICROGESTURES_EXTENSION_NAME"/>
+
+            <extend interaction_profile_path="/interaction_profiles/ext/hand_interaction_ext">
+                <component subpath="/input/swipe_left_meta/click"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/swipe_right_meta/click"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/swipe_forward_meta/click"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/swipe_backward_meta/click"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/tap_thumb_meta/click"        type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

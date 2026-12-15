@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrConvertTimeToTimespecTimeKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrTime</type> <name>time</name></param>
+            <param>struct <type>timespec</type>* <name>timespecTime</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrConvertTimespecTimeToTimeKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const struct <type>timespec</type>* <name>timespecTime</name></param>
+            <param><type>XrTime</type>* <name>time</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_convert_timespec_time" number="37" type="instance" supported="openxr" protect="XR_USE_TIMESPEC" ratified="openxr">
+        <require>
+            <enum value="1"                                        name="XR_KHR_convert_timespec_time_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_convert_timespec_time&quot;" name="XR_KHR_CONVERT_TIMESPEC_TIME_EXTENSION_NAME"/>
+            <command name="xrConvertTimespecTimeToTimeKHR"/>
+            <command name="xrConvertTimeToTimespecTimeKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

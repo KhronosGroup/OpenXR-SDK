@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSurfaceAnchorTypeANDROID" category="enum"/>
+        <type category="struct" name="XrSystemGeospatialAnchorPropertiesANDROID" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_GEOSPATIAL_ANCHOR_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>uint32_t</type> <name>maxSurfaceAnchorCount</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialTrackerAnchorTrackingInfoANDROID" structextends="XrGeospatialTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_GEOSPATIAL_TRACKER_ANCHOR_TRACKING_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>shouldTrackPlanes</name></member>
+        </type>
+        <type category="struct" name="XrGeospatialAnchorCreateInfoANDROID">
+            <member values="XR_TYPE_GEOSPATIAL_ANCHOR_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrGeospatialTrackerANDROID</type> <name>geospatialTracker</name></member>
+            <member><type>XrGeospatialPoseANDROID</type>    <name>geospatialPose</name></member>
+        </type>
+        <type category="struct" name="XrSurfaceAnchorCreateInfoANDROID">
+            <member values="XR_TYPE_SURFACE_ANCHOR_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrGeospatialTrackerANDROID</type> <name>geospatialTracker</name></member>
+            <member><type>XrSurfaceAnchorTypeANDROID</type> <name>surfaceAnchorType</name></member>
+            <member><type>XrQuaternionf</type>              <name>eastUpSouthOrientation</name></member>
+            <member><type>double</type>                     <name>latitude</name></member>
+            <member><type>double</type>                     <name>longitude</name></member>
+            <member><type>double</type>                     <name>altitudeRelativeToSurface</name></member>
+        </type>
+        <type category="struct" name="XrSurfaceAnchorCreateCompletionANDROID" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SURFACE_ANCHOR_CREATE_COMPLETION_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                <name>next</name></member>
+            <member><type>XrResult</type>             <name>futureResult</name></member>
+            <member><type>XrSpatialEntityIdEXT</type> <name>anchorEntityId</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSurfaceAnchorTypeANDROID" type="enum">
+        <enum value="1"   name="XR_SURFACE_ANCHOR_TYPE_TERRAIN_ANDROID" comment="Type of an anchor placed relative to the ground."/>
+        <enum value="2"   name="XR_SURFACE_ANCHOR_TYPE_ROOFTOP_ANDROID" comment="Type of an anchor placed relative to the rooftop, or ground where there is no building."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID,XR_ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateGeospatialAnchorANDROID</name></proto>
+            <param><type>XrSpatialContextEXT</type> <name>spatialContext</name></param>
+            <param>const <type>XrGeospatialAnchorCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrSpatialEntityIdEXT</type>* <name>anchorEntityId</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID,XR_ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSurfaceAnchorAsyncANDROID</name></proto>
+            <param><type>XrSpatialContextEXT</type> <name>spatialContext</name></param>
+            <param>const <type>XrSurfaceAnchorCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSurfaceAnchorCompleteANDROID</name></proto>
+            <param><type>XrSpatialContextEXT</type> <name>spatialContext</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSurfaceAnchorCreateCompletionANDROID</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_geospatial_anchor" number="798" type="instance" supported="openxr" depends="XR_ANDROID_geospatial+XR_EXT_future+XR_EXT_spatial_entity+XR_EXT_spatial_anchor">
+        <require>
+            <enum value="1"                                        name="XR_ANDROID_geospatial_anchor_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_geospatial_anchor&quot;" name="XR_ANDROID_GEOSPATIAL_ANCHOR_EXTENSION_NAME"/>
+
+            <enum offset="0"         extends="XrStructureType"     name="XR_TYPE_GEOSPATIAL_ANCHOR_CREATE_INFO_ANDROID"/>
+            <enum offset="1"         extends="XrStructureType"     name="XR_TYPE_SURFACE_ANCHOR_CREATE_INFO_ANDROID"/>
+            <enum offset="2"         extends="XrStructureType"     name="XR_TYPE_SURFACE_ANCHOR_CREATE_COMPLETION_ANDROID"/>
+            <enum offset="3"         extends="XrStructureType"     name="XR_TYPE_SYSTEM_GEOSPATIAL_ANCHOR_PROPERTIES_ANDROID"/>
+            <enum offset="4"         extends="XrStructureType"     name="XR_TYPE_GEOSPATIAL_TRACKER_ANCHOR_TRACKING_INFO_ANDROID"/>
+
+            <enum offset="0" dir="-" extends="XrResult"            name="XR_ERROR_SURFACE_ANCHOR_LOCATION_UNSUPPORTED_ANDROID"    comment="There is no surface data for the given location."/>
+
+            <type name="XrSystemGeospatialAnchorPropertiesANDROID"/>
+            <type name="XrGeospatialTrackerAnchorTrackingInfoANDROID"/>
+            <type name="XrGeospatialAnchorCreateInfoANDROID"/>
+            <type name="XrSurfaceAnchorTypeANDROID"/>
+            <type name="XrSurfaceAnchorCreateInfoANDROID"/>
+            <type name="XrSurfaceAnchorCreateCompletionANDROID"/>
+
+            <command name="xrCreateGeospatialAnchorANDROID"/>
+            <command name="xrCreateSurfaceAnchorAsyncANDROID"/>
+            <command name="xrCreateSurfaceAnchorCompleteANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

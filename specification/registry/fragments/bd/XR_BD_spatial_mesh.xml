@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrSpatialMeshConfigFlagBitsBD" category="bitmask">typedef <type>XrFlags64</type> <name>XrSpatialMeshConfigFlagsBD</name>;</type>
+
+        <type name="XrSpatialMeshLodBD" category="enum"/>
+        <type name="XrSpatialMeshConfigFlagBitsBD" category="enum"/>
+
+        <type category="struct" name="XrSystemSpatialMeshPropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_MESH_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialMesh</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataProviderCreateInfoSpatialMeshBD" structextends="XrSenseDataProviderCreateInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_SPATIAL_MESH_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                <name>next</name></member>
+            <member optional="true"><type>XrSpatialMeshConfigFlagsBD</type> <name>configFlags</name></member>
+            <member><type>XrSpatialMeshLodBD</type>                         <name>lod</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialMeshLodBD" type="enum">
+        <enum value="0"   name="XR_SPATIAL_MESH_LOD_COARSE_BD" comment="Coarse level for the mesh with less details."/>
+        <enum value="1"   name="XR_SPATIAL_MESH_LOD_MEDIUM_BD" comment="Medium level for the mesh."/>
+        <enum value="2"   name="XR_SPATIAL_MESH_LOD_FINE_BD"   comment="Fine level for the mesh with more details."/>
+    </enums>
+
+    <enums name="XrSpatialMeshConfigFlagBitsBD" type="bitmask">
+        <enum bitpos="0" name="XR_SPATIAL_MESH_CONFIG_SEMANTIC_BIT_BD"                   comment="Detect and include semantic label component data in the spatial entity."/>
+        <enum bitpos="1" name="XR_SPATIAL_MESH_CONFIG_ALIGN_SEMANTIC_WITH_VERTEX_BIT_BD" comment="Semantic labels are associated with each vertex, otherwise, semantic labels are associated with each triangle face by default. It only takes effect if ename:XR_SPATIAL_MESH_CONFIG_SEMANTIC_BIT_BD is set"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_BD_spatial_mesh" number="394" depends="XR_BD_spatial_sensing" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                      name="XR_BD_spatial_mesh_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_mesh&quot;"         name="XR_BD_SPATIAL_MESH_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"           name="XR_TYPE_SYSTEM_SPATIAL_MESH_PROPERTIES_BD"/>
+            <enum offset="1" extends="XrStructureType"           name="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_SPATIAL_MESH_BD"/>
+
+            <enum offset="0" extends="XrSenseDataProviderTypeBD" name="XR_SENSE_DATA_PROVIDER_TYPE_MESH_BD"                     comment="Capture spatial mesh data."/>
+
+            <type name="XrSystemSpatialMeshPropertiesBD"/>
+            <type name="XrSenseDataProviderCreateInfoSpatialMeshBD"/>
+
+            <type name="XrSpatialMeshLodBD"/>
+            <type name="XrSpatialMeshConfigFlagsBD"/>
+            <type name="XrSpatialMeshConfigFlagBitsBD"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

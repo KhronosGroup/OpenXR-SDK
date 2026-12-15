@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_EXT_aosp_hand_tracking_permission" number="841" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                name="XR_EXT_aosp_hand_tracking_permission_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_aosp_hand_tracking_permission&quot;" name="XR_EXT_AOSP_HAND_TRACKING_PERMISSION_EXTENSION_NAME"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

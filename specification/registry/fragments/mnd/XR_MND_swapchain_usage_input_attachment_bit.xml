@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_MND_swapchain_usage_input_attachment_bit" number="97" type="instance" supported="openxr" deprecatedby="XR_KHR_swapchain_usage_input_attachment_bit">
+        <require>
+            <enum value="2"                                                       name="XR_MND_swapchain_usage_input_attachment_bit_SPEC_VERSION"/>
+            <enum value="&quot;XR_MND_swapchain_usage_input_attachment_bit&quot;" name="XR_MND_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_EXTENSION_NAME"/>
+            <!-- NOTE: This was added before the working group established a process, and has been normalized by promotion to KHR. Future vendor extensions MUST NOT extend core bitmasks. -->
+            <enum extends="XrSwapchainUsageFlagBits" name="XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_MND" alias="XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_KHR" comment="Specifies that the image may: be used as a input attachment."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

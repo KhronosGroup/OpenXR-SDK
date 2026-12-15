@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpatialAnchorParentANDROID" structextends="XrSpatialAnchorCreateInfoEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_PARENT_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>XrSpatialEntityIdEXT</type> <name>parentId</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSpatialAnchorAttachableComponentsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>attachableComponentCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>attachableComponentCountOutput</name></param>
+            <param optional="true" len="attachableComponentCapacityInput"><type>XrSpatialComponentTypeEXT</type>* <name>attachableComponents</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_spatial_entity_bound_anchor" number="791" type="instance" supported="openxr" depends="XR_EXT_spatial_anchor">
+        <require>
+            <enum value="2"                                                  name="XR_ANDROID_spatial_entity_bound_anchor_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_spatial_entity_bound_anchor&quot;" name="XR_ANDROID_SPATIAL_ENTITY_BOUND_ANCHOR_EXTENSION_NAME"/>
+
+            <enum offset="1" dir="-" extends="XrResult"                      name="XR_ERROR_SPATIAL_ANCHOR_ATTACHABLE_COMPONENT_NOT_FOUND_ANDROID" comment="Spatial entity with parent ID does not have at least one component enumerated by flink:xrEnumerateSpatialAnchorAttachableComponentsANDROID"/>
+
+            <type name="XrSpatialAnchorParentANDROID"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_ANCHOR_PARENT_ANDROID"/>
+
+            <extend type="command" name="xrCreateSpatialAnchorEXT" errorcodes="XR_ERROR_SPATIAL_ANCHOR_ATTACHABLE_COMPONENT_NOT_FOUND_ANDROID,XR_ERROR_SPATIAL_ENTITY_ID_INVALID_EXT"/>
+
+            <command name="xrEnumerateSpatialAnchorAttachableComponentsANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

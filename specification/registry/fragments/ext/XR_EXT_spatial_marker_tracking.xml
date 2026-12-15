@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpatialMarkerArucoDictEXT" category="enum"/>
+        <type name="XrSpatialMarkerAprilTagDictEXT" category="enum"/>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationArucoMarkerEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_ARUCO_MARKER_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+            <member><type>XrSpatialMarkerArucoDictEXT</type>                                  <name>arUcoDict</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationAprilTagEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_APRIL_TAG_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+            <member><type>XrSpatialMarkerAprilTagDictEXT</type>                               <name>aprilDict</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationQrCodeEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_QR_CODE_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialCapabilityConfigurationMicroQrCodeEXT" parentstruct="XrSpatialCapabilityConfigurationBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_MICRO_QR_CODE_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                  <name>next</name></member>
+            <member><type>XrSpatialCapabilityEXT</type>                                       <name>capability</name></member>
+            <member><type>uint32_t</type>                                                     <name>enabledComponentCount</name></member>
+            <member len="enabledComponentCount">const <type>XrSpatialComponentTypeEXT</type>* <name>enabledComponents</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialMarkerSizeEXT" structextends="XrSpatialCapabilityConfigurationArucoMarkerEXT,XrSpatialCapabilityConfigurationAprilTagEXT,XrSpatialCapabilityConfigurationQrCodeEXT,XrSpatialCapabilityConfigurationMicroQrCodeEXT">
+            <member values="XR_TYPE_SPATIAL_MARKER_SIZE_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                 <name>next</name></member>
+            <member><type>float</type>                                       <name>markerSideLength</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialMarkerStaticOptimizationEXT" structextends="XrSpatialCapabilityConfigurationArucoMarkerEXT,XrSpatialCapabilityConfigurationAprilTagEXT,XrSpatialCapabilityConfigurationQrCodeEXT,XrSpatialCapabilityConfigurationMicroQrCodeEXT">
+            <member values="XR_TYPE_SPATIAL_MARKER_STATIC_OPTIMIZATION_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                 <name>next</name></member>
+            <member><type>XrBool32</type>                                    <name>optimizeForStaticMarker</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialMarkerDataEXT">
+            <member><type>XrSpatialCapabilityEXT</type> <name>capability</name></member>
+            <member><type>uint32_t</type>               <name>markerId</name></member>
+            <member><type>XrSpatialBufferEXT</type>     <name>data</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialComponentMarkerListEXT" structextends="XrSpatialComponentDataQueryResultEXT">
+            <member values="XR_TYPE_SPATIAL_COMPONENT_MARKER_LIST_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                     <name>next</name></member>
+            <member><type>uint32_t</type>                                  <name>markerCount</name></member>
+            <member len="markerCount"><type>XrSpatialMarkerDataEXT</type>* <name>markers</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpatialMarkerArucoDictEXT" type="enum">
+        <enum value="1"    name="XR_SPATIAL_MARKER_ARUCO_DICT_4X4_50_EXT"   comment="4 by 4 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="2"    name="XR_SPATIAL_MARKER_ARUCO_DICT_4X4_100_EXT"  comment="4 by 4 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="3"    name="XR_SPATIAL_MARKER_ARUCO_DICT_4X4_250_EXT"  comment="4 by 4 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="4"    name="XR_SPATIAL_MARKER_ARUCO_DICT_4X4_1000_EXT" comment="4 by 4 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="5"    name="XR_SPATIAL_MARKER_ARUCO_DICT_5X5_50_EXT"   comment="5 by 5 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="6"    name="XR_SPATIAL_MARKER_ARUCO_DICT_5X5_100_EXT"  comment="5 by 5 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="7"    name="XR_SPATIAL_MARKER_ARUCO_DICT_5X5_250_EXT"  comment="5 by 5 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="8"    name="XR_SPATIAL_MARKER_ARUCO_DICT_5X5_1000_EXT" comment="5 by 5 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="9"    name="XR_SPATIAL_MARKER_ARUCO_DICT_6X6_50_EXT"   comment="6 by 6 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="10"   name="XR_SPATIAL_MARKER_ARUCO_DICT_6X6_100_EXT"  comment="6 by 6 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="11"   name="XR_SPATIAL_MARKER_ARUCO_DICT_6X6_250_EXT"  comment="6 by 6 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="12"   name="XR_SPATIAL_MARKER_ARUCO_DICT_6X6_1000_EXT" comment="6 by 6 pixel Aruco marker dictionary with 1000 IDs."/>
+        <enum value="13"   name="XR_SPATIAL_MARKER_ARUCO_DICT_7X7_50_EXT"   comment="7 by 7 pixel Aruco marker dictionary with 50 IDs."/>
+        <enum value="14"   name="XR_SPATIAL_MARKER_ARUCO_DICT_7X7_100_EXT"  comment="7 by 7 pixel Aruco marker dictionary with 100 IDs."/>
+        <enum value="15"   name="XR_SPATIAL_MARKER_ARUCO_DICT_7X7_250_EXT"  comment="7 by 7 pixel Aruco marker dictionary with 250 IDs."/>
+        <enum value="16"   name="XR_SPATIAL_MARKER_ARUCO_DICT_7X7_1000_EXT" comment="7 by 7 pixel Aruco marker dictionary with 1000 IDs."/>
+    </enums>
+
+    <enums name="XrSpatialMarkerAprilTagDictEXT" type="enum">
+        <enum value="1"   name="XR_SPATIAL_MARKER_APRIL_TAG_DICT_16H5_EXT"  comment="4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes."/>
+        <enum value="2"   name="XR_SPATIAL_MARKER_APRIL_TAG_DICT_25H9_EXT"  comment="5 by 5 bits, minimum Hamming distance between any two codes = 9, 35 codes."/>
+        <enum value="3"   name="XR_SPATIAL_MARKER_APRIL_TAG_DICT_36H10_EXT" comment="6 by 6 bits, minimum Hamming distance between any two codes = 10, 2320 codes."/>
+        <enum value="4"   name="XR_SPATIAL_MARKER_APRIL_TAG_DICT_36H11_EXT" comment="6 by 6 bits, minimum Hamming distance between any two codes = 11, 587 codes."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_EXT_spatial_marker_tracking" number="744" type="instance" supported="openxr" depends="XR_EXT_spatial_entity" ratified="openxr">
+        <require>
+            <enum value="1"                                          name="XR_EXT_spatial_marker_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_spatial_marker_tracking&quot;" name="XR_EXT_SPATIAL_MARKER_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityEXT"        name="XR_SPATIAL_CAPABILITY_MARKER_TRACKING_QR_CODE_EXT"                    comment="Capability to be able to detect and track QR codes."/>
+            <enum offset="1" extends="XrSpatialCapabilityEXT"        name="XR_SPATIAL_CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE_EXT"              comment="Capability to be able to detect and track Micro QR codes."/>
+            <enum offset="2" extends="XrSpatialCapabilityEXT"        name="XR_SPATIAL_CAPABILITY_MARKER_TRACKING_ARUCO_MARKER_EXT"               comment="Capability to be able to detect and track Aruco Markers."/>
+            <enum offset="3" extends="XrSpatialCapabilityEXT"        name="XR_SPATIAL_CAPABILITY_MARKER_TRACKING_APRIL_TAG_EXT"                  comment="Capability to be able to detect and track AprilTags."/>
+
+            <enum offset="0" extends="XrSpatialComponentTypeEXT"     name="XR_SPATIAL_COMPONENT_TYPE_MARKER_EXT"                                 comment="A component describing the marker type, id and location. Corresponding list structure is slink:XrSpatialComponentMarkerListEXT; Corresponding data structure is slink:XrSpatialMarkerDataEXT"/>
+
+            <enum offset="0" extends="XrSpatialCapabilityFeatureEXT" name="XR_SPATIAL_CAPABILITY_FEATURE_MARKER_TRACKING_FIXED_SIZE_MARKERS_EXT" comment="Capability feature to allow applications to specify the size for the markers. Corresponding config structure is slink:XrSpatialMarkerSizeEXT"/>
+            <enum offset="1" extends="XrSpatialCapabilityFeatureEXT" name="XR_SPATIAL_CAPABILITY_FEATURE_MARKER_TRACKING_STATIC_MARKERS_EXT"     comment="Capability feature to allow applications to specify if markers are static. Corresponding config structure is slink:XrSpatialMarkerStaticOptimizationEXT"/>
+
+            <!-- enums -->
+            <type name="XrSpatialMarkerArucoDictEXT"/>
+            <type name="XrSpatialMarkerAprilTagDictEXT"/>
+
+            <!-- structs -->
+            <type name="XrSpatialCapabilityConfigurationQrCodeEXT"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_QR_CODE_EXT"/>
+            <type name="XrSpatialCapabilityConfigurationMicroQrCodeEXT"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_MICRO_QR_CODE_EXT"/>
+            <type name="XrSpatialCapabilityConfigurationArucoMarkerEXT"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_ARUCO_MARKER_EXT"/>
+            <type name="XrSpatialCapabilityConfigurationAprilTagEXT"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_APRIL_TAG_EXT"/>
+            <type name="XrSpatialMarkerSizeEXT"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SPATIAL_MARKER_SIZE_EXT"/>
+            <type name="XrSpatialMarkerStaticOptimizationEXT"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_SPATIAL_MARKER_STATIC_OPTIMIZATION_EXT"/>
+            <type name="XrSpatialMarkerDataEXT"/>
+            <type name="XrSpatialComponentMarkerListEXT"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_SPATIAL_COMPONENT_MARKER_LIST_EXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

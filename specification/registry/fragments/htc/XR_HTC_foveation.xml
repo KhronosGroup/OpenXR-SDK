@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrFoveationDynamicFlagBitsHTC" category="bitmask">typedef <type>XrFlags64</type> <name>XrFoveationDynamicFlagsHTC</name>;</type>
+
+        <type name="XrFoveationModeHTC" category="enum"/>
+        <type name="XrFoveationDynamicFlagBitsHTC" category="enum"/>
+        <type name="XrFoveationLevelHTC" category="enum"/>
+
+        <type category="struct" name="XrFoveationApplyInfoHTC">
+            <member values="XR_TYPE_FOVEATION_APPLY_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                              <name>next</name></member>
+            <member><type>XrFoveationModeHTC</type>                       <name>mode</name></member>
+            <member><type>uint32_t</type>                                 <name>subImageCount</name></member>
+            <member len="subImageCount"><type>XrSwapchainSubImage</type>* <name>subImages</name></member>
+        </type>
+        <type category="struct" name="XrFoveationConfigurationHTC">
+            <member><type>XrFoveationLevelHTC</type>      <name>level</name></member>
+            <member><type>float</type>                    <name>clearFovDegree</name></member>
+            <member><type>XrVector2f</type>               <name>focalCenterOffset</name></member>
+        </type>
+        <type category="struct" name="XrFoveationDynamicModeInfoHTC" structextends="XrFoveationApplyInfoHTC">
+            <member values="XR_TYPE_FOVEATION_DYNAMIC_MODE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                <name>next</name></member>
+            <member optional="true"><type>XrFoveationDynamicFlagsHTC</type> <name>dynamicFlags</name></member>
+        </type>
+        <type category="struct" name="XrFoveationCustomModeInfoHTC" structextends="XrFoveationApplyInfoHTC">
+            <member values="XR_TYPE_FOVEATION_CUSTOM_MODE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                          <name>next</name></member>
+            <member><type>uint32_t</type>                                             <name>configCount</name></member>
+            <member len="configCount">const <type>XrFoveationConfigurationHTC</type>* <name>configs</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFoveationModeHTC" type="enum">
+        <enum value="0"   name="XR_FOVEATION_MODE_DISABLE_HTC" comment="No foveation"/>
+        <enum value="1"   name="XR_FOVEATION_MODE_FIXED_HTC"   comment="Apply system default setting with fixed clear FOV and periphery quality."/>
+        <enum value="2"   name="XR_FOVEATION_MODE_DYNAMIC_HTC" comment="Allow system to set foveation dynamically according realtime system metric or other extensions."/>
+        <enum value="3"   name="XR_FOVEATION_MODE_CUSTOM_HTC"  comment="Allow application to set foveation with desired clear FOV, periphery quality, and focal center offset."/>
+    </enums>
+
+    <enums name="XrFoveationDynamicFlagBitsHTC" type="bitmask">
+        <enum bitpos="0" name="XR_FOVEATION_DYNAMIC_LEVEL_ENABLED_BIT_HTC"               comment="Allow system to set periphery pixel density dynamically."/>
+        <enum bitpos="1" name="XR_FOVEATION_DYNAMIC_CLEAR_FOV_ENABLED_BIT_HTC"           comment="Allow system to set clear FOV degree dynamically."/>
+        <enum bitpos="2" name="XR_FOVEATION_DYNAMIC_FOCAL_CENTER_OFFSET_ENABLED_BIT_HTC" comment="Allow system to set focal center offset dynamically."/>
+    </enums>
+
+    <enums name="XrFoveationLevelHTC" type="enum">
+        <enum value="0"   name="XR_FOVEATION_LEVEL_NONE_HTC"   comment="No foveation"/>
+        <enum value="1"   name="XR_FOVEATION_LEVEL_LOW_HTC"    comment="Light periphery pixel density drop and lower performance gain."/>
+        <enum value="2"   name="XR_FOVEATION_LEVEL_MEDIUM_HTC" comment="Medium periphery pixel density drop and medium performance gain"/>
+        <enum value="3"   name="XR_FOVEATION_LEVEL_HIGH_HTC"   comment="Heavy periphery pixel density drop and higher performance gain"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrApplyFoveationHTC</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFoveationApplyInfoHTC</type>* <name>applyInfo</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_HTC_foveation" number="319" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                            name="XR_HTC_foveation_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_foveation&quot;" name="XR_HTC_FOVEATION_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_FOVEATION_APPLY_INFO_HTC"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_FOVEATION_DYNAMIC_MODE_INFO_HTC"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_FOVEATION_CUSTOM_MODE_INFO_HTC"/>
+
+            <type name="XrFoveationModeHTC"/>
+            <type name="XrFoveationLevelHTC"/>
+
+            <type name="XrFoveationApplyInfoHTC"/>
+            <type name="XrFoveationConfigurationHTC"/>
+            <type name="XrFoveationDynamicModeInfoHTC"/>
+            <type name="XrFoveationCustomModeInfoHTC"/>
+            <type name="XrFoveationDynamicFlagsHTC"/>
+            <type name="XrFoveationDynamicFlagBitsHTC"/>
+
+            <command name="xrApplyFoveationHTC"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

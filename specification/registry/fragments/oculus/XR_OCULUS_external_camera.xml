@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrExternalCameraStatusFlagBitsOCULUS" category="bitmask">typedef <type>XrFlags64</type> <name>XrExternalCameraStatusFlagsOCULUS</name>;</type>
+
+        <type name="XrExternalCameraStatusFlagBitsOCULUS" category="enum"/>
+        <type name="XrExternalCameraAttachedToDeviceOCULUS" category="enum"/>
+
+        <type category="struct" name="XrExternalCameraIntrinsicsOCULUS">
+            <member><type>XrTime</type>      <name>lastChangeTime</name></member>
+            <member><type>XrFovf</type>      <name>fov</name></member>
+            <member><type>float</type>       <name>virtualNearPlaneDistance</name></member>
+            <member><type>float</type>       <name>virtualFarPlaneDistance</name></member>
+            <member><type>XrExtent2Di</type> <name>imageSensorPixelResolution</name></member>
+        </type>
+
+        <type category="struct" name="XrExternalCameraExtrinsicsOCULUS">
+            <member><type>XrTime</type>                                            <name>lastChangeTime</name></member>
+            <member optional="true"><type>XrExternalCameraStatusFlagsOCULUS</type> <name>cameraStatusFlags</name></member>
+            <member><type>XrExternalCameraAttachedToDeviceOCULUS</type>            <name>attachedToDevice</name></member>
+            <member><type>XrPosef</type>                                           <name>relativePose</name></member>
+        </type>
+
+        <type category="struct" name="XrExternalCameraOCULUS" returnedonly="true">
+            <member values="XR_TYPE_EXTERNAL_CAMERA_OCULUS"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>char</type>                             <name>name</name>[<enum>XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS</enum>]</member>
+            <member><type>XrExternalCameraIntrinsicsOCULUS</type> <name>intrinsics</name></member>
+            <member><type>XrExternalCameraExtrinsicsOCULUS</type> <name>extrinsics</name></member>
+        </type>
+    </types>
+
+    <enums name="XrExternalCameraStatusFlagBitsOCULUS" type="bitmask">
+        <enum bitpos="0" name="XR_EXTERNAL_CAMERA_STATUS_CONNECTED_BIT_OCULUS"          comment="External camera is connected"/>
+        <enum bitpos="1" name="XR_EXTERNAL_CAMERA_STATUS_CALIBRATING_BIT_OCULUS"        comment="External camera is undergoing calibration"/>
+        <enum bitpos="2" name="XR_EXTERNAL_CAMERA_STATUS_CALIBRATION_FAILED_BIT_OCULUS" comment="External camera has tried and failed calibration"/>
+        <enum bitpos="3" name="XR_EXTERNAL_CAMERA_STATUS_CALIBRATED_BIT_OCULUS"         comment="External camera has tried and passed calibration"/>
+        <enum bitpos="4" name="XR_EXTERNAL_CAMERA_STATUS_CAPTURING_BIT_OCULUS"          comment="External camera is capturing"/>
+    </enums>
+
+    <enums name="XrExternalCameraAttachedToDeviceOCULUS" type="enum">
+        <enum value="0"   name="XR_EXTERNAL_CAMERA_ATTACHED_TO_DEVICE_NONE_OCULUS"   comment="External camera is at a fixed point in LOCAL space"/>
+        <enum value="1"   name="XR_EXTERNAL_CAMERA_ATTACHED_TO_DEVICE_HMD_OCULUS"    comment="External camera is attached to the HMD"/>
+        <enum value="2"   name="XR_EXTERNAL_CAMERA_ATTACHED_TO_DEVICE_LTOUCH_OCULUS" comment="External camera is attached to a left Touch controller"/>
+        <enum value="3"   name="XR_EXTERNAL_CAMERA_ATTACHED_TO_DEVICE_RTOUCH_OCULUS" comment="External camera is attached to a right Touch controller"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateExternalCamerasOCULUS</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>cameraCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>cameraCountOutput</name></param>
+            <param optional="true" len="cameraCapacityInput"><type>XrExternalCameraOCULUS</type>* <name>cameras</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_OCULUS_external_camera" number="227" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                     name="XR_OCULUS_external_camera_SPEC_VERSION"/>
+            <enum value="&quot;XR_OCULUS_external_camera&quot;" name="XR_OCULUS_EXTERNAL_CAMERA_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"          name="XR_TYPE_EXTERNAL_CAMERA_OCULUS"/>
+
+            <enum value="32"                                    name="XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS"/>
+
+            <type name="XrExternalCameraAttachedToDeviceOCULUS"/>
+
+            <type name="XrExternalCameraIntrinsicsOCULUS"/>
+            <type name="XrExternalCameraExtrinsicsOCULUS"/>
+            <type name="XrExternalCameraOCULUS"/>
+            <type name="XrExternalCameraStatusFlagsOCULUS"/>
+            <type name="XrExternalCameraStatusFlagBitsOCULUS"/>
+
+            <command name="xrEnumerateExternalCamerasOCULUS"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

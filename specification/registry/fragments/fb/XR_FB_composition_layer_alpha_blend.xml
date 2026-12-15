@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrCompositionLayerSecureContentFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrCompositionLayerSecureContentFlagsFB</name>;</type>
+
+        <type name="XrBlendFactorFB" category="enum"/>
+
+        <type name="XrCompositionLayerSecureContentFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrCompositionLayerAlphaBlendFB" structextends="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_ALPHA_BLEND_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*           <name>next</name></member>
+            <member><type>XrBlendFactorFB</type> <name>srcFactorColor</name></member>
+            <member><type>XrBlendFactorFB</type> <name>dstFactorColor</name></member>
+            <member><type>XrBlendFactorFB</type> <name>srcFactorAlpha</name></member>
+            <member><type>XrBlendFactorFB</type> <name>dstFactorAlpha</name></member>
+        </type>
+    </types>
+
+    <enums name="XrBlendFactorFB" type="enum">
+        <enum value="0"   name="XR_BLEND_FACTOR_ZERO_FB"/>
+        <enum value="1"   name="XR_BLEND_FACTOR_ONE_FB"/>
+        <enum value="2"   name="XR_BLEND_FACTOR_SRC_ALPHA_FB"/>
+        <enum value="3"   name="XR_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA_FB"/>
+        <enum value="4"   name="XR_BLEND_FACTOR_DST_ALPHA_FB"/>
+        <enum value="5"   name="XR_BLEND_FACTOR_ONE_MINUS_DST_ALPHA_FB"/>
+    </enums>
+
+    <enums name="XrCompositionLayerSecureContentFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_COMPOSITION_LAYER_SECURE_CONTENT_EXCLUDE_LAYER_BIT_FB" comment="Indicates the layer will only be visible inside the HMD, and not visible to external sources"/>
+        <enum bitpos="1" name="XR_COMPOSITION_LAYER_SECURE_CONTENT_REPLACE_LAYER_BIT_FB" comment="Indicates the layer will be displayed inside the HMD, but replaced by proxy content when written to external sources"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_composition_layer_alpha_blend" number="42" type="instance" supported="openxr">
+        <require>
+            <enum value="3"                                               name="XR_FB_composition_layer_alpha_blend_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_composition_layer_alpha_blend&quot;" name="XR_FB_COMPOSITION_LAYER_ALPHA_BLEND_EXTENSION_NAME"/>
+            <type name="XrBlendFactorFB"/>
+            <type name="XrCompositionLayerAlphaBlendFB"/>
+            <type name="XrCompositionLayerSecureContentFlagsFB"/>
+            <type name="XrCompositionLayerSecureContentFlagBitsFB"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_COMPOSITION_LAYER_ALPHA_BLEND_FB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

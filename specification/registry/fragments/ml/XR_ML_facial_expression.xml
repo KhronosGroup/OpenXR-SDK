@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrFacialExpressionBlendShapePropertiesFlagBitsML" category="bitmask">typedef <type>XrFlags64</type> <name>XrFacialExpressionBlendShapePropertiesFlagsML</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrFacialExpressionClientML</name>)</type>
+
+        <type name="XrFacialBlendShapeML" category="enum"/>
+        <type name="XrFacialExpressionBlendShapePropertiesFlagBitsML" category="enum"/>
+
+        <type category="struct" name="XrSystemFacialExpressionPropertiesML" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FACIAL_EXPRESSION_PROPERTIES_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFacialExpression</name></member>
+        </type>
+        <type category="struct" name="XrFacialExpressionClientCreateInfoML">
+            <member values="XR_TYPE_FACIAL_EXPRESSION_CLIENT_CREATE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                      <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                         <name>requestedCount</name></member>
+            <member optional="true" len="requestedCount">const <type>XrFacialBlendShapeML</type>* <name>requestedFacialBlendShapes</name></member>
+        </type>
+        <type category="struct" name="XrFacialExpressionBlendShapePropertiesML">
+            <member values="XR_TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                               <name>next</name></member>
+            <member><type>XrFacialBlendShapeML</type>                                                <name>requestedFacialBlendShape</name></member>
+            <member noautovalidity="true"><type>float</type>                                         <name>weight</name></member>
+            <member noautovalidity="true"><type>XrFacialExpressionBlendShapePropertiesFlagsML</type> <name>flags</name></member>
+            <member noautovalidity="true"><type>XrTime</type>                                        <name>time</name></member>
+        </type>
+        <type category="struct" name="XrFacialExpressionBlendShapeGetInfoML">
+            <member values="XR_TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_GET_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFacialBlendShapeML" type="enum" comment="Each facial blend shape describes an area/region of a face.">
+        <enum value="0"    name="XR_FACIAL_BLEND_SHAPE_BROW_LOWERER_L_ML"/>
+        <enum value="1"    name="XR_FACIAL_BLEND_SHAPE_BROW_LOWERER_R_ML"/>
+        <enum value="2"    name="XR_FACIAL_BLEND_SHAPE_CHEEK_RAISER_L_ML"/>
+        <enum value="3"    name="XR_FACIAL_BLEND_SHAPE_CHEEK_RAISER_R_ML"/>
+        <enum value="4"    name="XR_FACIAL_BLEND_SHAPE_CHIN_RAISER_ML"/>
+        <enum value="5"    name="XR_FACIAL_BLEND_SHAPE_DIMPLER_L_ML"/>
+        <enum value="6"    name="XR_FACIAL_BLEND_SHAPE_DIMPLER_R_ML"/>
+        <enum value="7"    name="XR_FACIAL_BLEND_SHAPE_EYES_CLOSED_L_ML"/>
+        <enum value="8"    name="XR_FACIAL_BLEND_SHAPE_EYES_CLOSED_R_ML"/>
+        <enum value="9"    name="XR_FACIAL_BLEND_SHAPE_INNER_BROW_RAISER_L_ML"/>
+        <enum value="10"   name="XR_FACIAL_BLEND_SHAPE_INNER_BROW_RAISER_R_ML"/>
+        <enum value="11"   name="XR_FACIAL_BLEND_SHAPE_JAW_DROP_ML"/>
+        <enum value="12"   name="XR_FACIAL_BLEND_SHAPE_LID_TIGHTENER_L_ML"/>
+        <enum value="13"   name="XR_FACIAL_BLEND_SHAPE_LID_TIGHTENER_R_ML"/>
+        <enum value="14"   name="XR_FACIAL_BLEND_SHAPE_LIP_CORNER_DEPRESSOR_L_ML"/>
+        <enum value="15"   name="XR_FACIAL_BLEND_SHAPE_LIP_CORNER_DEPRESSOR_R_ML"/>
+        <enum value="16"   name="XR_FACIAL_BLEND_SHAPE_LIP_CORNER_PULLER_L_ML"/>
+        <enum value="17"   name="XR_FACIAL_BLEND_SHAPE_LIP_CORNER_PULLER_R_ML"/>
+        <enum value="18"   name="XR_FACIAL_BLEND_SHAPE_LIP_FUNNELER_LB_ML"/>
+        <enum value="19"   name="XR_FACIAL_BLEND_SHAPE_LIP_FUNNELER_LT_ML"/>
+        <enum value="20"   name="XR_FACIAL_BLEND_SHAPE_LIP_FUNNELER_RB_ML"/>
+        <enum value="21"   name="XR_FACIAL_BLEND_SHAPE_LIP_FUNNELER_RT_ML"/>
+        <enum value="22"   name="XR_FACIAL_BLEND_SHAPE_LIP_PRESSOR_L_ML"/>
+        <enum value="23"   name="XR_FACIAL_BLEND_SHAPE_LIP_PRESSOR_R_ML"/>
+        <enum value="24"   name="XR_FACIAL_BLEND_SHAPE_LIP_PUCKER_L_ML"/>
+        <enum value="25"   name="XR_FACIAL_BLEND_SHAPE_LIP_PUCKER_R_ML"/>
+        <enum value="26"   name="XR_FACIAL_BLEND_SHAPE_LIP_STRETCHER_L_ML"/>
+        <enum value="27"   name="XR_FACIAL_BLEND_SHAPE_LIP_STRETCHER_R_ML"/>
+        <enum value="28"   name="XR_FACIAL_BLEND_SHAPE_LIP_SUCK_LB_ML"/>
+        <enum value="29"   name="XR_FACIAL_BLEND_SHAPE_LIP_SUCK_LT_ML"/>
+        <enum value="30"   name="XR_FACIAL_BLEND_SHAPE_LIP_SUCK_RB_ML"/>
+        <enum value="31"   name="XR_FACIAL_BLEND_SHAPE_LIP_SUCK_RT_ML"/>
+        <enum value="32"   name="XR_FACIAL_BLEND_SHAPE_LIP_TIGHTENER_L_ML"/>
+        <enum value="33"   name="XR_FACIAL_BLEND_SHAPE_LIP_TIGHTENER_R_ML"/>
+        <enum value="34"   name="XR_FACIAL_BLEND_SHAPE_LIPS_TOWARD_ML"/>
+        <enum value="35"   name="XR_FACIAL_BLEND_SHAPE_LOWER_LIP_DEPRESSOR_L_ML"/>
+        <enum value="36"   name="XR_FACIAL_BLEND_SHAPE_LOWER_LIP_DEPRESSOR_R_ML"/>
+        <enum value="37"   name="XR_FACIAL_BLEND_SHAPE_NOSE_WRINKLER_L_ML"/>
+        <enum value="38"   name="XR_FACIAL_BLEND_SHAPE_NOSE_WRINKLER_R_ML"/>
+        <enum value="39"   name="XR_FACIAL_BLEND_SHAPE_OUTER_BROW_RAISER_L_ML"/>
+        <enum value="40"   name="XR_FACIAL_BLEND_SHAPE_OUTER_BROW_RAISER_R_ML"/>
+        <enum value="41"   name="XR_FACIAL_BLEND_SHAPE_UPPER_LID_RAISER_L_ML"/>
+        <enum value="42"   name="XR_FACIAL_BLEND_SHAPE_UPPER_LID_RAISER_R_ML"/>
+        <enum value="43"   name="XR_FACIAL_BLEND_SHAPE_UPPER_LIP_RAISER_L_ML"/>
+        <enum value="44"   name="XR_FACIAL_BLEND_SHAPE_UPPER_LIP_RAISER_R_ML"/>
+        <enum value="45"   name="XR_FACIAL_BLEND_SHAPE_TONGUE_OUT_ML"/>
+    </enums>
+
+    <enums name="XrFacialExpressionBlendShapePropertiesFlagBitsML" type="bitmask">
+        <enum bitpos="0" name="XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_VALID_BIT_ML"   comment="Indicates whether the blend shape is valid."/>
+        <enum bitpos="1" name="XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_TRACKED_BIT_ML" comment="Indicates whether the blend shape is being tracked by the runtime."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FACIAL_EXPRESSION_PERMISSION_DENIED_ML,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFacialExpressionClientML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFacialExpressionClientCreateInfoML</type>* <name>createInfo</name></param>
+            <param><type>XrFacialExpressionClientML</type>* <name>facialExpressionClient</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFacialExpressionClientML</name></proto>
+            <param externsync="true_with_children"><type>XrFacialExpressionClientML</type> <name>facialExpressionClient</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFacialExpressionBlendShapePropertiesML</name></proto>
+            <param><type>XrFacialExpressionClientML</type> <name>facialExpressionClient</name></param>
+            <param>const <type>XrFacialExpressionBlendShapeGetInfoML</type>* <name>blendShapeGetInfo</name></param>
+            <param><type>uint32_t</type> <name>blendShapeCount</name></param>
+            <param len="blendShapeCount"><type>XrFacialExpressionBlendShapePropertiesML</type>* <name>blendShapes</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_facial_expression" number="483" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                   name="XR_ML_facial_expression_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_facial_expression&quot;" name="XR_ML_FACIAL_EXPRESSION_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrResult"               name="XR_ERROR_FACIAL_EXPRESSION_PERMISSION_DENIED_ML"     comment="Permission to track facial expressions was not granted"/>
+            <enum offset="0" extends="XrObjectType"           name="XR_OBJECT_TYPE_FACIAL_EXPRESSION_CLIENT_ML"          comment="XrFacialExpressionClientML"/>
+
+            <enum offset="4" extends="XrStructureType"        name="XR_TYPE_SYSTEM_FACIAL_EXPRESSION_PROPERTIES_ML"/>
+            <enum offset="5" extends="XrStructureType"        name="XR_TYPE_FACIAL_EXPRESSION_CLIENT_CREATE_INFO_ML"/>
+            <enum offset="6" extends="XrStructureType"        name="XR_TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_GET_INFO_ML"/>
+            <enum offset="7" extends="XrStructureType"        name="XR_TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_ML"/>
+
+            <type name="XrFacialExpressionClientML"/>
+
+            <type name="XrFacialBlendShapeML"/>
+            <type name="XrSystemFacialExpressionPropertiesML"/>
+            <type name="XrFacialExpressionClientCreateInfoML"/>
+            <type name="XrFacialExpressionBlendShapeGetInfoML"/>
+            <type name="XrFacialExpressionBlendShapePropertiesML"/>
+            <type name="XrFacialExpressionBlendShapePropertiesFlagsML"/>
+            <type name="XrFacialExpressionBlendShapePropertiesFlagBitsML"/>
+
+            <command name="xrCreateFacialExpressionClientML"/>
+            <command name="xrDestroyFacialExpressionClientML"/>
+            <command name="xrGetFacialExpressionBlendShapePropertiesML"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

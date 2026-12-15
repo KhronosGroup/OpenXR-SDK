@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSpaceStorageLocationFB" category="enum"/>
+        <type name="XrSpacePersistenceModeFB" category="enum"/>
+
+        <type category="struct" name="XrSpaceSaveInfoFB">
+            <member values="XR_TYPE_SPACE_SAVE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrSpace</type>                  <name>space</name></member>
+            <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
+            <member><type>XrSpacePersistenceModeFB</type> <name>persistenceMode</name></member>
+        </type>
+        <type category="struct" name="XrSpaceEraseInfoFB">
+            <member values="XR_TYPE_SPACE_ERASE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrSpace</type>                  <name>space</name></member>
+            <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
+        </type>
+        <type category="struct" name="XrEventDataSpaceSaveCompleteFB" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_SPACE_SAVE_COMPLETE_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type>       <name>requestId</name></member>
+            <member><type>XrResult</type>                 <name>result</name></member>
+            <member><type>XrSpace</type>                  <name>space</name></member>
+            <member><type>XrUuidEXT</type>                <name>uuid</name></member>
+            <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
+        </type>
+        <type category="struct" name="XrEventDataSpaceEraseCompleteFB" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_SPACE_ERASE_COMPLETE_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrAsyncRequestIdFB</type>       <name>requestId</name></member>
+            <member><type>XrResult</type>                 <name>result</name></member>
+            <member><type>XrSpace</type>                  <name>space</name></member>
+            <member><type>XrUuidEXT</type>                <name>uuid</name></member>
+            <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSpaceStorageLocationFB" type="enum">
+        <enum value="0"   name="XR_SPACE_STORAGE_LOCATION_INVALID_FB" comment="Invalid storage location"/>
+        <enum value="1"   name="XR_SPACE_STORAGE_LOCATION_LOCAL_FB"   comment="Local device storage"/>
+        <enum value="2"   name="XR_SPACE_STORAGE_LOCATION_CLOUD_FB"   comment="Cloud storage"/>
+    </enums>
+
+    <enums name="XrSpacePersistenceModeFB" type="enum">
+        <enum value="0"   name="XR_SPACE_PERSISTENCE_MODE_INVALID_FB"    comment="Invalid storage persistence"/>
+        <enum value="1"   name="XR_SPACE_PERSISTENCE_MODE_INDEFINITE_FB" comment="Store slink:XrSpace indefinitely, or until erased"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSaveSpaceFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpaceSaveInfoFB</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEraseSpaceFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSpaceEraseInfoFB</type>* <name>info</name></param>
+            <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_spatial_entity_storage" number="159" type="instance" depends="XR_VERSION_1_0+XR_FB_spatial_entity" supported="openxr">
+        <require>
+            <enum value="1"                                        name="XR_FB_spatial_entity_storage_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_spatial_entity_storage&quot;" name="XR_FB_SPATIAL_ENTITY_STORAGE_EXTENSION_NAME"/>
+
+            <enum offset="0"   extends="XrStructureType"           name="XR_TYPE_SPACE_SAVE_INFO_FB"/>
+            <enum offset="1"   extends="XrStructureType"           name="XR_TYPE_SPACE_ERASE_INFO_FB"/>
+            <enum offset="106" extends="XrStructureType"           name="XR_TYPE_EVENT_DATA_SPACE_SAVE_COMPLETE_FB"/>
+            <enum offset="107" extends="XrStructureType"           name="XR_TYPE_EVENT_DATA_SPACE_ERASE_COMPLETE_FB"/>
+
+            <type name="XrSpaceStorageLocationFB"/>
+            <type name="XrSpacePersistenceModeFB"/>
+
+            <type name="XrSpaceSaveInfoFB"/>
+            <type name="XrSpaceEraseInfoFB"/>
+
+            <type name="XrEventDataSpaceSaveCompleteFB"/>
+            <type name="XrEventDataSpaceEraseCompleteFB"/>
+
+            <command name="xrSaveSpaceFB"/>
+            <command name="xrEraseSpaceFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

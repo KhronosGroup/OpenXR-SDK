@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrAndroidSurfaceSwapchainFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrAndroidSurfaceSwapchainFlagsFB</name>;</type>
+
+        <type name="XrAndroidSurfaceSwapchainFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrAndroidSurfaceSwapchainCreateInfoFB" structextends="XrSwapchainCreateInfo" protect="XR_USE_PLATFORM_ANDROID">
+            <member values="XR_TYPE_ANDROID_SURFACE_SWAPCHAIN_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>XrAndroidSurfaceSwapchainFlagsFB</type> <name>createFlags</name></member>
+        </type>
+    </types>
+
+    <enums name="XrAndroidSurfaceSwapchainFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_ANDROID_SURFACE_SWAPCHAIN_SYNCHRONOUS_BIT_FB"    comment="Create the underlying BufferQueue in synchronous mode"/>
+        <enum bitpos="1" name="XR_ANDROID_SURFACE_SWAPCHAIN_USE_TIMESTAMPS_BIT_FB" comment="Acquire most recent buffer whose presentation timestamp is not greater than display time of final composited frame"/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_android_surface_swapchain_create" number="71" type="instance" supported="openxr" protect="XR_USE_PLATFORM_ANDROID" depends="XR_VERSION_1_0+XR_KHR_android_surface_swapchain">
+        <require>
+            <enum value="1"                                                  name="XR_FB_android_surface_swapchain_create_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_android_surface_swapchain_create&quot;" name="XR_FB_ANDROID_SURFACE_SWAPCHAIN_CREATE_EXTENSION_NAME"/>
+
+            <type name="XrAndroidSurfaceSwapchainCreateInfoFB"/>
+            <type name="XrAndroidSurfaceSwapchainFlagsFB"/>
+            <type name="XrAndroidSurfaceSwapchainFlagBitsFB"/>
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_ANDROID_SURFACE_SWAPCHAIN_CREATE_INFO_FB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

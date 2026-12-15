@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPassthroughHTC</name>)</type>
+
+        <type name="XrPassthroughFormHTC" category="enum"/>
+
+        <type category="struct" name="XrPassthroughCreateInfoHTC">
+            <member values="XR_TYPE_PASSTHROUGH_CREATE_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*               <name>next</name></member>
+            <member><type>XrPassthroughFormHTC</type>      <name>form</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughColorHTC">
+            <member values="XR_TYPE_PASSTHROUGH_COLOR_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>alpha</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughMeshTransformInfoHTC" structextends="XrCompositionLayerPassthroughHTC">
+            <member values="XR_TYPE_PASSTHROUGH_MESH_TRANSFORM_INFO_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                         <name>next</name></member>
+            <member><type>uint32_t</type>                            <name>vertexCount</name></member>
+            <member len="vertexCount">const <type>XrVector3f</type>* <name>vertices</name></member>
+            <member><type>uint32_t</type>                            <name>indexCount</name></member>
+            <member len="indexCount">const <type>uint32_t</type>*    <name>indices</name></member>
+            <member><type>XrSpace</type>                             <name>baseSpace</name></member>
+            <member><type>XrTime</type>                              <name>time</name></member>
+            <member><type>XrPosef</type>                             <name>pose</name></member>
+            <member><type>XrVector3f</type>                          <name>scale</name></member>
+        </type>
+        <type category="struct" name="XrCompositionLayerPassthroughHTC" parentstruct="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_HTC"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
+            <member><type>XrSpace</type>                 <name>space</name></member>
+            <member><type>XrPassthroughHTC</type>        <name>passthrough</name></member>
+            <member><type>XrPassthroughColorHTC</type>   <name>color</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPassthroughFormHTC" type="enum">
+        <enum value="0"   name="XR_PASSTHROUGH_FORM_PLANAR_HTC"    comment="Presents the passthrough with full of the entire screen."/>
+        <enum value="1"   name="XR_PASSTHROUGH_FORM_PROJECTED_HTC" comment="Presents the passthrough projecting onto a custom mesh."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePassthroughHTC</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPassthroughCreateInfoHTC</type>* <name>createInfo</name></param>
+            <param><type>XrPassthroughHTC</type>* <name>passthrough</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPassthroughHTC</name></proto>
+            <param externsync="true_with_children"><type>XrPassthroughHTC</type> <name>passthrough</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_HTC_passthrough" number="318" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                              name="XR_HTC_passthrough_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_passthrough&quot;" name="XR_HTC_PASSTHROUGH_EXTENSION_NAME"/>
+
+            <type name="XrPassthroughHTC"/>
+            <enum offset="0" extends="XrObjectType" name="XR_OBJECT_TYPE_PASSTHROUGH_HTC" comment="XrPassthroughHTC"/>
+
+            <type name="XrPassthroughFormHTC"/>
+
+            <type name="XrPassthroughCreateInfoHTC"/>
+            <type name="XrPassthroughColorHTC"/>
+            <type name="XrPassthroughMeshTransformInfoHTC"/>
+            <type name="XrCompositionLayerPassthroughHTC"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_CREATE_INFO_HTC"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_COLOR_HTC"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_MESH_TRANSFORM_INFO_HTC"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_HTC"/>
+
+            <command name="xrCreatePassthroughHTC"/>
+            <command name="xrDestroyPassthroughHTC"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrHandTrackingDataSourceEXT" category="enum"/>
+        <type category="struct" name="XrHandTrackingDataSourceInfoEXT" structextends="XrHandTrackerCreateInfoEXT">
+            <member values="XR_TYPE_HAND_TRACKING_DATA_SOURCE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                    <name>requestedDataSourceCount</name></member>
+            <member len="requestedDataSourceCount"><type>XrHandTrackingDataSourceEXT</type>* <name>requestedDataSources</name></member>
+        </type>
+
+        <type category="struct" name="XrHandTrackingDataSourceStateEXT" structextends="XrHandJointLocationsEXT" returnedonly="true">
+            <member values="XR_TYPE_HAND_TRACKING_DATA_SOURCE_STATE_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                       <name>next</name></member>
+            <member><type>XrBool32</type>                                    <name>isActive</name></member>
+            <member optional="true"><type>XrHandTrackingDataSourceEXT</type> <name>dataSource</name></member>
+        </type>
+    </types>
+
+    <enums name="XrHandTrackingDataSourceEXT" type="enum">
+        <enum value="1"   name="XR_HAND_TRACKING_DATA_SOURCE_UNOBSTRUCTED_EXT" comment="This data source value indicates individual fingers and joints are tracked from unobstructed data source such as optical hand tracking, data gloves, or motion capture devices."/>
+        <enum value="2"   name="XR_HAND_TRACKING_DATA_SOURCE_CONTROLLER_EXT"   comment="This data source value indicates hand joints are inferred based on motion controller state."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_EXT_hand_tracking_data_source" number="429" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_EXT_hand_tracking" ratified="openxr">
+        <require>
+            <enum value="1"                                            name="XR_EXT_hand_tracking_data_source_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_hand_tracking_data_source&quot;" name="XR_EXT_HAND_TRACKING_DATA_SOURCE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                 name="XR_TYPE_HAND_TRACKING_DATA_SOURCE_INFO_EXT"/>
+            <enum offset="1" extends="XrStructureType"                 name="XR_TYPE_HAND_TRACKING_DATA_SOURCE_STATE_EXT"/>
+
+            <type name="XrHandTrackingDataSourceEXT"/>
+            <type name="XrHandTrackingDataSourceInfoEXT"/>
+            <type name="XrHandTrackingDataSourceStateEXT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

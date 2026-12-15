@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpacesLocateInfoKHR" alias="XrSpacesLocateInfo"/>
+
+        <type category="struct" name="XrSpaceLocationsKHR" alias="XrSpaceLocations"/>
+
+        <type category="struct" name="XrSpaceLocationDataKHR" alias="XrSpaceLocationData"/>
+
+        <type category="struct" name="XrSpaceVelocitiesKHR" alias="XrSpaceVelocities"/>
+
+        <type category="struct" name="XrSpaceVelocityDataKHR" alias="XrSpaceVelocityData"/>
+    </types>
+
+    <commands>
+        <command name="xrLocateSpacesKHR" alias="xrLocateSpaces"/>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_locate_spaces" number="472" type="instance" supported="openxr" promotedto="XR_VERSION_1_1" ratified="openxr">
+        <require>
+            <enum value="1"                                name="XR_KHR_locate_spaces_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_locate_spaces&quot;" name="XR_KHR_LOCATE_SPACES_EXTENSION_NAME"/>
+            <enum extends="XrStructureType"                name="XR_TYPE_SPACES_LOCATE_INFO_KHR"      alias="XR_TYPE_SPACES_LOCATE_INFO"/>
+            <enum extends="XrStructureType"                name="XR_TYPE_SPACE_LOCATIONS_KHR"         alias="XR_TYPE_SPACE_LOCATIONS"/>
+            <enum extends="XrStructureType"                name="XR_TYPE_SPACE_VELOCITIES_KHR"        alias="XR_TYPE_SPACE_VELOCITIES"/>
+
+            <type name="XrSpacesLocateInfoKHR"/>
+            <type name="XrSpaceLocationDataKHR"/>
+            <type name="XrSpaceLocationsKHR"/>
+            <type name="XrSpaceVelocityDataKHR"/>
+            <type name="XrSpaceVelocitiesKHR"/>
+
+            <command name="xrLocateSpacesKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/htc/hand_interaction" title="HTC hand interaction">
+            <user_path path="/user/hand_htc/left"/>
+            <user_path path="/user/hand_htc/right"/>
+            <component subpath="/input/select/value"    type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/squeeze/value"   type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/grip/pose"       type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/aim/pose"        type="XR_ACTION_TYPE_POSE_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_HTC_hand_interaction" number="107" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                   name="XR_HTC_hand_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_hand_interaction&quot;" name="XR_HTC_HAND_INTERACTION_EXTENSION_NAME"/>
+            <interaction_profile name="/interaction_profiles/htc/hand_interaction"/>
+        </require>
+        <require depends="XR_EXT_palm_pose">
+            <extend interaction_profile_path="/interaction_profiles/htc/hand_interaction">
+                <component subpath="/input/palm_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/htc/hand_interaction">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

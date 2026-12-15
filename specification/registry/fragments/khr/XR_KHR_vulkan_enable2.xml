@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrVulkanInstanceCreateFlagBitsKHR" category="bitmask">typedef <type>XrFlags64</type> <name>XrVulkanInstanceCreateFlagsKHR</name>;</type>
+        <type bitvalues="XrVulkanDeviceCreateFlagBitsKHR"   category="bitmask">typedef <type>XrFlags64</type> <name>XrVulkanDeviceCreateFlagsKHR</name>;</type>
+
+        <type name="XrVulkanInstanceCreateFlagBitsKHR" category="enum"/>
+        <type name="XrVulkanDeviceCreateFlagBitsKHR" category="enum"/>
+
+        <type category="struct" name="XrVulkanInstanceCreateInfoKHR">
+            <member values="XR_TYPE_VULKAN_INSTANCE_CREATE_INFO_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                    <name>next</name></member>
+            <member><type>XrSystemId</type>                                     <name>systemId</name></member>
+            <member optional="true"><type>XrVulkanInstanceCreateFlagsKHR</type> <name>createFlags</name></member>
+            <member><type>PFN_vkGetInstanceProcAddr</type>                      <name>pfnGetInstanceProcAddr</name></member>
+            <member>const <type>VkInstanceCreateInfo</type>*                    <name>vulkanCreateInfo</name></member>
+            <member optional="true">const <type>VkAllocationCallbacks</type>*   <name>vulkanAllocator</name></member>
+        </type>
+        <type category="struct" name="XrVulkanDeviceCreateInfoKHR">
+            <member values="XR_TYPE_VULKAN_DEVICE_CREATE_INFO_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                  <name>next</name></member>
+            <member><type>XrSystemId</type>                                   <name>systemId</name></member>
+            <member optional="true"><type>XrVulkanDeviceCreateFlagsKHR</type> <name>createFlags</name></member>
+            <member><type>PFN_vkGetInstanceProcAddr</type>                    <name>pfnGetInstanceProcAddr</name></member>
+            <member><type>VkPhysicalDevice</type>                             <name>vulkanPhysicalDevice</name></member>
+            <member>const <type>VkDeviceCreateInfo</type>*                    <name>vulkanCreateInfo</name></member>
+            <member optional="true">const <type>VkAllocationCallbacks</type>* <name>vulkanAllocator</name></member>
+        </type>
+        <type category="struct" name="XrGraphicsBindingVulkan2KHR" alias="XrGraphicsBindingVulkanKHR"/>
+        <type category="struct" name="XrVulkanGraphicsDeviceGetInfoKHR">
+            <member values="XR_TYPE_VULKAN_GRAPHICS_DEVICE_GET_INFO_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*         <name>next</name></member>
+            <member><type>XrSystemId</type>          <name>systemId</name></member>
+            <member><type>VkInstance</type>          <name>vulkanInstance</name></member>
+        </type>
+        <type category="struct" name="XrSwapchainImageVulkan2KHR" alias="XrSwapchainImageVulkanKHR"/>
+        <type category="struct" name="XrGraphicsRequirementsVulkan2KHR" alias="XrGraphicsRequirementsVulkanKHR"/>
+    </types>
+
+    <enums name="XrVulkanInstanceCreateFlagBitsKHR" type="bitmask">
+        <!-- This is currently empty, awaiting future flags. -->
+    </enums>
+
+    <enums name="XrVulkanDeviceCreateFlagBitsKHR" type="bitmask">
+        <!-- This is currently empty, awaiting future flags. -->
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateVulkanInstanceKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrVulkanInstanceCreateInfoKHR</type>* <name>createInfo</name></param>
+            <param><type>VkInstance</type>* <name>vulkanInstance</name></param>
+            <param><type>VkResult</type>* <name>vulkanResult</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateVulkanDeviceKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrVulkanDeviceCreateInfoKHR</type>* <name>createInfo</name></param>
+            <param><type>VkDevice</type>* <name>vulkanDevice</name></param>
+            <param><type>VkResult</type>* <name>vulkanResult</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetVulkanGraphicsDevice2KHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>XrVulkanGraphicsDeviceGetInfoKHR</type>* <name>getInfo</name></param>
+            <param><type>VkPhysicalDevice</type>* <name>vulkanPhysicalDevice</name></param>
+        </command>
+        <command name="xrGetVulkanGraphicsRequirements2KHR" alias="xrGetVulkanGraphicsRequirementsKHR"/>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_vulkan_enable2" number="91" type="instance" protect="XR_USE_GRAPHICS_API_VULKAN" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="4"                                 name="XR_KHR_vulkan_enable2_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_vulkan_enable2&quot;" name="XR_KHR_VULKAN_ENABLE2_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"      name="XR_TYPE_VULKAN_INSTANCE_CREATE_INFO_KHR"/>
+            <enum offset="1" extends="XrStructureType"      name="XR_TYPE_VULKAN_DEVICE_CREATE_INFO_KHR"/>
+            <enum offset="3" extends="XrStructureType"      name="XR_TYPE_VULKAN_GRAPHICS_DEVICE_GET_INFO_KHR"/>
+            <enum            extends="XrStructureType"      name="XR_TYPE_GRAPHICS_BINDING_VULKAN2_KHR"        alias="XR_TYPE_GRAPHICS_BINDING_VULKAN_KHR"/>
+            <enum            extends="XrStructureType"      name="XR_TYPE_SWAPCHAIN_IMAGE_VULKAN2_KHR"         alias="XR_TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR"/>
+            <enum            extends="XrStructureType"      name="XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN2_KHR"   alias="XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN_KHR"/>
+            <type name="XrVulkanInstanceCreateInfoKHR"/>
+            <type name="XrVulkanDeviceCreateInfoKHR"/>
+            <type name="XrGraphicsBindingVulkan2KHR"/>
+            <type name="XrVulkanInstanceCreateFlagsKHR"/>
+            <type name="XrVulkanInstanceCreateFlagBitsKHR"/>
+            <type name="XrVulkanDeviceCreateFlagsKHR"/>
+            <type name="XrVulkanDeviceCreateFlagBitsKHR"/>
+            <type name="XrVulkanGraphicsDeviceGetInfoKHR"/>
+            <type name="XrSwapchainImageVulkan2KHR"/>
+            <type name="XrGraphicsRequirementsVulkan2KHR"/>
+            <command name="xrCreateVulkanInstanceKHR"/>
+            <command name="xrCreateVulkanDeviceKHR"/>
+            <command name="xrGetVulkanGraphicsDevice2KHR"/>
+            <command name="xrGetVulkanGraphicsRequirements2KHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

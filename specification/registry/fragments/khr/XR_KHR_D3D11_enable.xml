@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrGraphicsBindingD3D11KHR" structextends="XrSessionCreateInfo">
+            <member values="XR_TYPE_GRAPHICS_BINDING_D3D11_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*   <name>next</name></member>
+            <member><type>ID3D11Device</type>* <name>device</name></member>
+        </type>
+
+        <type category="struct" name="XrSwapchainImageD3D11KHR" parentstruct="XrSwapchainImageBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                      <name>next</name></member>
+            <member><type>ID3D11Texture2D</type>*           <name>texture</name></member>
+        </type>
+
+        <type category="struct" name="XrGraphicsRequirementsD3D11KHR">
+            <member values="XR_TYPE_GRAPHICS_REQUIREMENTS_D3D11_KHR"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*             <name>next</name></member>
+            <member><type>LUID</type>              <name>adapterLuid</name></member>
+            <member><type>D3D_FEATURE_LEVEL</type> <name>minFeatureLevel</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetD3D11GraphicsRequirementsKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param><type>XrGraphicsRequirementsD3D11KHR</type>* <name>graphicsRequirements</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_D3D11_enable" number="28" type="instance" protect="XR_USE_GRAPHICS_API_D3D11" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="11"                              name="XR_KHR_D3D11_enable_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_D3D11_enable&quot;" name="XR_KHR_D3D11_ENABLE_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"    name="XR_TYPE_GRAPHICS_BINDING_D3D11_KHR"/>
+            <enum offset="1" extends="XrStructureType"    name="XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR"/>
+            <enum offset="2" extends="XrStructureType"    name="XR_TYPE_GRAPHICS_REQUIREMENTS_D3D11_KHR"/>
+            <type name="XrGraphicsBindingD3D11KHR"/>
+            <type name="XrSwapchainImageD3D11KHR"/>
+            <type name="XrGraphicsRequirementsD3D11KHR"/>
+            <command name="xrGetD3D11GraphicsRequirementsKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

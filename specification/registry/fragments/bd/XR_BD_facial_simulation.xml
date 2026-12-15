@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_FACE_EXPRESSION_COUNT_BD</name> 52</type>
+        <type category="define">
+#define <name>XR_LIP_EXPRESSION_COUNT_BD</name> 20</type>
+
+        <type category="handle" parent="XrSession"> <type>XR_DEFINE_HANDLE</type>(<name>XrFaceTrackerBD</name>)</type>
+
+        <type name="XrFacialSimulationModeBD" category="enum"/>
+        <type name="XrFaceExpressionBD" category="enum"/>
+        <type name="XrLipExpressionBD" category="enum"/>
+
+        <type category="struct" name="XrSystemFacialSimulationPropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FACIAL_SIMULATION_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFaceTracking</name></member>
+        </type>
+
+        <type category="struct" name="XrFaceTrackerCreateInfoBD">
+            <member values="XR_TYPE_FACE_TRACKER_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*              <name>next</name></member>
+            <member><type>XrFacialSimulationModeBD</type> <name>mode</name></member>
+        </type>
+
+        <type category="struct" name="XrFacialSimulationDataGetInfoBD">
+            <member values="XR_TYPE_FACIAL_SIMULATION_DATA_GET_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrFacialSimulationDataBD">
+            <member values="XR_TYPE_FACIAL_SIMULATION_DATA_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                  <name>next</name></member>
+            <member><type>uint32_t</type>                               <name>faceExpressionWeightCount</name></member>
+            <member len="faceExpressionWeightCount"><type>float</type>* <name>faceExpressionWeights</name></member>
+            <member><type>XrBool32</type>                               <name>isUpperFaceDataValid</name></member>
+            <member><type>XrBool32</type>                               <name>isLowerFaceDataValid</name></member>
+            <member><type>XrTime</type>                                 <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrLipExpressionDataBD" structextends="XrFacialSimulationDataBD">
+            <member values="XR_TYPE_LIP_EXPRESSION_DATA_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                     <name>next</name></member>
+            <member><type>uint32_t</type>                                  <name>lipsyncExpressionWeightCount</name></member>
+            <member len="lipsyncExpressionWeightCount"><type>float</type>* <name>lipsyncExpressionWeights</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFacialSimulationModeBD" type="enum">
+        <enum value="0"   name="XR_FACIAL_SIMULATION_MODE_DEFAULT_BD"                 comment="When calling flink:xrGetFacialSimulationDataBD, the output contains the slink:XrFacialSimulationDataBD only."/>
+        <enum value="1"   name="XR_FACIAL_SIMULATION_MODE_COMBINED_AUDIO_BD"          comment="Results in the same output as the `Default` mode, furthermore, runtime can provide a precise result by using the audio input."/>
+        <enum value="2"   name="XR_FACIAL_SIMULATION_MODE_COMBINED_AUDIO_WITH_LIP_BD" comment="Separates the result into two parts, one is slink:XrFacialSimulationDataBD, the other is slink:XrLipExpressionDataBD."/>
+        <enum value="3"   name="XR_FACIAL_SIMULATION_MODE_ONLY_AUDIO_WITH_LIP_BD"     comment="Uses only audio input to produce the output result as slink:XrLipExpressionDataBD."/>
+    </enums>
+
+    <enums name="XrFaceExpressionBD" type="enum">
+        <enum value="0"    name="XR_FACE_EXPRESSION_BROW_DROP_L_BD"/>
+        <enum value="1"    name="XR_FACE_EXPRESSION_BROW_DROP_R_BD"/>
+        <enum value="2"    name="XR_FACE_EXPRESSION_BROW_INNER_UPWARDS_BD"/>
+        <enum value="3"    name="XR_FACE_EXPRESSION_BROW_OUTER_UPWARDS_L_BD"/>
+        <enum value="4"    name="XR_FACE_EXPRESSION_BROW_OUTER_UPWARDS_R_BD"/>
+        <enum value="5"    name="XR_FACE_EXPRESSION_EYE_BLINK_L_BD"/>
+        <enum value="6"    name="XR_FACE_EXPRESSION_EYE_LOOK_DROP_L_BD"/>
+        <enum value="7"    name="XR_FACE_EXPRESSION_EYE_LOOK_IN_L_BD"/>
+        <enum value="8"    name="XR_FACE_EXPRESSION_EYE_LOOK_OUT_L_BD"/>
+        <enum value="9"    name="XR_FACE_EXPRESSION_EYE_LOOK_UPWARDS_L_BD"/>
+        <enum value="10"   name="XR_FACE_EXPRESSION_EYE_LOOK_SQUINT_L_BD"/>
+        <enum value="11"   name="XR_FACE_EXPRESSION_EYE_LOOK_WIDE_L_BD"/>
+        <enum value="12"   name="XR_FACE_EXPRESSION_EYE_BLINK_R_BD"/>
+        <enum value="13"   name="XR_FACE_EXPRESSION_EYE_LOOK_DROP_R_BD"/>
+        <enum value="14"   name="XR_FACE_EXPRESSION_EYE_LOOK_IN_R_BD"/>
+        <enum value="15"   name="XR_FACE_EXPRESSION_EYE_LOOK_OUT_R_BD"/>
+        <enum value="16"   name="XR_FACE_EXPRESSION_EYE_LOOK_UPWARDS_R_BD"/>
+        <enum value="17"   name="XR_FACE_EXPRESSION_EYE_LOOK_SQUINT_R_BD"/>
+        <enum value="18"   name="XR_FACE_EXPRESSION_EYE_LOOK_WIDE_R_BD"/>
+        <enum value="19"   name="XR_FACE_EXPRESSION_NOSE_SNEER_L_BD"/>
+        <enum value="20"   name="XR_FACE_EXPRESSION_NOSE_SNEER_R_BD"/>
+        <enum value="21"   name="XR_FACE_EXPRESSION_CHEEK_PUFF_BD"/>
+        <enum value="22"   name="XR_FACE_EXPRESSION_CHEEK_SQUINT_L_BD"/>
+        <enum value="23"   name="XR_FACE_EXPRESSION_CHEEK_SQUINT_R_BD"/>
+        <enum value="24"   name="XR_FACE_EXPRESSION_MOUTH_CLOSE_BD"/>
+        <enum value="25"   name="XR_FACE_EXPRESSION_MOUTH_FUNNEL_BD"/>
+        <enum value="26"   name="XR_FACE_EXPRESSION_MOUTH_PUCKER_BD"/>
+        <enum value="27"   name="XR_FACE_EXPRESSION_MOUTH_L_BD"/>
+        <enum value="28"   name="XR_FACE_EXPRESSION_MOUTH_R_BD"/>
+        <enum value="29"   name="XR_FACE_EXPRESSION_MOUTH_SMILE_L_BD"/>
+        <enum value="30"   name="XR_FACE_EXPRESSION_MOUTH_SMILE_R_BD"/>
+        <enum value="31"   name="XR_FACE_EXPRESSION_MOUTH_FROWN_L_BD"/>
+        <enum value="32"   name="XR_FACE_EXPRESSION_MOUTH_FROWN_R_BD"/>
+        <enum value="33"   name="XR_FACE_EXPRESSION_MOUTH_DIMPLE_L_BD"/>
+        <enum value="34"   name="XR_FACE_EXPRESSION_MOUTH_DIMPLE_R_BD"/>
+        <enum value="35"   name="XR_FACE_EXPRESSION_MOUTH_STRETCH_L_BD"/>
+        <enum value="36"   name="XR_FACE_EXPRESSION_MOUTH_STRETCH_R_BD"/>
+        <enum value="37"   name="XR_FACE_EXPRESSION_MOUTH_ROLL_LOWER_BD"/>
+        <enum value="38"   name="XR_FACE_EXPRESSION_MOUTH_ROLL_UPPER_BD"/>
+        <enum value="39"   name="XR_FACE_EXPRESSION_MOUTH_SHRUG_LOWER_BD"/>
+        <enum value="40"   name="XR_FACE_EXPRESSION_MOUTH_SHRUG_UPPER_BD"/>
+        <enum value="41"   name="XR_FACE_EXPRESSION_MOUTH_PRESS_L_BD"/>
+        <enum value="42"   name="XR_FACE_EXPRESSION_MOUTH_PRESS_R_BD"/>
+        <enum value="43"   name="XR_FACE_EXPRESSION_MOUTH_LOWER_DROP_L_BD"/>
+        <enum value="44"   name="XR_FACE_EXPRESSION_MOUTH_LOWER_DROP_R_BD"/>
+        <enum value="45"   name="XR_FACE_EXPRESSION_MOUTH_UPPER_UPWARDS_L_BD"/>
+        <enum value="46"   name="XR_FACE_EXPRESSION_MOUTH_UPPER_UPWARDS_R_BD"/>
+        <enum value="47"   name="XR_FACE_EXPRESSION_JAW_FORWARD_BD"/>
+        <enum value="48"   name="XR_FACE_EXPRESSION_JAW_L_BD"/>
+        <enum value="49"   name="XR_FACE_EXPRESSION_JAW_R_BD"/>
+        <enum value="50"   name="XR_FACE_EXPRESSION_JAW_OPEN_BD"/>
+        <enum value="51"   name="XR_FACE_EXPRESSION_TONGUE_OUT_BD"/>
+    </enums>
+
+    <enums name="XrLipExpressionBD" type="enum">
+        <enum value="0"    name="XR_LIP_EXPRESSION_PP_BD"/>
+        <enum value="1"    name="XR_LIP_EXPRESSION_CH_BD"/>
+        <enum value="2"    name="XR_LIP_EXPRESSION_LO_BD"/>
+        <enum value="3"    name="XR_LIP_EXPRESSION_O_BD"/>
+        <enum value="4"    name="XR_LIP_EXPRESSION_I_BD"/>
+        <enum value="5"    name="XR_LIP_EXPRESSION_LU_BD"/>
+        <enum value="6"    name="XR_LIP_EXPRESSION_RR_BD"/>
+        <enum value="7"    name="XR_LIP_EXPRESSION_XX_BD"/>
+        <enum value="8"    name="XR_LIP_EXPRESSION_LAA_BD"/>
+        <enum value="9"    name="XR_LIP_EXPRESSION_LI_BD"/>
+        <enum value="10"   name="XR_LIP_EXPRESSION_FF_BD"/>
+        <enum value="11"   name="XR_LIP_EXPRESSION_U_BD"/>
+        <enum value="12"   name="XR_LIP_EXPRESSION_TH_BD"/>
+        <enum value="13"   name="XR_LIP_EXPRESSION_LKK_BD"/>
+        <enum value="14"   name="XR_LIP_EXPRESSION_SS_BD"/>
+        <enum value="15"   name="XR_LIP_EXPRESSION_LE_BD"/>
+        <enum value="16"   name="XR_LIP_EXPRESSION_DD_BD"/>
+        <enum value="17"   name="XR_LIP_EXPRESSION_E_BD"/>
+        <enum value="18"   name="XR_LIP_EXPRESSION_LNN_BD"/>
+        <enum value="19"   name="XR_LIP_EXPRESSION_SIL_BD"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateFacialSimulationModesBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>modeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>modeCountOutput</name></param>
+            <param optional="true" len="modeCapacityInput"><type>XrFacialSimulationModeBD</type>* <name>modes</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateFaceTrackerBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrFaceTrackerCreateInfoBD</type>* <name>createInfo</name></param>
+            <param><type>XrFaceTrackerBD</type>* <name>tracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyFaceTrackerBD</name></proto>
+            <param externsync="true_with_children"><type>XrFaceTrackerBD</type> <name>tracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFacialSimulationDataBD</name></proto>
+            <param><type>XrFaceTrackerBD</type> <name>tracker</name></param>
+            <param>const <type>XrFacialSimulationDataGetInfoBD</type>*<name>info</name></param>
+            <param><type>XrFacialSimulationDataBD</type>* <name>facialData</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetFacialSimulationModeBD</name></proto>
+            <param><type>XrFaceTrackerBD</type> <name>tracker</name></param>
+            <param><type>XrFacialSimulationModeBD</type> <name>mode</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFacialSimulationModeBD</name></proto>
+            <param><type>XrFaceTrackerBD</type> <name>tracker</name></param>
+            <param><type>XrFacialSimulationModeBD</type>*<name>mode</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_facial_simulation" number="387" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                   name="XR_BD_facial_simulation_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_facial_simulation&quot;" name="XR_BD_FACIAL_SIMULATION_EXTENSION_NAME"/>
+            <type name="XrFaceTrackerBD"/>
+            <type name="XrSystemFacialSimulationPropertiesBD"/>
+            <type name="XrFaceTrackerCreateInfoBD"/>
+            <type name="XrFacialSimulationDataGetInfoBD"/>
+            <type name="XrFacialSimulationDataBD"/>
+            <type name="XrLipExpressionDataBD"/>
+            <type name="XrFaceExpressionBD"/>
+            <type name="XrLipExpressionBD"/>
+            <type name="XrFacialSimulationModeBD"/>
+            <type name="XR_FACE_EXPRESSION_COUNT_BD"/>
+            <type name="XR_LIP_EXPRESSION_COUNT_BD"/>
+
+            <enum offset="0" extends="XrObjectType"    name="XR_OBJECT_TYPE_FACE_TRACKER_BD"                 comment="XrFaceTrackerBD"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_SYSTEM_FACIAL_SIMULATION_PROPERTIES_BD"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_FACE_TRACKER_CREATE_INFO_BD"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_FACIAL_SIMULATION_DATA_GET_INFO_BD"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_FACIAL_SIMULATION_DATA_BD"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_LIP_EXPRESSION_DATA_BD"/>
+
+            <command name="xrEnumerateFacialSimulationModesBD"/>
+            <command name="xrCreateFaceTrackerBD"/>
+            <command name="xrDestroyFaceTrackerBD"/>
+            <command name="xrGetFacialSimulationDataBD"/>
+            <command name="xrSetFacialSimulationModeBD"/>
+            <command name="xrGetFacialSimulationModeBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

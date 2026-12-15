@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/huawei/controller" title="Huawei Controller">
+            <user_path path="/user/hand/left"/>
+            <user_path path="/user/hand/right"/>
+            <component subpath="/input/home/click"          type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/back/click"          type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/volume_up/click"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/volume_down/click"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trigger/click"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trigger/value"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad"            type="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
+            <component subpath="/input/trackpad/x"          type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad/y"          type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trackpad/click"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/trackpad/touch"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/grip/pose"           type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/aim/pose"            type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/output/haptic"             type="XR_ACTION_TYPE_VIBRATION_OUTPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_HUAWEI_controller_interaction" number="70" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                            name="XR_HUAWEI_controller_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_HUAWEI_controller_interaction&quot;" name="XR_HUAWEI_CONTROLLER_INTERACTION_EXTENSION_NAME"/>
+
+            <interaction_profile name="/interaction_profiles/huawei/controller"/>
+        </require>
+        <require depends="XR_EXT_dpad_binding">
+            <extend interaction_profile_path="/interaction_profiles/huawei/controller">
+                <component subpath="/input/trackpad/dpad_up"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_down"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_left"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_right"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/trackpad/dpad_center"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_palm_pose">
+            <extend interaction_profile_path="/interaction_profiles/huawei/controller">
+                <component subpath="/input/palm_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/huawei/controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

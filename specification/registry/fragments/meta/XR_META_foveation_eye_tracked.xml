@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrFoveationEyeTrackedProfileCreateFlagBitsMETA" category="bitmask">typedef <type>XrFlags64</type> <name>XrFoveationEyeTrackedProfileCreateFlagsMETA</name>;</type>
+        <type bitvalues="XrFoveationEyeTrackedStateFlagBitsMETA"         category="bitmask">typedef <type>XrFlags64</type> <name>XrFoveationEyeTrackedStateFlagsMETA</name>;</type>
+
+        <type name="XrFoveationEyeTrackedProfileCreateFlagBitsMETA" category="enum"/>
+        <type name="XrFoveationEyeTrackedStateFlagBitsMETA" category="enum"/>
+
+        <type category="struct" name="XrFoveationEyeTrackedProfileCreateInfoMETA" structextends="XrFoveationLevelProfileCreateInfoFB">
+            <member values="XR_TYPE_FOVEATION_EYE_TRACKED_PROFILE_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                 <name>next</name></member>
+            <member optional="true"><type>XrFoveationEyeTrackedProfileCreateFlagsMETA</type> <name>flags</name></member>
+        </type>
+        <type category="struct" name="XrFoveationEyeTrackedStateMETA" returnedonly="true">
+            <member values="XR_TYPE_FOVEATION_EYE_TRACKED_STATE_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                               <name>next</name></member>
+            <member><type>XrVector2f</type>                          <name>foveationCenter</name>[<enum>XR_FOVEATION_CENTER_SIZE_META</enum>]</member>
+            <member><type>XrFoveationEyeTrackedStateFlagsMETA</type> <name>flags</name></member>
+        </type>
+        <type category="struct" name="XrSystemFoveationEyeTrackedPropertiesMETA" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_FOVEATION_EYE_TRACKED_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsFoveationEyeTracked</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFoveationEyeTrackedProfileCreateFlagBitsMETA" type="bitmask">
+        <!-- This is currently empty, awaiting future flags. -->
+    </enums>
+
+    <enums name="XrFoveationEyeTrackedStateFlagBitsMETA" type="bitmask">
+        <enum bitpos="0" name="XR_FOVEATION_EYE_TRACKED_STATE_VALID_BIT_META" comment="Indicates whether or not foveation data is valid. This can happen if the eye tracker is obscured, the camera has dirt, or eye lid is closed, etc."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFoveationEyeTrackedStateMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFoveationEyeTrackedStateMETA</type>* <name>foveationState</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_foveation_eye_tracked" number="201" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_FB_foveation+XR_FB_foveation_configuration">
+        <require>
+            <enum value="1"                                         name="XR_META_foveation_eye_tracked_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_foveation_eye_tracked&quot;" name="XR_META_FOVEATION_EYE_TRACKED_EXTENSION_NAME"/>
+            <enum value="2"                                         name="XR_FOVEATION_CENTER_SIZE_META"/>
+
+            <enum offset="0" extends="XrStructureType"              name="XR_TYPE_FOVEATION_EYE_TRACKED_PROFILE_CREATE_INFO_META"/>
+            <enum offset="1" extends="XrStructureType"              name="XR_TYPE_FOVEATION_EYE_TRACKED_STATE_META"/>
+            <enum offset="2" extends="XrStructureType"              name="XR_TYPE_SYSTEM_FOVEATION_EYE_TRACKED_PROPERTIES_META"/>
+
+            <type name="XrFoveationEyeTrackedProfileCreateInfoMETA"/>
+            <type name="XrFoveationEyeTrackedStateMETA"/>
+            <type name="XrSystemFoveationEyeTrackedPropertiesMETA"/>
+
+            <type name="XrFoveationEyeTrackedProfileCreateFlagsMETA"/>
+            <type name="XrFoveationEyeTrackedProfileCreateFlagBitsMETA"/>
+
+            <type name="XrFoveationEyeTrackedStateFlagsMETA"/>
+            <type name="XrFoveationEyeTrackedStateFlagBitsMETA"/>
+
+            <command name="xrGetFoveationEyeTrackedStateMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrRenderModelIdEXT</name>)</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrRenderModelEXT</name>)</type>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrRenderModelAssetEXT</name>)</type>
+
+        <type category="struct" name="XrRenderModelCreateInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_CREATE_INFO_EXT"><type>XrStructureType</type>               <name>type</name></member>
+            <member>const <type>void</type>*                                                                 <name>next</name></member>
+            <member><type>XrRenderModelIdEXT</type>                                                          <name>renderModelId</name></member>
+            <member optional="true"><type>uint32_t</type>                                                    <name>gltfExtensionCount</name></member>
+            <member optional="true" len="gltfExtensionCount,null-terminated">const <type>char</type>* const* <name>gltfExtensions</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelPropertiesGetInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_PROPERTIES_GET_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelPropertiesEXT" returnedonly="true">
+            <member values="XR_TYPE_RENDER_MODEL_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*     <name>next</name></member>
+            <member><type>XrUuidEXT</type> <name>cacheId</name></member>
+            <member><type>uint32_t</type>  <name>animatableNodeCount</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelSpaceCreateInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_SPACE_CREATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>XrRenderModelEXT</type> <name>renderModel</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetCreateInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_ASSET_CREATE_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrUuidEXT</type>   <name>cacheId</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetDataGetInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_ASSET_DATA_GET_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetDataEXT">
+            <member values="XR_TYPE_RENDER_MODEL_ASSET_DATA_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                              <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>bufferCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                           <name>bufferCountOutput</name></member>
+            <member optional="true" len="bufferCapacityInput"><type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetPropertiesGetInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_ASSET_PROPERTIES_GET_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetNodePropertiesEXT">
+            <member><type>char</type> <name>uniqueName</name>[<enum>XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT</enum>]</member>
+        </type>
+        <type category="struct" name="XrRenderModelAssetPropertiesEXT">
+            <member values="XR_TYPE_RENDER_MODEL_ASSET_PROPERTIES_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                                        <name>next</name></member>
+            <member><type>uint32_t</type>                                                     <name>nodePropertyCount</name></member>
+            <member len="nodePropertyCount"><type>XrRenderModelAssetNodePropertiesEXT</type>* <name>nodeProperties</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelStateGetInfoEXT">
+            <member values="XR_TYPE_RENDER_MODEL_STATE_GET_INFO_EXT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>displayTime</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelNodeStateEXT">
+            <member><type>XrPosef</type>  <name>nodePose</name></member>
+            <member><type>XrBool32</type> <name>isVisible</name></member>
+        </type>
+        <type category="struct" name="XrRenderModelStateEXT">
+            <member values="XR_TYPE_RENDER_MODEL_STATE_EXT"><type>XrStructureType</type>         <name>type</name></member>
+            <member><type>void</type>*                                                           <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                        <name>nodeStateCount</name></member>
+            <member optional="true" len="nodeStateCount"><type>XrRenderModelNodeStateEXT</type>* <name>nodeStates</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RENDER_MODEL_ID_INVALID_EXT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateRenderModelEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrRenderModelCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrRenderModelEXT</type>* <name>renderModel</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyRenderModelEXT</name></proto>
+            <param externsync="true_with_children"><type>XrRenderModelEXT</type> <name>renderModel</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetRenderModelPropertiesEXT</name></proto>
+            <param><type>XrRenderModelEXT</type> <name>renderModel</name></param>
+            <param optional="true">const <type>XrRenderModelPropertiesGetInfoEXT</type>* <name>getInfo</name></param>
+            <param><type>XrRenderModelPropertiesEXT</type>* <name>properties</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateRenderModelSpaceEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrRenderModelSpaceCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrSpace</type>* <name>space</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RENDER_MODEL_ASSET_UNAVAILABLE_EXT,XR_ERROR_RENDER_MODEL_GLTF_EXTENSION_REQUIRED_EXT,XR_ERROR_RENDER_MODEL_ID_INVALID_EXT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateRenderModelAssetEXT</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrRenderModelAssetCreateInfoEXT</type>* <name>createInfo</name></param>
+            <param><type>XrRenderModelAssetEXT</type>* <name>asset</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyRenderModelAssetEXT</name></proto>
+            <param externsync="true_with_children"><type>XrRenderModelAssetEXT</type> <name>asset</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetRenderModelAssetDataEXT</name></proto>
+            <param><type>XrRenderModelAssetEXT</type> <name>asset</name></param>
+            <param optional="true">const <type>XrRenderModelAssetDataGetInfoEXT</type>* <name>getInfo</name></param>
+            <param><type>XrRenderModelAssetDataEXT</type>* <name>buffer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetRenderModelAssetPropertiesEXT</name></proto>
+            <param><type>XrRenderModelAssetEXT</type> <name>asset</name></param>
+            <param optional="true">const <type>XrRenderModelAssetPropertiesGetInfoEXT</type>* <name>getInfo</name></param>
+            <param><type>XrRenderModelAssetPropertiesEXT</type>* <name>properties</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetRenderModelStateEXT</name></proto>
+            <param><type>XrRenderModelEXT</type> <name>renderModel</name></param>
+            <param>const <type>XrRenderModelStateGetInfoEXT</type>* <name>getInfo</name></param>
+            <param><type>XrRenderModelStateEXT</type>* <name>state</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_EXT_render_model" number="301" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="1"                               name="XR_EXT_render_model_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_render_model&quot;" name="XR_EXT_RENDER_MODEL_EXTENSION_NAME"/>
+
+            <type name="XrRenderModelIdEXT"/>
+
+            <type name="XrRenderModelEXT"/>
+            <type name="XrRenderModelCreateInfoEXT"/>
+            <type name="XrRenderModelPropertiesGetInfoEXT"/>
+            <type name="XrRenderModelPropertiesEXT"/>
+            <type name="XrRenderModelSpaceCreateInfoEXT"/>
+            <type name="XrRenderModelStateGetInfoEXT"/>
+            <type name="XrRenderModelNodeStateEXT"/>
+            <type name="XrRenderModelStateEXT"/>
+
+            <type name="XrRenderModelAssetEXT"/>
+            <type name="XrRenderModelAssetCreateInfoEXT"/>
+            <type name="XrRenderModelAssetDataGetInfoEXT"/>
+            <type name="XrRenderModelAssetDataEXT"/>
+            <type name="XrRenderModelAssetPropertiesGetInfoEXT"/>
+            <type name="XrRenderModelAssetNodePropertiesEXT"/>
+            <type name="XrRenderModelAssetPropertiesEXT"/>
+
+            <command name="xrCreateRenderModelEXT"/>
+            <command name="xrDestroyRenderModelEXT"/>
+            <command name="xrGetRenderModelPropertiesEXT"/>
+            <command name="xrCreateRenderModelSpaceEXT"/>
+            <command name="xrCreateRenderModelAssetEXT"/>
+            <command name="xrDestroyRenderModelAssetEXT"/>
+            <command name="xrGetRenderModelAssetDataEXT"/>
+            <command name="xrGetRenderModelAssetPropertiesEXT"/>
+            <command name="xrGetRenderModelStateEXT"/>
+
+            <enum value="0"                                     name="XR_NULL_RENDER_MODEL_ID_EXT"/>
+            <enum value="64"                                    name="XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT"/>
+
+            <enum offset="0"          extends="XrObjectType"    name="XR_OBJECT_TYPE_RENDER_MODEL_EXT"                    comment="XrRenderModelEXT"/>
+            <enum offset="1"          extends="XrObjectType"    name="XR_OBJECT_TYPE_RENDER_MODEL_ASSET_EXT"              comment="XrRenderModelAssetEXT"/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_CREATE_INFO_EXT"/>
+            <enum offset="1"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_PROPERTIES_GET_INFO_EXT"/>
+            <enum offset="2"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_PROPERTIES_EXT"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_SPACE_CREATE_INFO_EXT"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_STATE_GET_INFO_EXT"/>
+            <enum offset="5"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_STATE_EXT"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_ASSET_CREATE_INFO_EXT"/>
+            <enum offset="7"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_ASSET_DATA_GET_INFO_EXT"/>
+            <enum offset="8"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_ASSET_DATA_EXT"/>
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_ASSET_PROPERTIES_GET_INFO_EXT"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_RENDER_MODEL_ASSET_PROPERTIES_EXT"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_RENDER_MODEL_ID_INVALID_EXT"               comment="The render model ID is invalid."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_RENDER_MODEL_ASSET_UNAVAILABLE_EXT"        comment="The render model asset is unavailable."/>
+            <enum offset="2"  dir="-" extends="XrResult"        name="XR_ERROR_RENDER_MODEL_GLTF_EXTENSION_REQUIRED_EXT"  comment="A glTF extension is required."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrConvertTimeToWin32PerformanceCounterKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrTime</type> <name>time</name></param>
+            <param><type>LARGE_INTEGER</type>* <name>performanceCounter</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrConvertWin32PerformanceCounterToTimeKHR</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param>const <type>LARGE_INTEGER</type>* <name>performanceCounter</name></param>
+            <param><type>XrTime</type>* <name>time</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_KHR_win32_convert_performance_counter_time" number="36" type="instance" supported="openxr" protect="XR_USE_PLATFORM_WIN32" ratified="openxr">
+        <require>
+            <enum value="1"                                                         name="XR_KHR_win32_convert_performance_counter_time_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_win32_convert_performance_counter_time&quot;" name="XR_KHR_WIN32_CONVERT_PERFORMANCE_COUNTER_TIME_EXTENSION_NAME"/>
+            <command name="xrConvertWin32PerformanceCounterToTimeKHR"/>
+            <command name="xrConvertTimeToWin32PerformanceCounterKHR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

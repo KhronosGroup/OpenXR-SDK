@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrBodyTrackerFB</name>)</type>
+
+        <type name="XrBodyJointFB" category="enum"/>
+        <type name="XrBodyJointSetFB" category="enum"/>
+
+        <type category="struct" name="XrSystemBodyTrackingPropertiesFB" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsBodyTracking</name></member>
+        </type>
+        <type category="struct" name="XrBodyTrackerCreateInfoFB">
+            <member values="XR_TYPE_BODY_TRACKER_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*      <name>next</name></member>
+            <member><type>XrBodyJointSetFB</type> <name>bodyJointSet</name></member>
+        </type>
+        <type category="struct" name="XrBodySkeletonJointFB">
+            <member><type>int32_t</type> <name>joint</name></member>
+            <member><type>int32_t</type> <name>parentJoint</name></member>
+            <member><type>XrPosef</type> <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrBodySkeletonFB">
+            <member values="XR_TYPE_BODY_SKELETON_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                   <name>next</name></member>
+            <member><type>uint32_t</type>                                <name>jointCount</name></member>
+            <member len="jointCount"><type>XrBodySkeletonJointFB</type>* <name>joints</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointsLocateInfoFB">
+            <member values="XR_TYPE_BODY_JOINTS_LOCATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationFB">
+            <member><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>              <name>pose</name></member>
+        </type>
+        <type category="struct" name="XrBodyJointLocationsFB" returnedonly="true">
+            <member values="XR_TYPE_BODY_JOINT_LOCATIONS_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                   <name>next</name></member>
+            <member><type>XrBool32</type>                                <name>isActive</name></member>
+            <member><type>float</type>                                   <name>confidence</name></member>
+            <member><type>uint32_t</type>                                <name>jointCount</name></member>
+            <member len="jointCount"><type>XrBodyJointLocationFB</type>* <name>jointLocations</name></member>
+            <member><type>uint32_t</type>                                <name>skeletonChangedCount</name></member>
+            <member><type>XrTime</type>                                  <name>time</name></member>
+        </type>
+    </types>
+
+    <enums name="XrBodyJointFB" type="enum">
+        <enum value="0"    name="XR_BODY_JOINT_ROOT_FB"/>
+        <enum value="1"    name="XR_BODY_JOINT_HIPS_FB"/>
+        <enum value="2"    name="XR_BODY_JOINT_SPINE_LOWER_FB"/>
+        <enum value="3"    name="XR_BODY_JOINT_SPINE_MIDDLE_FB"/>
+        <enum value="4"    name="XR_BODY_JOINT_SPINE_UPPER_FB"/>
+        <enum value="5"    name="XR_BODY_JOINT_CHEST_FB"/>
+        <enum value="6"    name="XR_BODY_JOINT_NECK_FB"/>
+        <enum value="7"    name="XR_BODY_JOINT_HEAD_FB"/>
+        <enum value="8"    name="XR_BODY_JOINT_LEFT_SHOULDER_FB"/>
+        <enum value="9"    name="XR_BODY_JOINT_LEFT_SCAPULA_FB"/>
+        <enum value="10"   name="XR_BODY_JOINT_LEFT_ARM_UPPER_FB"/>
+        <enum value="11"   name="XR_BODY_JOINT_LEFT_ARM_LOWER_FB"/>
+        <enum value="12"   name="XR_BODY_JOINT_LEFT_HAND_WRIST_TWIST_FB"/>
+        <enum value="13"   name="XR_BODY_JOINT_RIGHT_SHOULDER_FB"/>
+        <enum value="14"   name="XR_BODY_JOINT_RIGHT_SCAPULA_FB"/>
+        <enum value="15"   name="XR_BODY_JOINT_RIGHT_ARM_UPPER_FB"/>
+        <enum value="16"   name="XR_BODY_JOINT_RIGHT_ARM_LOWER_FB"/>
+        <enum value="17"   name="XR_BODY_JOINT_RIGHT_HAND_WRIST_TWIST_FB"/>
+        <enum value="18"   name="XR_BODY_JOINT_LEFT_HAND_PALM_FB"/>
+        <enum value="19"   name="XR_BODY_JOINT_LEFT_HAND_WRIST_FB"/>
+        <enum value="20"   name="XR_BODY_JOINT_LEFT_HAND_THUMB_METACARPAL_FB"/>
+        <enum value="21"   name="XR_BODY_JOINT_LEFT_HAND_THUMB_PROXIMAL_FB"/>
+        <enum value="22"   name="XR_BODY_JOINT_LEFT_HAND_THUMB_DISTAL_FB"/>
+        <enum value="23"   name="XR_BODY_JOINT_LEFT_HAND_THUMB_TIP_FB"/>
+        <enum value="24"   name="XR_BODY_JOINT_LEFT_HAND_INDEX_METACARPAL_FB"/>
+        <enum value="25"   name="XR_BODY_JOINT_LEFT_HAND_INDEX_PROXIMAL_FB"/>
+        <enum value="26"   name="XR_BODY_JOINT_LEFT_HAND_INDEX_INTERMEDIATE_FB"/>
+        <enum value="27"   name="XR_BODY_JOINT_LEFT_HAND_INDEX_DISTAL_FB"/>
+        <enum value="28"   name="XR_BODY_JOINT_LEFT_HAND_INDEX_TIP_FB"/>
+        <enum value="29"   name="XR_BODY_JOINT_LEFT_HAND_MIDDLE_METACARPAL_FB"/>
+        <enum value="30"   name="XR_BODY_JOINT_LEFT_HAND_MIDDLE_PROXIMAL_FB"/>
+        <enum value="31"   name="XR_BODY_JOINT_LEFT_HAND_MIDDLE_INTERMEDIATE_FB"/>
+        <enum value="32"   name="XR_BODY_JOINT_LEFT_HAND_MIDDLE_DISTAL_FB"/>
+        <enum value="33"   name="XR_BODY_JOINT_LEFT_HAND_MIDDLE_TIP_FB"/>
+        <enum value="34"   name="XR_BODY_JOINT_LEFT_HAND_RING_METACARPAL_FB"/>
+        <enum value="35"   name="XR_BODY_JOINT_LEFT_HAND_RING_PROXIMAL_FB"/>
+        <enum value="36"   name="XR_BODY_JOINT_LEFT_HAND_RING_INTERMEDIATE_FB"/>
+        <enum value="37"   name="XR_BODY_JOINT_LEFT_HAND_RING_DISTAL_FB"/>
+        <enum value="38"   name="XR_BODY_JOINT_LEFT_HAND_RING_TIP_FB"/>
+        <enum value="39"   name="XR_BODY_JOINT_LEFT_HAND_LITTLE_METACARPAL_FB"/>
+        <enum value="40"   name="XR_BODY_JOINT_LEFT_HAND_LITTLE_PROXIMAL_FB"/>
+        <enum value="41"   name="XR_BODY_JOINT_LEFT_HAND_LITTLE_INTERMEDIATE_FB"/>
+        <enum value="42"   name="XR_BODY_JOINT_LEFT_HAND_LITTLE_DISTAL_FB"/>
+        <enum value="43"   name="XR_BODY_JOINT_LEFT_HAND_LITTLE_TIP_FB"/>
+        <enum value="44"   name="XR_BODY_JOINT_RIGHT_HAND_PALM_FB"/>
+        <enum value="45"   name="XR_BODY_JOINT_RIGHT_HAND_WRIST_FB"/>
+        <enum value="46"   name="XR_BODY_JOINT_RIGHT_HAND_THUMB_METACARPAL_FB"/>
+        <enum value="47"   name="XR_BODY_JOINT_RIGHT_HAND_THUMB_PROXIMAL_FB"/>
+        <enum value="48"   name="XR_BODY_JOINT_RIGHT_HAND_THUMB_DISTAL_FB"/>
+        <enum value="49"   name="XR_BODY_JOINT_RIGHT_HAND_THUMB_TIP_FB"/>
+        <enum value="50"   name="XR_BODY_JOINT_RIGHT_HAND_INDEX_METACARPAL_FB"/>
+        <enum value="51"   name="XR_BODY_JOINT_RIGHT_HAND_INDEX_PROXIMAL_FB"/>
+        <enum value="52"   name="XR_BODY_JOINT_RIGHT_HAND_INDEX_INTERMEDIATE_FB"/>
+        <enum value="53"   name="XR_BODY_JOINT_RIGHT_HAND_INDEX_DISTAL_FB"/>
+        <enum value="54"   name="XR_BODY_JOINT_RIGHT_HAND_INDEX_TIP_FB"/>
+        <enum value="55"   name="XR_BODY_JOINT_RIGHT_HAND_MIDDLE_METACARPAL_FB"/>
+        <enum value="56"   name="XR_BODY_JOINT_RIGHT_HAND_MIDDLE_PROXIMAL_FB"/>
+        <enum value="57"   name="XR_BODY_JOINT_RIGHT_HAND_MIDDLE_INTERMEDIATE_FB"/>
+        <enum value="58"   name="XR_BODY_JOINT_RIGHT_HAND_MIDDLE_DISTAL_FB"/>
+        <enum value="59"   name="XR_BODY_JOINT_RIGHT_HAND_MIDDLE_TIP_FB"/>
+        <enum value="60"   name="XR_BODY_JOINT_RIGHT_HAND_RING_METACARPAL_FB"/>
+        <enum value="61"   name="XR_BODY_JOINT_RIGHT_HAND_RING_PROXIMAL_FB"/>
+        <enum value="62"   name="XR_BODY_JOINT_RIGHT_HAND_RING_INTERMEDIATE_FB"/>
+        <enum value="63"   name="XR_BODY_JOINT_RIGHT_HAND_RING_DISTAL_FB"/>
+        <enum value="64"   name="XR_BODY_JOINT_RIGHT_HAND_RING_TIP_FB"/>
+        <enum value="65"   name="XR_BODY_JOINT_RIGHT_HAND_LITTLE_METACARPAL_FB"/>
+        <enum value="66"   name="XR_BODY_JOINT_RIGHT_HAND_LITTLE_PROXIMAL_FB"/>
+        <enum value="67"   name="XR_BODY_JOINT_RIGHT_HAND_LITTLE_INTERMEDIATE_FB"/>
+        <enum value="68"   name="XR_BODY_JOINT_RIGHT_HAND_LITTLE_DISTAL_FB"/>
+        <enum value="69"   name="XR_BODY_JOINT_RIGHT_HAND_LITTLE_TIP_FB"/>
+        <enum value="70"   name="XR_BODY_JOINT_COUNT_FB"/>
+        <enum value="-1"   name="XR_BODY_JOINT_NONE_FB"/>
+    </enums>
+
+    <enums name="XrBodyJointSetFB" type="enum" comment="Describes the set of body joints to track when creating an slink:XrBodyTrackerFB.">
+        <enum value="0"   name="XR_BODY_JOINT_SET_DEFAULT_FB" comment="Indicates that the created slink:XrBodyTrackerFB tracks the set of body joints described by elink:XrBodyJointFB enum, i.e. the flink:xrLocateBodyJointsFB function returns an array of joint locations with the count of ename:XR_BODY_JOINT_COUNT_FB and can be indexed using elink:XrBodyJointFB. This includes the upper body, both hands, and torso."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateBodyTrackerFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrBodyTrackerCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrBodyTrackerFB</type>* <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyBodyTrackerFB</name></proto>
+            <param externsync="true_with_children"><type>XrBodyTrackerFB</type> <name>bodyTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateBodyJointsFB</name></proto>
+            <param><type>XrBodyTrackerFB</type> <name>bodyTracker</name></param>
+            <param>const <type>XrBodyJointsLocateInfoFB</type>* <name>locateInfo</name></param>
+            <param><type>XrBodyJointLocationsFB</type>* <name>locations</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetBodySkeletonFB</name></proto>
+            <param><type>XrBodyTrackerFB</type> <name>bodyTracker</name></param>
+            <param><type>XrBodySkeletonFB</type>* <name>skeleton</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_body_tracking" number="77" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                               name="XR_FB_body_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_body_tracking&quot;" name="XR_FB_BODY_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrObjectType"       name="XR_OBJECT_TYPE_BODY_TRACKER_FB"     comment="XrBodyTrackerFB"/>
+            <type name="XrBodyTrackerFB"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_BODY_TRACKER_CREATE_INFO_FB"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_BODY_JOINTS_LOCATE_INFO_FB"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_FB"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_BODY_JOINT_LOCATIONS_FB"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_BODY_SKELETON_FB"/>
+
+            <type name="XrBodyJointFB"/>
+            <type name="XrBodyJointSetFB"/>
+            <type name="XrBodyJointFB"/>
+            <type name="XrBodyJointLocationFB"/>
+
+            <type name="XrSystemBodyTrackingPropertiesFB"/>
+            <type name="XrBodyTrackerCreateInfoFB"/>
+            <type name="XrBodySkeletonJointFB"/>
+            <type name="XrBodySkeletonFB"/>
+            <type name="XrBodyJointsLocateInfoFB"/>
+            <type name="XrBodyJointLocationsFB"/>
+
+            <command name="xrCreateBodyTrackerFB"/>
+            <command name="xrDestroyBodyTrackerFB"/>
+            <command name="xrLocateBodyJointsFB"/>
+            <command name="xrGetBodySkeletonFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

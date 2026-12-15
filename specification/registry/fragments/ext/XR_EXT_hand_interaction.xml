@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/ext/hand_interaction_ext" title="EXT hand interaction profile">
+            <user_path path="/user/hand/left"/>
+            <user_path path="/user/hand/right"/>
+            <component subpath="/input/pinch_ext/pose"               type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/poke_ext/pose"                type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/grip/pose"                    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/aim/pose"                     type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/pinch_ext/value"              type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/pinch_ext/ready_ext"          type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/grasp_ext/value"              type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/grasp_ext/ready_ext"          type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/aim_activate_ext/value"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/aim_activate_ext/ready_ext"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_EXT_hand_interaction" number="303" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="2"                                   name="XR_EXT_hand_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_hand_interaction&quot;" name="XR_EXT_HAND_INTERACTION_EXTENSION_NAME"/>
+
+            <interaction_profile name="/interaction_profiles/ext/hand_interaction_ext"/>
+
+            <!--
+                Only core 1.0 interaction profiles get extended here.
+                Others get this pose added in a nested <require depends="XR_EXT_hand_interaction">
+                inside the extension and/or feature that adds them.
+            -->
+            <extend interaction_profile_path="/interaction_profiles/khr/simple_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/google/daydream_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/microsoft/motion_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/go_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/touch_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/valve/index_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_palm_pose">
+            <extend interaction_profile_path="/interaction_profiles/ext/hand_interaction_ext">
+                <component subpath="/input/palm_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

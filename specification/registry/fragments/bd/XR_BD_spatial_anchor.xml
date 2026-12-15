@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrPersistenceLocationBD" category="enum"/>
+
+        <type category="struct" name="XrSystemSpatialAnchorPropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SPATIAL_ANCHOR_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSpatialAnchor</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorCreateInfoBD">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>space</name></member>
+            <member><type>XrPosef</type>     <name>pose</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorCreateCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_CREATE_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*      <name>next</name></member>
+            <member><type>XrResult</type>   <name>futureResult</name></member>
+            <member><type>XrUuidEXT</type>  <name>uuid</name></member>
+            <member><type>XrAnchorBD</type> <name>anchor</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorPersistInfoBD">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_PERSIST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrPersistenceLocationBD</type> <name>location</name></member>
+            <member><type>XrAnchorBD</type>              <name>anchor</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialAnchorUnpersistInfoBD">
+            <member values="XR_TYPE_SPATIAL_ANCHOR_UNPERSIST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrPersistenceLocationBD</type> <name>location</name></member>
+            <member><type>XrAnchorBD</type>              <name>anchor</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPersistenceLocationBD" type="enum">
+        <enum value="0"   name="XR_PERSISTENCE_LOCATION_LOCAL_BD" comment="The persistence storage location is local to the device."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSpatialAnchorCreateInfoBD</type>* <name>info</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSpatialAnchorCompleteBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrSpatialAnchorCreateCompletionBD</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPersistSpatialAnchorAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSpatialAnchorPersistInfoBD</type>* <name>info</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPersistSpatialAnchorCompleteBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrFutureCompletionEXT</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUnpersistSpatialAnchorAsyncBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param>const <type>XrSpatialAnchorUnpersistInfoBD</type>* <name>info</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrUnpersistSpatialAnchorCompleteBD</name></proto>
+            <param><type>XrSenseDataProviderBD</type> <name>provider</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrFutureCompletionEXT</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_spatial_anchor" number="391" depends="XR_BD_spatial_sensing" type="instance" supported="openxr">
+        <require>
+            <enum value="2"                                              name="XR_BD_spatial_anchor_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_anchor&quot;"               name="XR_BD_SPATIAL_ANCHOR_EXTENSION_NAME"/>
+
+            <enum offset="0" dir="-" extends="XrResult"                  name="XR_ERROR_SPATIAL_ANCHOR_NOT_FOUND_BD"        comment="The spatial anchor is not found."/>
+
+            <enum offset="0"         extends="XrStructureType"           name="XR_TYPE_SYSTEM_SPATIAL_ANCHOR_PROPERTIES_BD"/>
+            <enum offset="1"         extends="XrStructureType"           name="XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_BD"/>
+            <enum offset="2"         extends="XrStructureType"           name="XR_TYPE_SPATIAL_ANCHOR_CREATE_COMPLETION_BD"/>
+            <enum offset="3"         extends="XrStructureType"           name="XR_TYPE_SPATIAL_ANCHOR_PERSIST_INFO_BD"/>
+            <enum offset="4"         extends="XrStructureType"           name="XR_TYPE_SPATIAL_ANCHOR_UNPERSIST_INFO_BD"/>
+
+            <enum offset="0"         extends="XrSenseDataProviderTypeBD" name="XR_SENSE_DATA_PROVIDER_TYPE_ANCHOR_BD"       comment="Create arbitrary spatial anchors."/>
+
+            <type name="XrPersistenceLocationBD"/>
+            <type name="XrSystemSpatialAnchorPropertiesBD"/>
+            <type name="XrSpatialAnchorCreateInfoBD"/>
+            <type name="XrSpatialAnchorCreateCompletionBD"/>
+            <type name="XrSpatialAnchorPersistInfoBD"/>
+            <type name="XrSpatialAnchorUnpersistInfoBD"/>
+
+            <command name="xrCreateSpatialAnchorAsyncBD"/>
+            <command name="xrCreateSpatialAnchorCompleteBD"/>
+            <command name="xrPersistSpatialAnchorAsyncBD"/>
+            <command name="xrPersistSpatialAnchorCompleteBD"/>
+            <command name="xrUnpersistSpatialAnchorAsyncBD"/>
+            <command name="xrUnpersistSpatialAnchorCompleteBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

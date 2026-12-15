@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrPassthroughFlagBitsFB"             category="bitmask">typedef <type>XrFlags64</type> <name>XrPassthroughFlagsFB</name>;</type>
+        <type bitvalues="XrPassthroughStateChangedFlagBitsFB" category="bitmask">typedef <type>XrFlags64</type> <name>XrPassthroughStateChangedFlagsFB</name>;</type>
+        <type bitvalues="XrPassthroughCapabilityFlagBitsFB"   category="bitmask">typedef <type>XrFlags64</type> <name>XrPassthroughCapabilityFlagsFB</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPassthroughFB</name>)</type>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPassthroughLayerFB</name>)</type>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrGeometryInstanceFB</name>)</type>
+
+        <type name="XrPassthroughFlagBitsFB" category="enum"/>
+        <type name="XrPassthroughLayerPurposeFB" category="enum"/>
+        <type name="XrPassthroughStateChangedFlagBitsFB" category="enum"/>
+        <type name="XrPassthroughCapabilityFlagBitsFB" category="enum"/>
+
+        <type category="struct" name="XrSystemPassthroughPropertiesFB" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_PASSTHROUGH_PROPERTIES_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrBool32</type>    <name>supportsPassthrough</name></member>
+        </type>
+        <type category="struct" name="XrSystemPassthroughProperties2FB" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_PASSTHROUGH_PROPERTIES2_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                    <name>next</name></member>
+            <member optional="true"><type>XrPassthroughCapabilityFlagsFB</type> <name>capabilities</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughCreateInfoFB">
+            <member values="XR_TYPE_PASSTHROUGH_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                          <name>next</name></member>
+            <member optional="true"><type>XrPassthroughFlagsFB</type> <name>flags</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughLayerCreateInfoFB">
+            <member values="XR_TYPE_PASSTHROUGH_LAYER_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                          <name>next</name></member>
+            <member><type>XrPassthroughFB</type>                      <name>passthrough</name></member>
+            <member optional="true"><type>XrPassthroughFlagsFB</type> <name>flags</name></member>
+            <member><type>XrPassthroughLayerPurposeFB</type>          <name>purpose</name></member>
+        </type>
+        <type category="struct" name="XrCompositionLayerPassthroughFB" parentstruct="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*             <name>next</name></member>
+            <member><type>XrCompositionLayerFlags</type> <name>flags</name></member>
+            <member optional="true"><type>XrSpace</type> <name>space</name></member>
+            <member><type>XrPassthroughLayerFB</type>    <name>layerHandle</name></member>
+        </type>
+        <type category="struct" name="XrGeometryInstanceCreateInfoFB">
+            <member values="XR_TYPE_GEOMETRY_INSTANCE_CREATE_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*          <name>next</name></member>
+            <member><type>XrPassthroughLayerFB</type> <name>layer</name></member>
+            <member><type>XrTriangleMeshFB</type>     <name>mesh</name></member>
+            <member><type>XrSpace</type>              <name>baseSpace</name></member>
+            <member><type>XrPosef</type>              <name>pose</name></member>
+            <member><type>XrVector3f</type>           <name>scale</name></member>
+        </type>
+        <type category="struct" name="XrGeometryInstanceTransformFB">
+            <member values="XR_TYPE_GEOMETRY_INSTANCE_TRANSFORM_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrPosef</type>     <name>pose</name></member>
+            <member><type>XrVector3f</type>  <name>scale</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughStyleFB">
+            <member values="XR_TYPE_PASSTHROUGH_STYLE_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>textureOpacityFactor</name></member>
+            <member><type>XrColor4f</type>   <name>edgeColor</name></member>
+        </type>
+        <type category="struct" name="XrPassthroughColorMapMonoToRgbaFB" structextends="XrPassthroughStyleFB">
+            <member values="XR_TYPE_PASSTHROUGH_COLOR_MAP_MONO_TO_RGBA_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrColor4f</type>   <name>textureColorMap</name>[<enum>XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB</enum>]</member>
+        </type>
+        <type category="struct" name="XrPassthroughColorMapMonoToMonoFB" structextends="XrPassthroughStyleFB">
+            <member values="XR_TYPE_PASSTHROUGH_COLOR_MAP_MONO_TO_MONO_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>uint8_t</type>     <name>textureColorMap</name>[<enum>XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB</enum>]</member>
+        </type>
+        <type category="struct" name="XrPassthroughBrightnessContrastSaturationFB" structextends="XrPassthroughStyleFB">
+            <member values="XR_TYPE_PASSTHROUGH_BRIGHTNESS_CONTRAST_SATURATION_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>brightness</name></member>
+            <member><type>float</type>       <name>contrast</name></member>
+            <member><type>float</type>       <name>saturation</name></member>
+        </type>
+        <type category="struct" name="XrEventDataPassthroughStateChangedFB" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PASSTHROUGH_STATE_CHANGED_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                      <name>next</name></member>
+            <member><type>XrPassthroughStateChangedFlagsFB</type> <name>flags</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPassthroughLayerPurposeFB" type="enum">
+        <enum value="0"   name="XR_PASSTHROUGH_LAYER_PURPOSE_RECONSTRUCTION_FB" comment="Reconstruction passthrough (full screen environment)"/>
+        <enum value="1"   name="XR_PASSTHROUGH_LAYER_PURPOSE_PROJECTED_FB"      comment="Projected passthrough (using a custom surface)"/>
+    </enums>
+
+    <enums name="XrPassthroughFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_PASSTHROUGH_IS_RUNNING_AT_CREATION_BIT_FB" comment="The object (passthrough, layer) is running at creation."/>
+        <enum bitpos="1" name="XR_PASSTHROUGH_LAYER_DEPTH_BIT_FB"            comment="The passthrough system sends depth information to the compositor. Only applicable to layer objects."/>
+    </enums>
+
+    <enums name="XrPassthroughStateChangedFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_PASSTHROUGH_STATE_CHANGED_REINIT_REQUIRED_BIT_FB"       comment="Passthrough system requires reinitialization."/>
+        <enum bitpos="1" name="XR_PASSTHROUGH_STATE_CHANGED_NON_RECOVERABLE_ERROR_BIT_FB" comment="Non-recoverable error has occurred. A device reboot or a firmware update may be required."/>
+        <enum bitpos="2" name="XR_PASSTHROUGH_STATE_CHANGED_RECOVERABLE_ERROR_BIT_FB"     comment="A recoverable error has occurred. The runtime will attempt to recover, but some functionality may be temporarily unavailable."/>
+        <enum bitpos="3" name="XR_PASSTHROUGH_STATE_CHANGED_RESTORED_ERROR_BIT_FB"        comment="The runtime has recovered from a previous error and is functioning normally."/>
+    </enums>
+
+    <enums name="XrPassthroughCapabilityFlagBitsFB" type="bitmask">
+        <enum bitpos="0" name="XR_PASSTHROUGH_CAPABILITY_BIT_FB"             comment="The system supports passthrough."/>
+        <enum bitpos="1" name="XR_PASSTHROUGH_CAPABILITY_COLOR_BIT_FB"       comment="The system can show passthrough with realistic colors. ename:XR_PASSTHROUGH_CAPABILITY_BIT_FB must: be set if ename:XR_PASSTHROUGH_CAPABILITY_COLOR_BIT_FB is set."/>
+        <enum bitpos="2" name="XR_PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB" comment="The system supports passthrough layers composited using depth testing. ename:XR_PASSTHROUGH_CAPABILITY_BIT_FB must: be set if ename:XR_PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB is set."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_ALREADY_CREATED_PASSTHROUGH_FB,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_NOT_PERMITTED_PASSTHROUGH_FB,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNKNOWN_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePassthroughFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPassthroughCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrPassthroughFB</type>* <name>outPassthrough</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPassthroughFB</name></proto>
+            <param externsync="true_with_children"><type>XrPassthroughFB</type> <name>passthrough</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughStartFB</name></proto>
+            <param><type>XrPassthroughFB</type> <name>passthrough</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughPauseFB</name></proto>
+            <param><type>XrPassthroughFB</type> <name>passthrough</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_REQUIRED_PASSTHROUGH_FB,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_INSUFFICIENT_RESOURCES_PASSTHROUGH_FB,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNKNOWN_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePassthroughLayerFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPassthroughLayerCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrPassthroughLayerFB</type>* <name>outLayer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPassthroughLayerFB</name></proto>
+            <param externsync="true_with_children"><type>XrPassthroughLayerFB</type> <name>layer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughLayerPauseFB</name></proto>
+            <param><type>XrPassthroughLayerFB</type> <name>layer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughLayerResumeFB</name></proto>
+            <param><type>XrPassthroughLayerFB</type> <name>layer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrPassthroughLayerSetStyleFB</name></proto>
+            <param><type>XrPassthroughLayerFB</type> <name>layer</name></param>
+            <param>const <type>XrPassthroughStyleFB</type>* <name>style</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_INSUFFICIENT_RESOURCES_PASSTHROUGH_FB,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateGeometryInstanceFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrGeometryInstanceCreateInfoFB</type>* <name>createInfo</name></param>
+            <param><type>XrGeometryInstanceFB</type>* <name>outGeometryInstance</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyGeometryInstanceFB</name></proto>
+            <param externsync="true_with_children"><type>XrGeometryInstanceFB</type> <name>instance</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGeometryInstanceSetTransformFB</name></proto>
+            <param><type>XrGeometryInstanceFB</type> <name>instance</name></param>
+            <param>const <type>XrGeometryInstanceTransformFB</type>* <name>transformation</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_passthrough" number="119" type="instance" supported="openxr">
+        <require>
+            <enum value="5"                                     name="XR_FB_passthrough_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_passthrough&quot;"         name="XR_FB_PASSTHROUGH_EXTENSION_NAME"/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_SYSTEM_PASSTHROUGH_PROPERTIES_FB"/>
+            <enum offset="1"          extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_CREATE_INFO_FB"/>
+            <enum offset="2"          extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_LAYER_CREATE_INFO_FB"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_FB"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_GEOMETRY_INSTANCE_CREATE_INFO_FB"/>
+            <enum offset="5"          extends="XrStructureType" name="XR_TYPE_GEOMETRY_INSTANCE_TRANSFORM_FB"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_SYSTEM_PASSTHROUGH_PROPERTIES2_FB"/>
+            <enum offset="20"         extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_STYLE_FB"/>
+            <enum offset="21"         extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_COLOR_MAP_MONO_TO_RGBA_FB"/>
+            <enum offset="22"         extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_COLOR_MAP_MONO_TO_MONO_FB"/>
+            <enum offset="23"         extends="XrStructureType" name="XR_TYPE_PASSTHROUGH_BRIGHTNESS_CONTRAST_SATURATION_FB"/>
+            <enum offset="30"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_PASSTHROUGH_STATE_CHANGED_FB"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB"              comment="The object state is unexpected for the issued command."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_FEATURE_ALREADY_CREATED_PASSTHROUGH_FB"       comment="Trying to create an MR feature when one was already created and only one instance is allowed."/>
+            <enum offset="2"  dir="-" extends="XrResult"        name="XR_ERROR_FEATURE_REQUIRED_PASSTHROUGH_FB"              comment="Requested functionality requires a feature to be created first."/>
+            <enum offset="3"  dir="-" extends="XrResult"        name="XR_ERROR_NOT_PERMITTED_PASSTHROUGH_FB"                 comment="Requested functionality is not permitted - application is not allowed to perform the requested operation."/>
+            <enum offset="4"  dir="-" extends="XrResult"        name="XR_ERROR_INSUFFICIENT_RESOURCES_PASSTHROUGH_FB"        comment="There were insufficient resources available to perform an operation."/>
+            <enum offset="50" dir="-" extends="XrResult"        name="XR_ERROR_UNKNOWN_PASSTHROUGH_FB"                       comment="Unknown Passthrough error (no further details provided)."/>
+
+            <enum value="256"                                   name="XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB"/>
+
+            <enum offset="0"          extends="XrObjectType"    name="XR_OBJECT_TYPE_PASSTHROUGH_FB"                         comment="XrPassthroughFB"/>
+            <enum offset="2"          extends="XrObjectType"    name="XR_OBJECT_TYPE_PASSTHROUGH_LAYER_FB"                   comment="XrPassthroughLayerFB"/>
+            <enum offset="4"          extends="XrObjectType"    name="XR_OBJECT_TYPE_GEOMETRY_INSTANCE_FB"                   comment="XrGeometryInstanceFB"/>
+
+            <type name="XrSystemPassthroughPropertiesFB"/>
+            <type name="XrSystemPassthroughProperties2FB"/>
+            <type name="XrPassthroughCreateInfoFB"/>
+            <type name="XrPassthroughLayerCreateInfoFB"/>
+            <type name="XrCompositionLayerPassthroughFB"/>
+            <type name="XrGeometryInstanceCreateInfoFB"/>
+            <type name="XrGeometryInstanceTransformFB"/>
+            <type name="XrPassthroughStyleFB"/>
+            <type name="XrPassthroughColorMapMonoToRgbaFB"/>
+            <type name="XrPassthroughColorMapMonoToMonoFB"/>
+            <type name="XrPassthroughBrightnessContrastSaturationFB"/>
+            <type name="XrEventDataPassthroughStateChangedFB"/>
+
+            <type name="XrPassthroughFB"/>
+            <type name="XrPassthroughFlagsFB"/>
+            <type name="XrPassthroughFlagBitsFB"/>
+            <type name="XrPassthroughCapabilityFlagsFB"/>
+            <type name="XrPassthroughCapabilityFlagBitsFB"/>
+            <type name="XrGeometryInstanceFB"/>
+            <type name="XrPassthroughLayerFB"/>
+            <type name="XrPassthroughLayerPurposeFB"/>
+            <type name="XrPassthroughStateChangedFlagsFB"/>
+            <type name="XrPassthroughStateChangedFlagBitsFB"/>
+
+            <command name="xrCreatePassthroughFB"/>
+            <command name="xrDestroyPassthroughFB"/>
+            <command name="xrPassthroughStartFB"/>
+            <command name="xrPassthroughPauseFB"/>
+            <command name="xrCreatePassthroughLayerFB"/>
+            <command name="xrDestroyPassthroughLayerFB"/>
+            <command name="xrPassthroughLayerPauseFB"/>
+            <command name="xrPassthroughLayerResumeFB"/>
+            <command name="xrPassthroughLayerSetStyleFB"/>
+            <command name="xrCreateGeometryInstanceFB"/>
+            <command name="xrDestroyGeometryInstanceFB"/>
+            <command name="xrGeometryInstanceSetTransformFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

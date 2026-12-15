@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrSpaceContainerFB">
+            <member values="XR_TYPE_SPACE_CONTAINER_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                         <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                            <name>uuidCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                            <name>uuidCountOutput</name></member>
+            <member optional="true" len="uuidCapacityInput"><type>XrUuidEXT</type>*  <name>uuids</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpaceContainerFB</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrSpace</type> <name>space</name></param>
+            <param><type>XrSpaceContainerFB</type>* <name>spaceContainerOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_FB_spatial_entity_container" number="200" type="instance" depends="XR_VERSION_1_0+XR_FB_spatial_entity" supported="openxr">
+        <require>
+            <enum value="2"                                          name="XR_FB_spatial_entity_container_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_spatial_entity_container&quot;" name="XR_FB_SPATIAL_ENTITY_CONTAINER_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"               name="XR_TYPE_SPACE_CONTAINER_FB"/>
+
+            <type name="XrSpaceContainerFB"/>
+
+            <command name="xrGetSpaceContainerFB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

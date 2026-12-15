@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrEyeTrackerANDROID</name>)</type>
+
+        <type name="XrEyeIndexANDROID" category="enum"/>
+        <type name="XrEyeStateANDROID" category="enum"/>
+        <type name="XrEyeTrackingModeANDROID" category="enum"/>
+
+        <type category="struct" name="XrSystemEyeTrackingPropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_EYE_TRACKING_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsEyeTracking</name></member>
+        </type>
+        <type category="struct" name="XrEyeANDROID">
+            <member><type>XrEyeStateANDROID</type> <name>eyeState</name></member>
+            <member><type>XrPosef</type>           <name>eyePose</name></member>
+        </type>
+        <type category="struct" name="XrEyesANDROID">
+            <member values="XR_TYPE_EYES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrEyeANDROID</type>             <name>eyes</name>[<enum>XR_EYE_MAX_ANDROID</enum>]</member>
+            <member><type>XrEyeTrackingModeANDROID</type> <name>mode</name></member>
+        </type>
+        <type category="struct" name="XrEyesGetInfoANDROID">
+            <member values="XR_TYPE_EYES_GET_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+        </type>
+        <type category="struct" name="XrEyeTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_EYE_TRACKER_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+    </types>
+
+    <enums name="XrEyeIndexANDROID" type="enum">
+        <enum value="0"   name="XR_EYE_INDEX_LEFT_ANDROID"  comment="Left eye."/>
+        <enum value="1"   name="XR_EYE_INDEX_RIGHT_ANDROID" comment="Right eye."/>
+    </enums>
+
+    <enums name="XrEyeStateANDROID" type="enum">
+        <enum value="0"   name="XR_EYE_STATE_INVALID_ANDROID" comment="Indicates that the eye is in an error state or not present."/>
+        <enum value="1"   name="XR_EYE_STATE_GAZING_ANDROID"  comment="Indicates that the eye is currently gazing."/>
+        <enum value="2"   name="XR_EYE_STATE_SHUT_ANDROID"    comment="Indicates that the eye is currently shut due to a wink or a blink."/>
+    </enums>
+
+    <enums name="XrEyeTrackingModeANDROID" type="enum">
+        <enum value="0"   name="XR_EYE_TRACKING_MODE_NOT_TRACKING_ANDROID" comment="Indicates that eye tracking is not currently active."/>
+        <enum value="1"   name="XR_EYE_TRACKING_MODE_RIGHT_ANDROID"        comment="Indicates that only the right eye is tracking."/>
+        <enum value="2"   name="XR_EYE_TRACKING_MODE_LEFT_ANDROID"         comment="Indicates that only the left eye is tracking."/>
+        <enum value="3"   name="XR_EYE_TRACKING_MODE_BOTH_ANDROID"         comment="Indicates that both the left and right eyes are tracking."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateEyeTrackerANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrEyeTrackerCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrEyeTrackerANDROID</type>* <name>eyeTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyEyeTrackerANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrEyeTrackerANDROID</type> <name>eyeTracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetCoarseTrackingEyesInfoANDROID</name></proto>
+            <param><type>XrEyeTrackerANDROID</type> <name>eyeTracker</name></param>
+            <param>const <type>XrEyesGetInfoANDROID</type>* <name>getInfo</name></param>
+            <param><type>XrEyesANDROID</type>* <name>eyesOutput</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetFineTrackingEyesInfoANDROID</name></proto>
+            <param><type>XrEyeTrackerANDROID</type> <name>eyeTracker</name></param>
+            <param>const <type>XrEyesGetInfoANDROID</type>* <name>getInfo</name></param>
+            <param><type>XrEyesANDROID</type>* <name>eyesOutput</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_eye_tracking" number="457" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                   name="XR_ANDROID_eye_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_eye_tracking&quot;" name="XR_ANDROID_EYE_TRACKING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"        name="XR_TYPE_EYES_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"        name="XR_TYPE_EYE_TRACKER_CREATE_INFO_ANDROID"/>
+            <enum offset="2" extends="XrStructureType"        name="XR_TYPE_EYES_GET_INFO_ANDROID"/>
+            <enum offset="4" extends="XrStructureType"        name="XR_TYPE_SYSTEM_EYE_TRACKING_PROPERTIES_ANDROID"/>
+
+            <enum offset="0" extends="XrObjectType"           name="XR_OBJECT_TYPE_EYE_TRACKER_ANDROID"             comment="XrEyeTrackerANDROID"/>
+
+            <enum value="2"                                   name="XR_EYE_MAX_ANDROID"/>
+
+            <type name="XrSystemEyeTrackingPropertiesANDROID"/>
+            <type name="XrEyeTrackerANDROID"/>
+            <type name="XrEyeIndexANDROID"/>
+            <type name="XrEyeStateANDROID"/>
+            <type name="XrEyeTrackingModeANDROID"/>
+            <type name="XrEyeANDROID"/>
+            <type name="XrEyesANDROID"/>
+            <type name="XrEyesGetInfoANDROID"/>
+            <type name="XrEyeTrackerCreateInfoANDROID"/>
+
+            <command name="xrCreateEyeTrackerANDROID"/>
+            <command name="xrDestroyEyeTrackerANDROID"/>
+            <command name="xrGetFineTrackingEyesInfoANDROID"/>
+            <command name="xrGetCoarseTrackingEyesInfoANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

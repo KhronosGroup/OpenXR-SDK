@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrGoogleCloudAuthErrorANDROID" category="enum"/>
+        <type category="struct" name="XrGoogleCloudAuthInfoBaseHeaderANDROID">
+            <member><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*     <name>next</name></member>
+        </type>
+        <type category="struct" name="XrGoogleCloudAuthInfoApiKeyANDROID" parentstruct="XrGoogleCloudAuthInfoBaseHeaderANDROID">
+            <member values="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_API_KEY_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member len="null-terminated">const <type>char</type>* <name>apiKey</name></member>
+        </type>
+        <type category="struct" name="XrGoogleCloudAuthInfoTokenANDROID" parentstruct="XrGoogleCloudAuthInfoBaseHeaderANDROID">
+            <member values="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_TOKEN_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member len="null-terminated">const <type>char</type>* <name>authToken</name></member>
+        </type>
+        <type category="struct" name="XrGoogleCloudAuthInfoKeylessANDROID" parentstruct="XrGoogleCloudAuthInfoBaseHeaderANDROID">
+            <member values="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_KEYLESS_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrGoogleCloudAuthErrorResultANDROID" structextends="XrGoogleCloudAuthInfoBaseHeaderANDROID">
+            <member values="XR_TYPE_GOOGLE_CLOUD_AUTH_ERROR_RESULT_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                         <name>next</name></member>
+            <member><type>XrGoogleCloudAuthErrorANDROID</type> <name>error</name></member>
+        </type>
+    </types>
+
+    <enums name="XrGoogleCloudAuthErrorANDROID" type="enum">
+        <enum value="0"    name="XR_GOOGLE_CLOUD_AUTH_ERROR_NONE_ANDROID"           comment="No error occurred when invoking a Google Cloud API."/>
+        <enum value="-1"   name="XR_GOOGLE_CLOUD_AUTH_ERROR_QUOTA_EXCEEDED_ANDROID" comment="Quota exceeded when invoking a Google Cloud API."/>
+        <enum value="-2"   name="XR_GOOGLE_CLOUD_AUTH_ERROR_UNREACHABLE_ANDROID"    comment="Failed to reach a Google Cloud API, possibly due to network connectivity issues or server availability."/>
+        <enum value="-3"   name="XR_GOOGLE_CLOUD_AUTH_ERROR_ANDROID"                comment="An auth error occurred when invoking a Google Cloud API."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_KEYLESS_AUTH_NOT_SETUP_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetGoogleCloudAuthAsyncANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrGoogleCloudAuthInfoBaseHeaderANDROID</type>* <name>authInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetGoogleCloudAuthCompleteANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrFutureCompletionEXT</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_google_cloud_auth" number="788" type="instance" supported="openxr" depends="XR_EXT_future">
+        <require>
+            <enum value="1"                                        name="XR_ANDROID_google_cloud_auth_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_google_cloud_auth&quot;" name="XR_ANDROID_GOOGLE_CLOUD_AUTH_EXTENSION_NAME"/>
+
+            <enum offset="0" dir="-" extends="XrResult"            name="XR_ERROR_KEYLESS_AUTH_NOT_SETUP_ANDROID"     comment="Keyless auth is not setup properly."/>
+            <enum offset="1" dir="-" extends="XrResult"            name="XR_ERROR_KEYLESS_AUTH_FAILED_ANDROID"        comment="Keyless auth failed. The application can: try again later. The application or developer may: also check certain preconditions for success (e.g. on Android, the device must: have an up-to-date installation of Google Play Services and these services must: be functioning properly)."/>
+
+            <type name="XrGoogleCloudAuthInfoBaseHeaderANDROID"/>
+            <type name="XrGoogleCloudAuthInfoApiKeyANDROID"/>
+            <type name="XrGoogleCloudAuthInfoTokenANDROID"/>
+            <type name="XrGoogleCloudAuthInfoKeylessANDROID"/>
+            <type name="XrGoogleCloudAuthErrorANDROID"/>
+            <type name="XrGoogleCloudAuthErrorResultANDROID"/>
+
+            <enum offset="0" extends="XrStructureType" name="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_API_KEY_ANDROID"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_TOKEN_ANDROID"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_GOOGLE_CLOUD_AUTH_INFO_KEYLESS_ANDROID"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_GOOGLE_CLOUD_AUTH_ERROR_RESULT_ANDROID"/>
+
+            <command name="xrSetGoogleCloudAuthAsyncANDROID"/>
+            <command name="xrSetGoogleCloudAuthCompleteANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrWorldMeshDetectorFlagBitsML" category="bitmask">typedef <type>XrFlags64</type> <name>XrWorldMeshDetectorFlagsML</name>;</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrWorldMeshDetectorML</name>)</type>
+
+        <type name="XrWorldMeshBlockStatusML" category="enum"/>
+        <type name="XrWorldMeshDetectorFlagBitsML" category="enum"/>
+        <type name="XrWorldMeshDetectorLodML" category="enum"/>
+        <type name="XrWorldMeshBlockResultML" category="enum"/>
+
+        <type category="struct" name="XrWorldMeshDetectorCreateInfoML">
+            <member values="XR_TYPE_WORLD_MESH_DETECTOR_CREATE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshStateRequestInfoML">
+            <member values="XR_TYPE_WORLD_MESH_STATE_REQUEST_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*    <name>next</name></member>
+            <member><type>XrSpace</type>        <name>baseSpace</name></member>
+            <member><type>XrTime</type>         <name>time</name></member>
+            <member><type>XrPosef</type>        <name>boundingBoxCenter</name></member>
+            <member><type>XrExtent3DfEXT</type> <name>boundingBoxExtents</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBlockStateML">
+            <member values="XR_TYPE_WORLD_MESH_BLOCK_STATE_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrUuidEXT</type>                <name>uuid</name></member>
+            <member><type>XrPosef</type>                  <name>meshBoundingBoxCenter</name></member>
+            <member><type>XrExtent3DfEXT</type>           <name>meshBoundingBoxExtents</name></member>
+            <member><type>XrTime</type>                   <name>lastUpdateTime</name></member>
+            <member><type>XrWorldMeshBlockStatusML</type> <name>status</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshStateRequestCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_WORLD_MESH_STATE_REQUEST_COMPLETION_ML"><type>XrStructureType</type>    <name>type</name></member>
+            <member><type>void</type>*                                                                      <name>next</name></member>
+            <member><type>XrResult</type>                                                                   <name>futureResult</name></member>
+            <member optional="true"><type>XrTime</type>                                                     <name>timestamp</name></member>
+            <member optional="true"><type>uint32_t</type>                                                   <name>meshBlockStateCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                   <name>meshBlockStateCountOutput</name></member>
+            <member optional="true" len="meshBlockStateCapacityInput"><type>XrWorldMeshBlockStateML</type>* <name>meshBlockStates</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBufferRecommendedSizeInfoML">
+            <member values="XR_TYPE_WORLD_MESH_BUFFER_RECOMMENDED_SIZE_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>uint32_t</type>    <name>maxBlockCount</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBufferSizeML">
+            <member values="XR_TYPE_WORLD_MESH_BUFFER_SIZE_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>uint32_t</type> <name>size</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBufferML">
+            <member values="XR_TYPE_WORLD_MESH_BUFFER_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                  <name>next</name></member>
+            <member><type>uint32_t</type>               <name>bufferSize</name></member>
+            <member len="bufferSize"><type>void</type>* <name>buffer</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBlockRequestML">
+            <member values="XR_TYPE_WORLD_MESH_BLOCK_REQUEST_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrUuidEXT</type>                <name>uuid</name></member>
+            <member><type>XrWorldMeshDetectorLodML</type> <name>lod</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshGetInfoML">
+            <member values="XR_TYPE_WORLD_MESH_GET_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                 <name>next</name></member>
+            <member optional="true"><type>XrWorldMeshDetectorFlagsML</type>  <name>flags</name></member>
+            <member><type>float</type>                                       <name>fillHoleLength</name></member>
+            <member><type>float</type>                                       <name>disconnectedComponentArea</name></member>
+            <member><type>uint32_t</type>                                    <name>blockCount</name></member>
+            <member len="blockCount"><type>XrWorldMeshBlockRequestML</type>* <name>blocks</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshBlockML">
+            <member values="XR_TYPE_WORLD_MESH_BLOCK_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                         <name>next</name></member>
+            <member><type>XrUuidEXT</type>                     <name>uuid</name></member>
+            <member><type>XrWorldMeshBlockResultML</type>      <name>blockResult</name></member>
+            <member><type>XrWorldMeshDetectorLodML</type>      <name>lod</name></member>
+            <member><type>XrWorldMeshDetectorFlagsML</type>    <name>flags</name></member>
+            <member><type>uint32_t</type>                      <name>indexCount</name></member>
+            <member len="indexCount"><type>uint16_t</type>*    <name>indexBuffer</name></member>
+            <member><type>uint32_t</type>                      <name>vertexCount</name></member>
+            <member len="vertexCount"><type>XrVector3f</type>* <name>vertexBuffer</name></member>
+            <member><type>uint32_t</type>                      <name>normalCount</name></member>
+            <member len="normalCount"><type>XrVector3f</type>* <name>normalBuffer</name></member>
+            <member><type>uint32_t</type>                      <name>confidenceCount</name></member>
+            <member len="confidenceCount"><type>float</type>*  <name>confidenceBuffer</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshRequestCompletionInfoML">
+            <member values="XR_TYPE_WORLD_MESH_REQUEST_COMPLETION_INFO_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>meshSpace</name></member>
+            <member><type>XrTime</type>      <name>meshSpaceLocateTime</name></member>
+        </type>
+
+        <type category="struct" name="XrWorldMeshRequestCompletionML" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_WORLD_MESH_REQUEST_COMPLETION_ML"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                                <name>next</name></member>
+            <member><type>XrResult</type>                             <name>futureResult</name></member>
+            <member><type>uint32_t</type>                             <name>blockCount</name></member>
+            <member len="blockCount"><type>XrWorldMeshBlockML</type>* <name>blocks</name></member>
+        </type>
+    </types>
+
+    <enums name="XrWorldMeshDetectorFlagBitsML" type="bitmask">
+        <enum bitpos="0" name="XR_WORLD_MESH_DETECTOR_POINT_CLOUD_BIT_ML"        comment="If set, will return a point cloud instead of a triangle mesh."/>
+        <enum bitpos="1" name="XR_WORLD_MESH_DETECTOR_COMPUTE_NORMALS_BIT_ML"    comment="If set, the system will compute the normals for the triangle vertices."/>
+        <enum bitpos="2" name="XR_WORLD_MESH_DETECTOR_COMPUTE_CONFIDENCE_BIT_ML" comment="If set, the system will compute the confidence values."/>
+        <enum bitpos="3" name="XR_WORLD_MESH_DETECTOR_PLANARIZE_BIT_ML"          comment="If set, the system will planarize the returned mesh (planar regions will be smoothed out)."/>
+        <enum bitpos="4" name="XR_WORLD_MESH_DETECTOR_REMOVE_MESH_SKIRT_BIT_ML"  comment="If set, the mesh skirt (overlapping area between two mesh blocks) will be removed."/>
+        <enum bitpos="5" name="XR_WORLD_MESH_DETECTOR_INDEX_ORDER_CW_BIT_ML"     comment="If set, winding order of indices will be be changed from counter clockwise to clockwise."/>
+    </enums>
+
+    <enums name="XrWorldMeshDetectorLodML" type="enum">
+        <enum value="0"   name="XR_WORLD_MESH_DETECTOR_LOD_MINIMUM_ML" comment="Minimum Level of Detail (LOD) for the mesh."/>
+        <enum value="1"   name="XR_WORLD_MESH_DETECTOR_LOD_MEDIUM_ML"  comment="Medium Level of Detail (LOD) for the mesh."/>
+        <enum value="2"   name="XR_WORLD_MESH_DETECTOR_LOD_MAXIMUM_ML" comment="Maximum Level of Detail (LOD) for the mesh."/>
+    </enums>
+
+    <enums name="XrWorldMeshBlockStatusML" type="enum">
+        <enum value="0"   name="XR_WORLD_MESH_BLOCK_STATUS_NEW_ML"       comment="The mesh block has been created."/>
+        <enum value="1"   name="XR_WORLD_MESH_BLOCK_STATUS_UPDATED_ML"   comment="The mesh block has been updated."/>
+        <enum value="2"   name="XR_WORLD_MESH_BLOCK_STATUS_DELETED_ML"   comment="The mesh block has been deleted."/>
+        <enum value="3"   name="XR_WORLD_MESH_BLOCK_STATUS_UNCHANGED_ML" comment="The mesh block is unchanged."/>
+    </enums>
+
+    <enums name="XrWorldMeshBlockResultML" type="enum">
+        <enum value="0"   name="XR_WORLD_MESH_BLOCK_RESULT_SUCCESS_ML"        comment="Mesh request has succeeded."/>
+        <enum value="1"   name="XR_WORLD_MESH_BLOCK_RESULT_FAILED_ML"         comment="Mesh request has failed."/>
+        <enum value="2"   name="XR_WORLD_MESH_BLOCK_RESULT_PENDING_ML"        comment="Mesh request is pending."/>
+        <enum value="3"   name="XR_WORLD_MESH_BLOCK_RESULT_PARTIAL_UPDATE_ML" comment="There are partial updates on the mesh request."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE,XR_ERROR_WORLD_MESH_DETECTOR_PERMISSION_DENIED_ML">
+            <proto><type>XrResult</type> <name>xrCreateWorldMeshDetectorML</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrWorldMeshDetectorCreateInfoML</type>* <name>createInfo</name></param>
+            <param><type>XrWorldMeshDetectorML</type>* <name>detector</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyWorldMeshDetectorML</name></proto>
+            <param externsync="true_with_children"><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE,XR_ERROR_WORLD_MESH_DETECTOR_SPACE_NOT_LOCATABLE_ML">
+            <proto><type>XrResult</type> <name>xrRequestWorldMeshStateAsyncML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshStateRequestInfoML</type>* <name>stateRequest</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestWorldMeshStateCompleteML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrWorldMeshStateRequestCompletionML</type>* <name>completion</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetWorldMeshBufferRecommendSizeML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshBufferRecommendedSizeInfoML</type>* <name>sizeInfo</name></param>
+            <param><type>XrWorldMeshBufferSizeML</type>* <name>size</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrAllocateWorldMeshBufferML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshBufferSizeML</type>* <name>size</name></param>
+            <param><type>XrWorldMeshBufferML</type>* <name>buffer</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrFreeWorldMeshBufferML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshBufferML</type>* <name>buffer</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestWorldMeshAsyncML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshGetInfoML</type>* <name>getInfo</name></param>
+            <param><type>XrWorldMeshBufferML</type>* <name>buffer</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE,XR_ERROR_WORLD_MESH_DETECTOR_SPACE_NOT_LOCATABLE_ML">
+            <proto><type>XrResult</type> <name>xrRequestWorldMeshCompleteML</name></proto>
+            <param><type>XrWorldMeshDetectorML</type> <name>detector</name></param>
+            <param>const <type>XrWorldMeshRequestCompletionInfoML</type>* <name>completionInfo</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrWorldMeshRequestCompletionML</type>* <name>completion</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ML_world_mesh_detection" number="475" type="instance" depends="XR_EXT_future" supported="openxr">
+        <require>
+            <enum value="1"                                      name="XR_ML_world_mesh_detection_SPEC_VERSION"/>
+            <enum value="&quot;XR_ML_world_mesh_detection&quot;" name="XR_ML_WORLD_MESH_DETECTION_EXTENSION_NAME"/>
+
+            <enum offset="0"          extends="XrObjectType"     name="XR_OBJECT_TYPE_WORLD_MESH_DETECTOR_ML"               comment="XrWorldMeshDetectorML"/>
+            <enum offset="0"  dir="-" extends="XrResult"         name="XR_ERROR_WORLD_MESH_DETECTOR_PERMISSION_DENIED_ML"   comment="The world mesh detector permission was not granted."/>
+            <enum offset="1"  dir="-" extends="XrResult"         name="XR_ERROR_WORLD_MESH_DETECTOR_SPACE_NOT_LOCATABLE_ML" comment="At the time of the call the runtime was unable to locate the space and cannot fulfill your request."/>
+
+            <enum offset="1"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_DETECTOR_CREATE_INFO_ML"/>
+            <enum offset="2"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_STATE_REQUEST_INFO_ML"/>
+            <enum offset="3"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BLOCK_STATE_ML"/>
+            <enum offset="4"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_STATE_REQUEST_COMPLETION_ML"/>
+
+            <enum offset="5"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BUFFER_RECOMMENDED_SIZE_INFO_ML"/>
+            <enum offset="6"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BUFFER_SIZE_ML"/>
+            <enum offset="7"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BUFFER_ML"/>
+            <enum offset="8"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BLOCK_REQUEST_ML"/>
+            <enum offset="9"          extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_GET_INFO_ML"/>
+            <enum offset="10"         extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_BLOCK_ML"/>
+            <enum offset="11"         extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_REQUEST_COMPLETION_ML"/>
+            <enum offset="12"         extends="XrStructureType"  name="XR_TYPE_WORLD_MESH_REQUEST_COMPLETION_INFO_ML"/>
+
+
+            <type name="XrWorldMeshDetectorML"/>
+
+            <type name="XrWorldMeshDetectorFlagsML"/>
+            <type name="XrWorldMeshDetectorFlagBitsML"/>
+            <type name="XrWorldMeshDetectorLodML"/>
+            <type name="XrWorldMeshBlockStatusML"/>
+            <type name="XrWorldMeshBlockResultML"/>
+
+            <type name="XrWorldMeshDetectorCreateInfoML"/>
+            <type name="XrWorldMeshBlockStateML"/>
+            <type name="XrWorldMeshStateRequestInfoML"/>
+            <type name="XrWorldMeshStateRequestCompletionML"/>
+
+            <type name="XrWorldMeshBufferRecommendedSizeInfoML"/>
+            <type name="XrWorldMeshBufferSizeML"/>
+            <type name="XrWorldMeshBufferML"/>
+            <type name="XrWorldMeshBlockRequestML"/>
+            <type name="XrWorldMeshGetInfoML"/>
+            <type name="XrWorldMeshBlockML"/>
+            <type name="XrWorldMeshRequestCompletionInfoML"/>
+            <type name="XrWorldMeshRequestCompletionML"/>
+
+            <command name="xrCreateWorldMeshDetectorML"/>
+            <command name="xrDestroyWorldMeshDetectorML"/>
+            <command name="xrRequestWorldMeshStateAsyncML"/>
+            <command name="xrRequestWorldMeshStateCompleteML"/>
+            <command name="xrGetWorldMeshBufferRecommendSizeML"/>
+            <command name="xrAllocateWorldMeshBufferML"/>
+            <command name="xrFreeWorldMeshBufferML"/>
+            <command name="xrRequestWorldMeshAsyncML"/>
+            <command name="xrRequestWorldMeshCompleteML"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

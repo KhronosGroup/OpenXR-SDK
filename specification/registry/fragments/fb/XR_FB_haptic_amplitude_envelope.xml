@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="define">
+#define <name>XR_MAX_HAPTIC_AMPLITUDE_ENVELOPE_SAMPLES_FB</name> 4000u</type>
+
+        <type category="struct" name="XrHapticAmplitudeEnvelopeVibrationFB" parentstruct="XrHapticBaseHeader">
+            <member values="XR_TYPE_HAPTIC_AMPLITUDE_ENVELOPE_VIBRATION_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                       <name>next</name></member>
+            <member><type>XrDuration</type>                        <name>duration</name></member>
+            <member><type>uint32_t</type>                          <name>amplitudeCount</name></member>
+            <member len="amplitudeCount">const <type>float</type>* <name>amplitudes</name></member>
+        </type>
+    </types>
+
+    <extensions>
+    <extension name="XR_FB_haptic_amplitude_envelope" number="174" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                           name="XR_FB_haptic_amplitude_envelope_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_haptic_amplitude_envelope&quot;" name="XR_FB_HAPTIC_AMPLITUDE_ENVELOPE_EXTENSION_NAME"/>
+            <type name="XrHapticAmplitudeEnvelopeVibrationFB"/>
+            <type name="XR_MAX_HAPTIC_AMPLITUDE_ENVELOPE_SAMPLES_FB"/>
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_HAPTIC_AMPLITUDE_ENVELOPE_VIBRATION_FB"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

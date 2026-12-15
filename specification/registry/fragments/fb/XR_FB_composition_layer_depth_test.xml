@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrCompareOpFB" category="enum"/>
+
+        <type category="struct" name="XrCompositionLayerDepthTestFB" structextends="XrCompositionLayerBaseHeader">
+            <member values="XR_TYPE_COMPOSITION_LAYER_DEPTH_TEST_FB"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*   <name>next</name></member>
+            <member><type>XrBool32</type>      <name>depthMask</name></member>
+            <member><type>XrCompareOpFB</type> <name>compareOp</name></member>
+        </type>
+    </types>
+
+    <enums name="XrCompareOpFB" type="enum">
+        <enum value="0"   name="XR_COMPARE_OP_NEVER_FB"            comment="Comparison is never true."/>
+        <enum value="1"   name="XR_COMPARE_OP_LESS_FB"             comment="Comparison is true if source less than is destination."/>
+        <enum value="2"   name="XR_COMPARE_OP_EQUAL_FB"            comment="Comparison is true if source is equal to destination."/>
+        <enum value="3"   name="XR_COMPARE_OP_LESS_OR_EQUAL_FB"    comment="Comparison is true if source is less than or equal to destination."/>
+        <enum value="4"   name="XR_COMPARE_OP_GREATER_FB"          comment="Comparison is true if source is greater than destination."/>
+        <enum value="5"   name="XR_COMPARE_OP_NOT_EQUAL_FB"        comment="Comparison is true if source is not equal to destination."/>
+        <enum value="6"   name="XR_COMPARE_OP_GREATER_OR_EQUAL_FB" comment="Comparison is true if source is greater than or equal to destination."/>
+        <enum value="7"   name="XR_COMPARE_OP_ALWAYS_FB"           comment="Comparison is always true."/>
+    </enums>
+
+    <extensions>
+    <extension name="XR_FB_composition_layer_depth_test" number="213" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                              name="XR_FB_composition_layer_depth_test_SPEC_VERSION"/>
+            <enum value="&quot;XR_FB_composition_layer_depth_test&quot;" name="XR_FB_COMPOSITION_LAYER_DEPTH_TEST_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"                   name="XR_TYPE_COMPOSITION_LAYER_DEPTH_TEST_FB"/>
+
+            <type name="XrCompareOpFB"/>
+            <type name="XrCompositionLayerDepthTestFB"/>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

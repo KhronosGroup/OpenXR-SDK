@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_EXT_local_floor" number="427" type="instance" supported="openxr" promotedto="XR_VERSION_1_1">
+        <require>
+            <enum value="1"                              name="XR_EXT_local_floor_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_local_floor&quot;" name="XR_EXT_LOCAL_FLOOR_EXTENSION_NAME"/>
+            <enum extends="XrReferenceSpaceType"         name="XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR_EXT" alias="XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

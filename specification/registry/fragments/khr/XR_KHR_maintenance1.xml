@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="struct" name="XrColor3fKHR" alias="XrColor3f"/>
+
+        <type category="struct" name="XrExtent3DfKHR" alias="XrExtent3Df"/>
+
+        <type category="struct" name="XrSpherefKHR" alias="XrSpheref"/>
+
+        <type category="struct" name="XrBoxfKHR" alias="XrBoxf"/>
+
+        <type category="struct" name="XrFrustumfKHR" alias="XrFrustumf"/>
+    </types>
+
+    <extensions>
+    <extension name="XR_KHR_maintenance1" number="711" type="instance" supported="openxr" promotedto="XR_VERSION_1_1" ratified="openxr">
+        <require>
+            <enum value="1"                               name="XR_KHR_maintenance1_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_maintenance1&quot;" name="XR_KHR_MAINTENANCE1_EXTENSION_NAME"/>
+
+            <!-- new structs -->
+            <type name="XrColor3fKHR"/>
+            <type name="XrExtent3DfKHR"/>
+            <type name="XrSpherefKHR"/>
+            <type name="XrBoxfKHR"/>
+            <type name="XrFrustumfKHR"/>
+
+
+            <!-- error codes -->
+            <enum extends="XrResult" name="XR_ERROR_EXTENSION_DEPENDENCY_NOT_ENABLED_KHR" alias="XR_ERROR_EXTENSION_DEPENDENCY_NOT_ENABLED"/>
+            <enum extends="XrResult" name="XR_ERROR_PERMISSION_INSUFFICIENT_KHR"          alias="XR_ERROR_PERMISSION_INSUFFICIENT"/>
+
+        </require>
+
+        <!-- grip_surface -->
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)">
+            <extend interaction_profile_path="/interaction_profiles/khr/simple_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/google/daydream_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/microsoft/motion_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/go_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/oculus/touch_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/valve/index_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_MSFT_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/microsoft/hand_interaction">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_HUAWEI_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/huawei/controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_HTC_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/htc/hand_interaction">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_HTC_vive_cosmos_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_cosmos_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_HTC_vive_focus3_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_focus3_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_HTCX_vive_tracker_interaction">
+            <extend interaction_profile_path="/interaction_profiles/htc/vive_tracker_htcx">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_EXT_samsung_odyssey_controller">
+            <extend interaction_profile_path="/interaction_profiles/samsung/odyssey_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_EXT_hp_mixed_reality_controller">
+            <extend interaction_profile_path="/interaction_profiles/hp/mixed_reality_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_ML_ml2_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/ml/ml2_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_FB_touch_controller_pro">
+            <extend interaction_profile_path="/interaction_profiles/facebook/touch_controller_pro">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_META_touch_controller_plus">
+            <extend interaction_profile_path="/interaction_profiles/meta/touch_controller_plus">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_BD_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/bytedance/pico_neo3_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/bytedance/pico4_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+            <extend interaction_profile_path="/interaction_profiles/bytedance/pico_g3_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_OPPO_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/oppo/mr_controller_oppo">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_YVR_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/yvr/touch_controller_yvr">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_VARJO_xr4_controller_interaction">
+            <extend interaction_profile_path="/interaction_profiles/varjo/xr-4_controller">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_EXT_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/ext/hand_interaction_ext">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require comment="grip_surface/pose (obsoletes palm_ext/pose)" depends="XR_LOGITECH_mx_ink_stylus_interaction">
+            <extend interaction_profile_path="/interaction_profiles/logitech/mx_ink_stylus_logitech">
+                <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <!-- grip_surface -->
+    </extension>
+    </extensions>
+</fragment>

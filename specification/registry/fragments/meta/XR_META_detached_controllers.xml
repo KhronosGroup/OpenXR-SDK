@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_META_detached_controllers" number="241" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                        name="XR_META_detached_controllers_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_detached_controllers&quot;" name="XR_META_DETACHED_CONTROLLERS_EXTENSION_NAME"/>
+
+            <extend interaction_profile_predicate="true">
+                <condition>
+                    <user_path path="/user/hand/left"/>
+                    <component subpath="/input/grip/pose" type="XR_ACTION_TYPE_POSE_INPUT"/>
+                </condition>
+                <user_path path="/user/detached_controller_meta/left" inherit="/user/hand/left"/>
+            </extend>
+
+            <extend interaction_profile_predicate="true">
+                <condition>
+                    <user_path path="/user/hand/right"/>
+                    <component subpath="/input/grip/pose" type="XR_ACTION_TYPE_POSE_INPUT"/>
+                </condition>
+                <user_path path="/user/detached_controller_meta/right" inherit="/user/hand/right"/>
+            </extend>
+
+        </require>
+    </extension>
+    </extensions>
+</fragment>

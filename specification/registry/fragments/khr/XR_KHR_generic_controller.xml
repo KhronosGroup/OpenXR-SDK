@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/khr/generic_controller" title="Khronos Generic Controller">
+            <user_path path="/user/hand/left"/>
+            <user_path path="/user/hand/right"/>
+            <component subpath="/input/primary/click"       type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component subpath="/input/secondary/click"     type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+
+            <component subpath="/input/thumbstick"          type="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
+            <component subpath="/input/thumbstick/x"        type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/thumbstick/y"        type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/thumbstick/click"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+
+            <component subpath="/input/squeeze/value"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+            <component subpath="/input/trigger/value"       type="XR_ACTION_TYPE_FLOAT_INPUT"/>
+
+            <component subpath="/input/grip/pose"           type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/grip_surface/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/input/aim/pose"            type="XR_ACTION_TYPE_POSE_INPUT"/>
+            <component subpath="/output/haptic"             type="XR_ACTION_TYPE_VIBRATION_OUTPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_KHR_generic_controller" number="712" type="instance" supported="openxr" ratified="openxr">
+        <require>
+            <enum value="1"                                     name="XR_KHR_generic_controller_SPEC_VERSION"/>
+            <enum value="&quot;XR_KHR_generic_controller&quot;" name="XR_KHR_GENERIC_CONTROLLER_EXTENSION_NAME"/>
+            <interaction_profile name="/interaction_profiles/khr/generic_controller"/>
+        </require>
+        <require depends="XR_EXT_dpad_binding">
+            <extend interaction_profile_path="/interaction_profiles/khr/generic_controller">
+                <component subpath="/input/thumbstick/dpad_up"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_down"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_left"    type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+                <component subpath="/input/thumbstick/dpad_right"   type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_palm_pose">
+            <extend interaction_profile_path="/interaction_profiles/khr/generic_controller">
+                <component subpath="/input/palm_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+        <require depends="XR_EXT_hand_interaction">
+            <extend interaction_profile_path="/interaction_profiles/khr/generic_controller">
+                <component subpath="/input/pinch_ext/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+                <component subpath="/input/poke_ext/pose"    type="XR_ACTION_TYPE_POSE_INPUT"/>
+            </extend>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

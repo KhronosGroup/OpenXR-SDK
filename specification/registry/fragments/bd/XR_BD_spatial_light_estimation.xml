@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type bitvalues="XrLightEstimationCreateFlagBitsBD" category="bitmask">typedef <type>XrFlags64</type> <name>XrLightEstimationCreateFlagsBD</name>;</type>
+
+        <type name="XrEnvironmentTextureResolutionBD" category="enum"/>
+        <type name="XrEnvironmentTextureTransferTypeBD" category="enum"/>
+        <type name="XrEnvironmentTexturePixelFormatBD" category="enum"/>
+        <type name="XrSphericalHarmonicsKindBD" category="enum"/>
+        <type name="XrLightEstimationCreateFlagBitsBD" category="enum"/>
+
+        <type category="struct" name="XrSystemLightEstimationPropertiesBD" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_LIGHT_ESTIMATION_PROPERTIES_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsLightEstimation</name></member>
+            <member><type>XrBool32</type> <name>supportsEnvironmentTexture</name></member>
+            <member><type>XrBool32</type> <name>supportsSphericalHarmonics</name></member>
+        </type>
+
+        <type category="struct" name="XrSenseDataProviderCreateInfoLightEstimationBD" structextends="XrSenseDataProviderCreateInfoBD">
+            <member values="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_LIGHT_ESTIMATION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                    <name>next</name></member>
+            <member><type>XrLightEstimationCreateFlagsBD</type> <name>createFlags</name></member>
+        </type>
+
+        <type category="struct" name="XrEnvironmentTextureCreateConfigInfoBD" structextends="XrSenseDataProviderCreateInfoBD">
+            <member values="XR_TYPE_ENVIRONMENT_TEXTURE_CREATE_CONFIG_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                        <name>next</name></member>
+            <member><type>XrEnvironmentTexturePixelFormatBD</type>  <name>pixelFormat</name></member>
+            <member><type>XrEnvironmentTextureResolutionBD</type>   <name>resolution</name></member>
+            <member><type>XrEnvironmentTextureTransferTypeBD</type> <name>transferType</name></member>
+        </type>
+
+        <type category="struct" name="XrLightEstimationDataEnvironmentTextureRawBD" structextends="XrSpatialEntityComponentDataLightEstimationBD">
+            <member values="XR_TYPE_LIGHT_ESTIMATION_DATA_ENVIRONMENT_TEXTURE_RAW_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                          <name>next</name></member>
+            <member><type>XrEnvironmentTexturePixelFormatBD</type>    <name>pixelFormat</name></member>
+            <member><type>uint32_t</type>                             <name>cubemapFaceBufferSize</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>rightCubemapFaceBuffer</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>leftCubemapFaceBuffer</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>topCubemapFaceBuffer</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>bottomCubemapFaceBuffer</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>frontCubemapFaceBuffer</name></member>
+            <member len="cubemapFaceBufferSize"><type>uint8_t</type>* <name>backCubemapFaceBuffer</name></member>
+        </type>
+
+        <type category="struct" name="XrLightEstimationDataSphericalHarmonicsBD" structextends="XrSpatialEntityComponentDataLightEstimationBD">
+            <member values="XR_TYPE_LIGHT_ESTIMATION_DATA_SPHERICAL_HARMONICS_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                           <name>next</name></member>
+            <member><type>XrSphericalHarmonicsKindBD</type>                            <name>kind</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>coefficientCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>coefficientCountOutput</name></member>
+            <member optional="true" len="coefficientCapacityInput"><type>float</type>* <name>coefficients</name></member>
+        </type>
+
+        <type category="struct" name="XrSpatialEntityComponentDataLightEstimationBD" structextends="XrSpatialEntityComponentDataBaseHeaderBD">
+            <member values="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_LIGHT_ESTIMATION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>isValid</name></member>
+        </type>
+    </types>
+
+    <enums name="XrLightEstimationCreateFlagBitsBD" type="bitmask">
+        <enum bitpos="0" name="XR_LIGHT_ESTIMATION_CREATE_SPHERICAL_HARMONICS_BIT_BD" comment="Enables spherical harmonics coefficients for light estimate provider"/>
+        <enum bitpos="1" name="XR_LIGHT_ESTIMATION_CREATE_ENVIRONMENT_TEXTURE_BIT_BD" comment="Enables environment textures for light estimate provider"/>
+    </enums>
+
+    <enums name="XrEnvironmentTextureResolutionBD" type="enum">
+        <enum value="0"   name="XR_ENVIRONMENT_TEXTURE_RESOLUTION_8_8_BD"     comment="Environment Texture resolution of 8x8 pixels for configuring the light estimation provider."/>
+        <enum value="1"   name="XR_ENVIRONMENT_TEXTURE_RESOLUTION_16_16_BD"   comment="Environment Texture resolution of 16x16 pixels for configuring the light estimation provider."/>
+        <enum value="2"   name="XR_ENVIRONMENT_TEXTURE_RESOLUTION_32_32_BD"   comment="Environment Texture resolution of 32x32 pixels for configuring the light estimation provider."/>
+        <enum value="3"   name="XR_ENVIRONMENT_TEXTURE_RESOLUTION_64_64_BD"   comment="Environment Texture resolution of 64x64 pixels for configuring the light estimation provider."/>
+        <enum value="4"   name="XR_ENVIRONMENT_TEXTURE_RESOLUTION_128_128_BD" comment="Environment Texture resolution of 128x128 pixels for configuring the light estimation provider."/>
+    </enums>
+
+    <enums name="XrEnvironmentTextureTransferTypeBD" type="enum">
+        <enum value="0"   name="XR_ENVIRONMENT_TEXTURE_TRANSFER_TYPE_RAW_BD" comment="Environment Texture data transferred as raw memory buffer."/>
+    </enums>
+
+    <enums name="XrEnvironmentTexturePixelFormatBD" type="enum">
+        <enum value="0"   name="XR_ENVIRONMENT_TEXTURE_PIXEL_FORMAT_RGB_16FLOAT_BD"  comment="RGB 16-bit floating-point format for environment texture data storage with linear encoding,  corresponding to GL_RGB16F in OpenGL ES."/>
+        <enum value="1"   name="XR_ENVIRONMENT_TEXTURE_PIXEL_FORMAT_RGBA_16FLOAT_BD" comment="RGBA 16-bit floating-point format for environment texture data storage with linear encoding, corresponding to GL_RGBA16F in OpenGL ES."/>
+    </enums>
+
+    <enums name="XrSphericalHarmonicsKindBD" type="enum">
+        <enum value="0"   name="XR_SPHERICAL_HARMONICS_KIND_TOTAL_BD" comment="The spherical harmonic coefficients represent the environment light radiance function, including the contribution from the main light."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateEnvironmentTextureResolutionsBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>resolutionCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>resolutionCountOutput</name></param>
+            <param optional="true" len="resolutionCapacityInput"><type>XrEnvironmentTextureResolutionBD</type>* <name>resolutions</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateEnvironmentTexturePixelFormatsBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>pixelFormatCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>pixelFormatCountOutput</name></param>
+            <param optional="true" len="pixelFormatCapacityInput"><type>XrEnvironmentTexturePixelFormatBD</type>* <name>pixelFormats</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateEnvironmentTextureTransferTypesBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>transferTypeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>transferTypeCountOutput</name></param>
+            <param optional="true" len="transferTypeCapacityInput"><type>XrEnvironmentTextureTransferTypeBD</type>* <name>transferTypes</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_spatial_light_estimation" number="398" depends="XR_BD_spatial_sensing" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                           name="XR_BD_spatial_light_estimation_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_spatial_light_estimation&quot;"  name="XR_BD_SPATIAL_LIGHT_ESTIMATION_EXTENSION_NAME"/>
+            <enum offset="0" extends="XrStructureType"                name="XR_TYPE_SYSTEM_LIGHT_ESTIMATION_PROPERTIES_BD"/>
+            <enum offset="1" extends="XrStructureType"                name="XR_TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_LIGHT_ESTIMATION_BD"/>
+            <enum offset="2" extends="XrStructureType"                name="XR_TYPE_ENVIRONMENT_TEXTURE_CREATE_CONFIG_INFO_BD"/>
+            <enum offset="3" extends="XrStructureType"                name="XR_TYPE_LIGHT_ESTIMATION_DATA_ENVIRONMENT_TEXTURE_RAW_BD"/>
+            <enum offset="5" extends="XrStructureType"                name="XR_TYPE_LIGHT_ESTIMATION_DATA_SPHERICAL_HARMONICS_BD"/>
+            <enum offset="6" extends="XrStructureType"                name="XR_TYPE_SPATIAL_ENTITY_COMPONENT_DATA_LIGHT_ESTIMATION_BD"/>
+            <enum offset="0" extends="XrSpatialEntityComponentTypeBD" name="XR_SPATIAL_ENTITY_COMPONENT_TYPE_LIGHT_ESTIMATION_BD"        comment="The light estimate data. Corresponds to component data structure slink:XrSpatialEntityComponentDataLightEstimationBD."/>
+            <enum offset="0" extends="XrSenseDataProviderTypeBD"      name="XR_SENSE_DATA_PROVIDER_TYPE_LIGHT_ESTIMATION_BD"             comment="Access spatial light estimate data."/>
+
+            <type name="XrSystemLightEstimationPropertiesBD"/>
+            <type name="XrLightEstimationCreateFlagsBD"/>
+            <type name="XrLightEstimationCreateFlagBitsBD"/>
+            <type name="XrSenseDataProviderCreateInfoLightEstimationBD"/>
+            <type name="XrEnvironmentTextureCreateConfigInfoBD"/>
+            <type name="XrLightEstimationDataEnvironmentTextureRawBD"/>
+            <type name="XrLightEstimationDataSphericalHarmonicsBD"/>
+            <type name="XrSpatialEntityComponentDataLightEstimationBD"/>
+
+            <type name="XrEnvironmentTexturePixelFormatBD"/>
+            <type name="XrEnvironmentTextureResolutionBD"/>
+            <type name="XrEnvironmentTextureTransferTypeBD"/>
+            <type name="XrSphericalHarmonicsKindBD"/>
+
+            <command name="xrEnumerateEnvironmentTextureResolutionsBD"/>
+            <command name="xrEnumerateEnvironmentTexturePixelFormatsBD"/>
+            <command name="xrEnumerateEnvironmentTextureTransferTypesBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

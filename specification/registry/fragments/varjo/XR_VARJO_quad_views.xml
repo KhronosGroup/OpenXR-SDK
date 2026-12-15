@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <extensions>
+    <extension name="XR_VARJO_quad_views" number="38" type="instance" supported="openxr" promotedto="XR_VERSION_1_1">
+        <require>
+            <enum value="2"                               name="XR_VARJO_quad_views_SPEC_VERSION"/>
+            <enum value="&quot;XR_VARJO_quad_views&quot;" name="XR_VARJO_QUAD_VIEWS_EXTENSION_NAME"/>
+            <enum extends="XrViewConfigurationType"       name="XR_VIEW_CONFIGURATION_TYPE_PRIMARY_QUAD_VARJO" alias="XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO_WITH_FOVEATED_INSET"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

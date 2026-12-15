@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrSceneMeshingTrackerANDROID</name>)</type>
+        <type category="handle" parent="XrSceneMeshingTrackerANDROID"><type>XR_DEFINE_HANDLE</type>(<name>XrSceneMeshSnapshotANDROID</name>)</type>
+
+        <type name="XrSceneMeshSemanticLabelSetANDROID" category="enum"/>
+        <type name="XrSceneMeshSemanticLabelANDROID" category="enum"/>
+        <type name="XrSceneMeshTrackingStateANDROID" category="enum"/>
+
+        <type category="struct" name="XrSystemSceneMeshingPropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_SCENE_MESHING_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsSceneMeshing</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshingTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_SCENE_MESHING_TRACKER_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                        <name>next</name></member>
+            <member><type>XrSceneMeshSemanticLabelSetANDROID</type> <name>semanticLabelSet</name></member>
+            <member><type>XrBool32</type>                           <name>enableNormals</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshSnapshotCreateInfoANDROID">
+            <member values="XR_TYPE_SCENE_MESH_SNAPSHOT_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+            <member><type>XrBoxf</type>      <name>boundingBox</name></member>
+        </type>
+        <type category="struct" name="XrSceneMeshSnapshotCreationResultANDROID">
+            <member values="XR_TYPE_SCENE_MESH_SNAPSHOT_CREATION_RESULT_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>XrSceneMeshSnapshotANDROID</type>      <name>snapshot</name></member>
+            <member><type>XrSceneMeshTrackingStateANDROID</type> <name>trackingState</name></member>
+        </type>
+        <type category="struct" name="XrSceneSubmeshStateANDROID">
+            <member values="XR_TYPE_SCENE_SUBMESH_STATE_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*       <name>next</name></member>
+            <member><type>XrUuid</type>      <name>submeshId</name></member>
+            <member><type>XrTime</type>      <name>lastUpdatedTime</name></member>
+            <member><type>XrPosef</type>     <name>submeshPoseInBaseSpace</name></member>
+            <member><type>XrExtent3Df</type> <name>bounds</name></member>
+        </type>
+        <type category="struct" name="XrSceneSubmeshDataANDROID">
+            <member values="XR_TYPE_SCENE_SUBMESH_DATA_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                           <name>next</name></member>
+            <member><type>XrUuid</type>                                                <name>submeshId</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>vertexCountOutput</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector3f</type>* <name>vertexPositions</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>XrVector3f</type>* <name>vertexNormals</name></member>
+            <member optional="true" len="vertexCapacityInput"><type>uint8_t</type>*    <name>vertexSemantics</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                              <name>indexCountOutput</name></member>
+            <member optional="true" len="indexCapacityInput"><type>uint32_t</type>*    <name>indices</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSceneMeshSemanticLabelSetANDROID" type="enum">
+        <enum value="0"   name="XR_SCENE_MESH_SEMANTIC_LABEL_SET_NONE_ANDROID"    comment="This semantic label set represents absence of semantic labels."/>
+        <enum value="1"   name="XR_SCENE_MESH_SEMANTIC_LABEL_SET_DEFAULT_ANDROID" comment="This semantic label set represents elink:XrSceneMeshSemanticLabelANDROID."/>
+    </enums>
+
+    <enums name="XrSceneMeshSemanticLabelANDROID" type="enum">
+        <enum value="0"   name="XR_SCENE_MESH_SEMANTIC_LABEL_OTHER_ANDROID"   comment="This semantic label indicates that the corresponding mesh element represents an unknown object."/>
+        <enum value="1"   name="XR_SCENE_MESH_SEMANTIC_LABEL_FLOOR_ANDROID"   comment="This semantic label indicates that the corresponding mesh element represents a floor."/>
+        <enum value="2"   name="XR_SCENE_MESH_SEMANTIC_LABEL_CEILING_ANDROID" comment="This semantic label indicates that the corresponding mesh element represents a ceiling."/>
+        <enum value="3"   name="XR_SCENE_MESH_SEMANTIC_LABEL_WALL_ANDROID"    comment="This semantic label indicates that the corresponding mesh element represents a wall."/>
+        <enum value="4"   name="XR_SCENE_MESH_SEMANTIC_LABEL_TABLE_ANDROID"   comment="This semantic label indicates that the corresponding mesh element represents a table."/>
+    </enums>
+
+    <enums name="XrSceneMeshTrackingStateANDROID" type="enum">
+        <enum value="0"   name="XR_SCENE_MESH_TRACKING_STATE_INITIALIZING_ANDROID" comment="The tracker is not yet ready to provide mesh data."/>
+        <enum value="1"   name="XR_SCENE_MESH_TRACKING_STATE_TRACKING_ANDROID"     comment="The tracker is actively tracking."/>
+        <enum value="2"   name="XR_SCENE_MESH_TRACKING_STATE_WAITING_ANDROID"      comment="The tracker is waiting for valid measurements to integrate since the last mesh update."/>
+        <enum value="3"   name="XR_SCENE_MESH_TRACKING_STATE_ERROR_ANDROID"        comment="The tracker has not received valid measurements for multiple cycles and is in an error state."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSupportedSemanticLabelSetsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>supportedSemanticLabelSetsInputCapacity</name></param>
+            <param><type>uint32_t</type>* <name>supportedSemanticLabelSetsOutputCount</name></param>
+            <param optional="true" len="supportedSemanticLabelSetsInputCapacity"><type>XrSceneMeshSemanticLabelSetANDROID</type>* <name>supportedSemanticLabelSets</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateSceneMeshingTrackerANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrSceneMeshingTrackerCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrSceneMeshingTrackerANDROID</type>* <name>tracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySceneMeshingTrackerANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrSceneMeshingTrackerANDROID</type> <name>tracker</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID">
+            <proto><type>XrResult</type> <name>xrCreateSceneMeshSnapshotANDROID</name></proto>
+            <param><type>XrSceneMeshingTrackerANDROID</type> <name>tracker</name></param>
+            <param>const <type>XrSceneMeshSnapshotCreateInfoANDROID</type>* <name>createInfo</name></param>
+            <param><type>XrSceneMeshSnapshotCreationResultANDROID</type>* <name>outSnapshotCreationResult</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroySceneMeshSnapshotANDROID</name></proto>
+            <param externsync="true_with_children"><type>XrSceneMeshSnapshotANDROID</type> <name>snapshot</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetAllSubmeshStatesANDROID</name></proto>
+            <param><type>XrSceneMeshSnapshotANDROID</type> <name>snapshot</name></param>
+            <param optional="true"><type>uint32_t</type> <name>submeshStateCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>submeshStateCountOutput</name></param>
+            <param optional="true" len="submeshStateCapacityInput"><type>XrSceneSubmeshStateANDROID</type>* <name>submeshStates</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSubmeshDataANDROID</name></proto>
+            <param><type>XrSceneMeshSnapshotANDROID</type> <name>snapshot</name></param>
+            <param><type>uint32_t</type> <name>submeshDataCount</name></param>
+            <param len="submeshDataCount"><type>XrSceneSubmeshDataANDROID</type>* <name>inoutSubmeshData</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_scene_meshing" number="719" type="instance" supported="openxr" deprecatedby="XR_EXT_spatial_mesh_tracking">
+        <require>
+            <enum value="3"                                    name="XR_ANDROID_scene_meshing_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_scene_meshing&quot;" name="XR_ANDROID_SCENE_MESHING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"         name="XR_TYPE_SYSTEM_SCENE_MESHING_PROPERTIES_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"         name="XR_TYPE_SCENE_MESHING_TRACKER_CREATE_INFO_ANDROID"/>
+            <enum offset="2" extends="XrStructureType"         name="XR_TYPE_SCENE_MESH_SNAPSHOT_CREATE_INFO_ANDROID"/>
+            <enum offset="3" extends="XrStructureType"         name="XR_TYPE_SCENE_MESH_SNAPSHOT_CREATION_RESULT_ANDROID"/>
+            <enum offset="4" extends="XrStructureType"         name="XR_TYPE_SCENE_SUBMESH_STATE_ANDROID"/>
+            <enum offset="5" extends="XrStructureType"         name="XR_TYPE_SCENE_SUBMESH_DATA_ANDROID"/>
+
+            <enum offset="0" extends="XrObjectType"            name="XR_OBJECT_TYPE_SCENE_MESHING_TRACKER_ANDROID"        comment="XrSceneMeshingTrackerANDROID"/>
+            <enum offset="1" extends="XrObjectType"            name="XR_OBJECT_TYPE_SCENE_MESH_SNAPSHOT_ANDROID"          comment="XrSceneMeshSnapshotANDROID"/>
+
+            <type name="XrSceneMeshingTrackerANDROID"/>
+            <type name="XrSceneMeshSnapshotANDROID"/>
+            <type name="XrSystemSceneMeshingPropertiesANDROID"/>
+            <type name="XrSceneMeshingTrackerCreateInfoANDROID"/>
+            <type name="XrSceneMeshSnapshotCreateInfoANDROID"/>
+            <type name="XrSceneMeshSnapshotCreationResultANDROID"/>
+            <type name="XrSceneSubmeshStateANDROID"/>
+            <type name="XrSceneSubmeshDataANDROID"/>
+            <type name="XrSceneMeshSemanticLabelSetANDROID"/>
+            <type name="XrSceneMeshSemanticLabelANDROID"/>
+            <type name="XrSceneMeshTrackingStateANDROID"/>
+
+            <command name="xrEnumerateSupportedSemanticLabelSetsANDROID"/>
+            <command name="xrCreateSceneMeshingTrackerANDROID"/>
+            <command name="xrDestroySceneMeshingTrackerANDROID"/>
+            <command name="xrCreateSceneMeshSnapshotANDROID"/>
+            <command name="xrDestroySceneMeshSnapshotANDROID"/>
+            <command name="xrGetAllSubmeshStatesANDROID"/>
+            <command name="xrGetSubmeshDataANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

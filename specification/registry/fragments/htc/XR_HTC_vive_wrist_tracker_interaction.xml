@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <interaction_profiles>
+        <interaction_profile name="/interaction_profiles/htc/vive_wrist_tracker" title="HTC VIVE Wrist Tracker">
+            <user_path path="/user/wrist_htc/left"/>
+            <user_path path="/user/wrist_htc/right"/>
+            <component user_path="/user/wrist_htc/left"    subpath="/input/menu/click"        type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component user_path="/user/wrist_htc/left"    subpath="/input/x/click"           type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component user_path="/user/wrist_htc/right"   subpath="/input/system/click"      type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component user_path="/user/wrist_htc/right"   subpath="/input/a/click"           type="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
+            <component                                     subpath="/input/entity_htc/pose"   type="XR_ACTION_TYPE_POSE_INPUT"/>
+        </interaction_profile>
+    </interaction_profiles>
+
+    <extensions>
+    <extension name="XR_HTC_vive_wrist_tracker_interaction" number="108" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                                 name="XR_HTC_vive_wrist_tracker_interaction_SPEC_VERSION"/>
+            <enum value="&quot;XR_HTC_vive_wrist_tracker_interaction&quot;" name="XR_HTC_VIVE_WRIST_TRACKER_INTERACTION_EXTENSION_NAME"/>
+            <interaction_profile name="/interaction_profiles/htc/vive_wrist_tracker"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

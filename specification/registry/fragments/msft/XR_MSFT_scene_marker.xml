@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrSceneMarkerTypeMSFT" category="enum"/>
+        <type name="XrSceneMarkerQRCodeSymbolTypeMSFT" category="enum"/>
+        <type category="struct" name="XrSceneMarkerMSFT" returnedonly="true">
+            <member><type>XrSceneMarkerTypeMSFT</type> <name>markerType</name></member>
+            <member><type>XrTime</type>                <name>lastSeenTime</name></member>
+            <member><type>XrOffset2Df</type>           <name>center</name></member>
+            <member><type>XrExtent2Df</type>           <name>size</name></member>
+        </type>
+        <type category="struct" name="XrSceneMarkersMSFT" structextends="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_MARKERS_MSFT"><type>XrStructureType</type>               <name>type</name></member>
+            <member>const <type>void</type>*                                                       <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                          <name>sceneMarkerCapacityInput</name></member>
+            <member optional="true" len="sceneMarkerCapacityInput"><type>XrSceneMarkerMSFT</type>* <name>sceneMarkers</name></member>
+        </type>
+        <type category="struct" name="XrSceneMarkerTypeFilterMSFT" structextends="XrSceneComponentsGetInfoMSFT">
+            <member values="XR_TYPE_SCENE_MARKER_TYPE_FILTER_MSFT"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                    <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                       <name>markerTypeCount</name></member>
+            <member optional="true" len="markerTypeCount"><type>XrSceneMarkerTypeMSFT</type>*   <name>markerTypes</name></member>
+        </type>
+        <type category="struct" name="XrSceneMarkerQRCodeMSFT" returnedonly="true">
+            <member><type>XrSceneMarkerQRCodeSymbolTypeMSFT</type> <name>symbolType</name></member>
+            <member><type>uint8_t</type>                           <name>version</name></member>
+        </type>
+        <type category="struct" name="XrSceneMarkerQRCodesMSFT" structextends="XrSceneComponentsMSFT">
+            <member values="XR_TYPE_SCENE_MARKER_QR_CODES_MSFT"><type>XrStructureType</type>        <name>type</name></member>
+            <member>const <type>void</type>*                                                        <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                           <name>qrCodeCapacityInput</name></member>
+            <member optional="true" len="qrCodeCapacityInput"><type>XrSceneMarkerQRCodeMSFT</type>* <name>qrCodes</name></member>
+        </type>
+    </types>
+
+    <enums name="XrSceneMarkerTypeMSFT" type="enum">
+        <enum value="1"   name="XR_SCENE_MARKER_TYPE_QR_CODE_MSFT"/>
+    </enums>
+
+    <enums name="XrSceneMarkerQRCodeSymbolTypeMSFT" type="enum">
+        <enum value="1"   name="XR_SCENE_MARKER_QR_CODE_SYMBOL_TYPE_QR_CODE_MSFT"/>
+        <enum value="2"   name="XR_SCENE_MARKER_QR_CODE_SYMBOL_TYPE_MICRO_QR_CODE_MSFT"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT,XR_ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSceneMarkerRawDataMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrUuidMSFT</type>* <name>markerId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>bufferCountOutput</name></param>
+            <param optional="true" len="bufferCapacityInput"><type>uint8_t</type>* <name>buffer</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SCENE_MARKER_DATA_NOT_STRING_MSFT,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT,XR_ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSceneMarkerDecodedStringMSFT</name></proto>
+            <param><type>XrSceneMSFT</type> <name>scene</name></param>
+            <param>const <type>XrUuidMSFT</type>* <name>markerId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>bufferCountOutput</name></param>
+            <param optional="true" len="bufferCapacityInput"><type>char</type>* <name>buffer</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_MSFT_scene_marker" number="148" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_MSFT_scene_understanding" obsoletedby="XR_EXT_spatial_marker_tracking">
+        <require>
+            <enum value="1"                                name="XR_MSFT_scene_marker_SPEC_VERSION"/>
+            <enum value="&quot;XR_MSFT_scene_marker&quot;" name="XR_MSFT_SCENE_MARKER_EXTENSION_NAME"/>
+            <type name="XrSceneMarkerTypeMSFT"/>
+            <type name="XrSceneMarkerQRCodeSymbolTypeMSFT"/>
+            <type name="XrSceneMarkerMSFT"/>
+            <type name="XrSceneMarkersMSFT"/>
+            <type name="XrSceneMarkerTypeFilterMSFT"/>
+            <type name="XrSceneMarkerQRCodeMSFT"/>
+            <type name="XrSceneMarkerQRCodesMSFT"/>
+            <enum offset="0" extends="XrSceneComputeFeatureMSFT" name="XR_SCENE_COMPUTE_FEATURE_MARKER_MSFT"/>
+            <enum offset="0" extends="XrSceneComponentTypeMSFT"  name="XR_SCENE_COMPONENT_TYPE_MARKER_MSFT"/>
+            <enum offset="0" extends="XrStructureType"           name="XR_TYPE_SCENE_MARKERS_MSFT"/>
+            <enum offset="1" extends="XrStructureType"           name="XR_TYPE_SCENE_MARKER_TYPE_FILTER_MSFT"/>
+            <enum offset="2" extends="XrStructureType"           name="XR_TYPE_SCENE_MARKER_QR_CODES_MSFT"/>
+            <enum offset="0" extends="XrResult"                  name="XR_SCENE_MARKER_DATA_NOT_STRING_MSFT"  comment="Marker does not encode a string."/>
+            <command name="xrGetSceneMarkerRawDataMSFT"/>
+            <command name="xrGetSceneMarkerDecodedStringMSFT"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>
