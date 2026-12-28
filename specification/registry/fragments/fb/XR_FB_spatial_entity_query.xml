@@ -32,7 +32,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <member>const <type>void</type>*              <name>next</name></member>
             <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
         </type>
-        <type category="struct" name="XrSpaceUuidFilterInfoFB" parentstruct="XrSpaceFilterInfoBaseHeaderFB">
+        <type category="struct" name="XrSpaceUuidFilterInfoFB" parentstruct="XrSpaceFilterInfoBaseHeaderFB" structextends="XrSpaceGroupUuidFilterInfoMETA">
             <member values="XR_TYPE_SPACE_UUID_FILTER_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
             <member>const <type>void</type>*                <name>next</name></member>
             <member><type>uint32_t</type>                   <name>uuidCount</name></member>

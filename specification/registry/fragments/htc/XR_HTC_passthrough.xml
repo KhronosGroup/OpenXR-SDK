@@ -36,11 +36,11 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
         </type>
         <type category="struct" name="XrCompositionLayerPassthroughHTC" parentstruct="XrCompositionLayerBaseHeader">
             <member values="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_HTC"><type>XrStructureType</type> <name>type</name></member>
-            <member>const <type>void</type>*             <name>next</name></member>
-            <member><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
-            <member><type>XrSpace</type>                 <name>space</name></member>
-            <member><type>XrPassthroughHTC</type>        <name>passthrough</name></member>
-            <member><type>XrPassthroughColorHTC</type>   <name>color</name></member>
+            <member>const <type>void</type>*                             <name>next</name></member>
+            <member optional="true"><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
+            <member><type>XrSpace</type>                                 <name>space</name></member>
+            <member><type>XrPassthroughHTC</type>                        <name>passthrough</name></member>
+            <member><type>XrPassthroughColorHTC</type>                   <name>color</name></member>
         </type>
     </types>
 

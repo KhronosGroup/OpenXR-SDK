@@ -197,14 +197,14 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </enums>
 
     <enums name="XrSpatialBufferTypeEXT" type="enum">
-        <enum value="0"   name="XR_SPATIAL_BUFFER_TYPE_UNKNOWN_EXT"/>
-        <enum value="1"   name="XR_SPATIAL_BUFFER_TYPE_STRING_EXT"/>
-        <enum value="2"   name="XR_SPATIAL_BUFFER_TYPE_UINT8_EXT"/>
-        <enum value="3"   name="XR_SPATIAL_BUFFER_TYPE_UINT16_EXT"/>
-        <enum value="4"   name="XR_SPATIAL_BUFFER_TYPE_UINT32_EXT"/>
-        <enum value="5"   name="XR_SPATIAL_BUFFER_TYPE_FLOAT_EXT"/>
-        <enum value="6"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR2F_EXT"/>
-        <enum value="7"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR3F_EXT"/>
+        <enum value="0"   name="XR_SPATIAL_BUFFER_TYPE_UNKNOWN_EXT"  comment="Represents an unknown buffer type."/>
+        <enum value="1"   name="XR_SPATIAL_BUFFER_TYPE_STRING_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferStringEXT to retrieve a string buffer."/>
+        <enum value="2"   name="XR_SPATIAL_BUFFER_TYPE_UINT8_EXT"    comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint8EXT to retrieve a code:uint8_t buffer."/>
+        <enum value="3"   name="XR_SPATIAL_BUFFER_TYPE_UINT16_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint16EXT to retrieve a code:uint16_t buffer."/>
+        <enum value="4"   name="XR_SPATIAL_BUFFER_TYPE_UINT32_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint32EXT to retrieve a code:uint32_t buffer."/>
+        <enum value="5"   name="XR_SPATIAL_BUFFER_TYPE_FLOAT_EXT"    comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferFloatEXT to retrieve a code:float buffer."/>
+        <enum value="6"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR2F_EXT" comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferVector2fEXT to retrieve an slink:XrVector2f buffer."/>
+        <enum value="7"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR3F_EXT" comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferVector3fEXT to retrieve an slink:XrVector3f buffer."/>
     </enums>
 
     <commands>

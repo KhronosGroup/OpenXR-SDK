@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrImageTargetQCOM</name>)</type>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrTrackedImageQCOM</name>)</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrImageTrackerQCOM</name>)</type>
+
+        <type name="XrImageTargetFormatQCOM" category="enum"/>
+        <type name="XrImageTargetTrackingModeQCOM" category="enum"/>
+
+        <type category="struct" name="XrSystemImageTrackingPropertiesQCOM" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_IMAGE_TRACKING_PROPERTIES_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                         <name>next</name></member>
+            <member><type>XrBool32</type>                      <name>supportsImageTracking</name></member>
+            <member><type>XrImageTargetTrackingModeQCOM</type> <name>defaultTrackingMode</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTargetDescriptorQCOM">
+            <member values="XR_TYPE_IMAGE_TARGET_DESCRIPTOR_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>float</type>                           <name>height</name></member>
+            <member><type>XrExtent2Di</type>                     <name>pixelDimensions</name></member>
+            <member><type>XrImageTargetFormatQCOM</type>         <name>format</name></member>
+            <member><type>uint32_t</type>                        <name>bufferSize</name></member>
+            <member len="bufferSize">const <type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTrackerCreateInfoQCOM">
+            <member values="XR_TYPE_IMAGE_TRACKER_CREATE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                         <name>next</name></member>
+            <member><type>uint32_t</type>                                                            <name>imageTargetDescriptorCount</name></member>
+            <member len="imageTargetDescriptorCount">const <type>XrImageTargetDescriptorQCOM</type>* <name>imageTargetDescriptors</name></member>
+            <member><type>uint32_t</type>                                                            <name>maxTrackedImages</name></member>
+            <member len="imageTargetDescriptorCount"><type>XrImageTargetQCOM</type>*                 <name>imageTargets</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTargetTrackingModeInfoQCOM" structextends="XrImageTargetDescriptorQCOM">
+            <member values="XR_TYPE_IMAGE_TARGET_TRACKING_MODE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                   <name>next</name></member>
+            <member><type>XrImageTargetTrackingModeQCOM</type> <name>trackingMode</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImagesLocateInfoQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGES_LOCATE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageLocationQCOM">
+            <member><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>              <name>pose</name></member>
+            <member><type>XrTrackedImageQCOM</type>   <name>trackedImage</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageVelocityQCOM">
+            <member><type>XrSpaceVelocityFlags</type> <name>velocityFlags</name></member>
+            <member><type>XrVector3f</type>           <name>linearVelocity</name></member>
+            <member><type>XrVector3f</type>           <name>angularVelocity</name></member>
+            <member><type>XrTrackedImageQCOM</type>   <name>trackedImage</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageLocationsQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGE_LOCATIONS_QCOM"><type>XrStructureType</type>                       <name>type</name></member>
+            <member><type>void</type>*                                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageLocationCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageLocationCountOutput</name></member>
+            <member optional="true" len="trackedImageLocationCapacityInput"><type>XrTrackedImageLocationQCOM</type>* <name>trackedImageLocations</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageVelocitiesQCOM" structextends="XrTrackedImageLocationsQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGE_VELOCITIES_QCOM"><type>XrStructureType</type>                      <name>type</name></member>
+            <member><type>void</type>*                                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageVelocityCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageVelocityCountOutput</name></member>
+            <member optional="true" len="trackedImageVelocityCapacityInput"><type>XrTrackedImageVelocityQCOM</type>* <name>trackedImageVelocities</name></member>
+        </type>
+    </types>
+
+    <enums name="XrImageTargetTrackingModeQCOM" type="enum">
+        <enum value="0"   name="XR_IMAGE_TARGET_TRACKING_MODE_DYNAMIC_QCOM"  comment="Dynamic mode has the highest accuracy and works on moving and static targets, but also has the highest power consumption."/>
+        <enum value="1"   name="XR_IMAGE_TARGET_TRACKING_MODE_STATIC_QCOM"   comment="Static mode is primarily useful for targets that are known to be static, which generally leads to less power consumption in comparison to ename:XR_IMAGE_TARGET_TRACKING_MODE_DYNAMIC_QCOM."/>
+        <enum value="2"   name="XR_IMAGE_TARGET_TRACKING_MODE_ADAPTIVE_QCOM" comment="Adaptive mode mostly treats the target as static, but re-recognizes it occasionally. This may: decrease the overall power consumption, while still allowing some movement to take place. The interval at which the re-recognition takes place is application defined and is not necessarily constant."/>
+        <enum value="3"   name="XR_IMAGE_TARGET_TRACKING_MODE_DISABLED_QCOM" comment="Indicates that the runtime should: no longer track and look for the target within the reference frame. This mode is primarily useful for reducing power consumption by removing computational effort for targets that are no longer of interest. In case the target is actively tracked it is immediately lost when setting this mode."/>
+    </enums>
+    <enums name="XrImageTargetFormatQCOM" type="enum">
+        <enum value="0"   name="XR_IMAGE_TARGET_FORMAT_PNG_QCOM"  comment="Indicates a PNG image."/>
+        <enum value="1"   name="XR_IMAGE_TARGET_FORMAT_JPEG_QCOM" comment="Indicates a JPEG image"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateImageTargetFormatsQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>imageFormatCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>imageFormatCountOutput</name></param>
+            <param optional="true" len="imageFormatCapacityInput"><type>XrImageTargetFormatQCOM</type>* <name>imageFormats</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateImageTargetTrackingModesQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>trackingModeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>trackingModeCountOutput</name></param>
+            <param optional="true" len="trackingModeCapacityInput"><type>XrImageTargetTrackingModeQCOM</type>* <name>trackingModes</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_IMAGE_TARGET_FORMAT_UNSUPPORTED_QCOM,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateImageTrackerQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrImageTrackerCreateInfoQCOM</type>* <name>createInfo</name></param>
+            <param><type>XrImageTrackerQCOM</type>* <name>imageTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyImageTrackerQCOM</name></proto>
+            <param externsync="true_with_children"><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateTrackedImagesQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param>const <type>XrTrackedImagesLocateInfoQCOM</type>* <name>locateInfo</name></param>
+            <param><type>XrTrackedImageLocationsQCOM</type>* <name>locations</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetImageTargetFromTrackedImageQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrTrackedImageQCOM</type> <name>trackedImage</name></param>
+            <param><type>XrImageTargetQCOM</type>* <name>imageTarget</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_IMAGE_TARGET_TRACKING_MODE_UNSUPPORTED_QCOM,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetImageTargetTrackingModeQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrImageTargetQCOM</type> <name>imageTarget</name></param>
+            <param><type>XrImageTargetTrackingModeQCOM</type> <name>trackingMode</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStopTrackingTrackedImageQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrTrackedImageQCOM</type> <name>trackedImage</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_QCOM_image_tracking" number="304" type="instance" supported="openxr" deprecatedby="XR_EXT_spatial_image_tracking">
+        <require>
+            <enum value="1"                                  name="XR_QCOM_image_tracking_SPEC_VERSION"/>
+            <enum value="&quot;XR_QCOM_image_tracking&quot;" name="XR_QCOM_IMAGE_TRACKING_EXTENSION_NAME"/>
+
+            <command name="xrEnumerateImageTargetFormatsQCOM"/>
+            <command name="xrEnumerateImageTargetTrackingModesQCOM"/>
+            <command name="xrCreateImageTrackerQCOM"/>
+            <command name="xrDestroyImageTrackerQCOM"/>
+            <command name="xrLocateTrackedImagesQCOM"/>
+            <command name="xrGetImageTargetFromTrackedImageQCOM"/>
+            <command name="xrSetImageTargetTrackingModeQCOM"/>
+            <command name="xrStopTrackingTrackedImageQCOM"/>
+
+            <type name="XrImageTargetFormatQCOM"/>
+            <type name="XrImageTargetTrackingModeQCOM"/>
+            <type name="XrImageTrackerQCOM"/>
+            <type name="XrImageTargetQCOM"/>
+            <type name="XrTrackedImageQCOM"/>
+
+            <enum offset="0" extends="XrObjectType" name="XR_OBJECT_TYPE_IMAGE_TRACKER_QCOM" comment="XrImageTrackerQCOM"/>
+
+            <type name="XrSystemImageTrackingPropertiesQCOM"/>
+            <type name="XrImageTargetDescriptorQCOM"/>
+            <type name="XrImageTrackerCreateInfoQCOM"/>
+            <type name="XrImageTargetTrackingModeInfoQCOM"/>
+            <type name="XrTrackedImagesLocateInfoQCOM"/>
+            <type name="XrTrackedImageLocationQCOM"/>
+            <type name="XrTrackedImageVelocityQCOM"/>
+            <type name="XrTrackedImageLocationsQCOM"/>
+            <type name="XrTrackedImageVelocitiesQCOM"/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_SYSTEM_IMAGE_TRACKING_PROPERTIES_QCOM"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_IMAGE_TARGET_DESCRIPTOR_QCOM"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_IMAGE_TRACKER_CREATE_INFO_QCOM"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGES_LOCATE_INFO_QCOM"/>
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGE_LOCATIONS_QCOM"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGE_VELOCITIES_QCOM"/>
+            <enum offset="11"         extends="XrStructureType" name="XR_TYPE_IMAGE_TARGET_TRACKING_MODE_INFO_QCOM"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_IMAGE_TARGET_TRACKING_MODE_UNSUPPORTED_QCOM" comment="Using an unsupported tracking mode for image targets."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_IMAGE_TARGET_FORMAT_UNSUPPORTED_QCOM"        comment="Using an unsupported format for image targets."/>
+        </require>
+        <require depends="XR_QCOM_tracking_optimization_settings">
+            <enum offset="0" extends="XrTrackingOptimizationSettingsDomainQCOM" name="XR_TRACKING_OPTIMIZATION_SETTINGS_DOMAIN_IMAGE_TRACKING_QCOM" comment="Setting applies to QCOM image tracking."/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

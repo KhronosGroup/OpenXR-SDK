@@ -188,7 +188,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param><type>XrMarkerDetectorStateML</type>* <name>state</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetMarkersML</name></proto>
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param optional="true"><type>uint32_t</type> <name>markerCapacityInput</name></param>
@@ -213,7 +213,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <param><type>XrMarkerML</type> <name>marker</name></param>
             <param><type>uint64_t</type>* <name>number</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetMarkerStringML</name></proto>
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param><type>XrMarkerML</type> <name>marker</name></param>

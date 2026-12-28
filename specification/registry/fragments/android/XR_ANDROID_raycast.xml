@@ -42,7 +42,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <param><type>uint32_t</type>* <name>trackableTypeCountOutput</name></param>
             <param optional="true" len="trackableTypeCapacityInput"><type>XrTrackableTypeANDROID</type>* <name>trackableTypes</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_TRACKABLE_TYPE_NOT_SUPPORTED_ANDROID,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_TIME_INVALID,XR_ERROR_TRACKABLE_TYPE_NOT_SUPPORTED_ANDROID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrRaycastANDROID</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param>const <type>XrRaycastInfoANDROID</type>* <name>rayInfo</name></param>

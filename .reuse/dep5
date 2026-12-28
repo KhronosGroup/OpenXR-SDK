@@ -84,6 +84,11 @@ Copyright: Copyright 2020-2022 Apple Inc.
 License: Apache-2.0
 Comment: Unmodified, vendored copy of metal-cpp_macOS13_iOS16.zip
 
+Files: src/external/wil/*
+Copyright: Copyright (c) Microsoft Corporation.
+License: MIT
+Comment: Unmodified, vendored subset of wil commit v1.0.260126.7
+
 Files: external/python/jinja2/*
   external/python/Jinja2-2.11.3.dist-info/*
 Copyright: 2013-2019 by the Jinja team
@@ -132,3 +137,19 @@ Copyright: 2013 Matt Arsenault
  2015-2016 RWTH Aachen University, Federal Republic of Germany
 License: MIT
 Comment: SPDX-License-Identifier missing.
+
+Files: src/conformance/conformance_test/spatial_assets/augmented-images-stone.png
+       src/conformance/conformance_test/spatial_assets/augmented-images-forest.png
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgba-interleaved.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgba-interleaved-pad16.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgba-planar.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgba-planar-pad8.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgb-interleaved.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgb-interleaved-pad12.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgb-planar.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-rgb-planar-pad4.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-yuv420p.raw
+       src/conformance/conformance_test/spatial_assets/augmented-images-stone-nv12.raw
+Copyright: NONE
+License: CC0-1.0
+Comment: AI-generated reference images for XR_EXT_spatial_image_tracking conformance tests.

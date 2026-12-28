@@ -66,10 +66,10 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </types>
 
     <enums name="XrHapticParametricStreamFrameTypeEXT" type="enum">
-        <enum value="0"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_NONE_EXT"/>
-        <enum value="1"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_FIRST_FRAME_EXT"/>
-        <enum value="2"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_INTERMEDIATE_FRAME_EXT"/>
-        <enum value="3"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_LAST_FRAME_EXT"/>
+        <enum value="0"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_NONE_EXT"               comment="The haptic data is not part of a stream."/>
+        <enum value="1"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_FIRST_FRAME_EXT"        comment="The haptic data is the first haptic frame of the stream."/>
+        <enum value="2"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_INTERMEDIATE_FRAME_EXT" comment="The haptic data is a haptic frame in the middle of the stream."/>
+        <enum value="3"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_LAST_FRAME_EXT"         comment="The haptic data is the last haptic frame of the stream."/>
     </enums>
 
     <commands>

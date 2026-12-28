@@ -29,7 +29,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </types>
 
     <commands>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateInteractionRenderModelIdsEXT</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param>const <type>XrInteractionRenderModelIdsEnumerateInfoEXT</type>* <name>getInfo</name></param>
@@ -37,7 +37,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <param><type>uint32_t</type>* <name>renderModelIdCountOutput</name></param>
             <param len="renderModelIdCapacityInput" optional="true"><type>XrRenderModelIdEXT</type>* <name>renderModelIds</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_NOT_INTERACTION_RENDER_MODEL_EXT,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_NOT_INTERACTION_RENDER_MODEL_EXT,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateRenderModelSubactionPathsEXT</name></proto>
             <param><type>XrRenderModelEXT</type> <name>renderModel</name></param>
             <param optional="true">const <type>XrInteractionRenderModelSubactionPathInfoEXT</type>* <name>info</name></param>

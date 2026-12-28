@@ -187,7 +187,10 @@ LoaderXrEnumerateInstanceExtensionProperties(const char *layerName, uint32_t pro
                                                         "xrEnumerateInstanceExtensionProperties", "unknown type in properties");
             }
             if (properties_valid) {
+                // Keep the application's next chain; type was checked above.
+                void *next = properties[prop].next;
                 properties[prop] = extension_properties[prop];
+                properties[prop].next = next;
             }
         }
         if (!properties_valid) {

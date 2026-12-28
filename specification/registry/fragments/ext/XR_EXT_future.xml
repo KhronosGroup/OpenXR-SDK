@@ -44,8 +44,8 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </types>
 
     <enums name="XrFutureStateEXT" type="enum">
-        <enum value="1"   name="XR_FUTURE_STATE_PENDING_EXT"/>
-        <enum value="2"   name="XR_FUTURE_STATE_READY_EXT"/>
+        <enum value="1"   name="XR_FUTURE_STATE_PENDING_EXT" comment="The state of a future that is waiting for the async operation to conclude. This is typically the initial state of a future returned from an async function."/>
+        <enum value="2"   name="XR_FUTURE_STATE_READY_EXT"   comment="The state of a future when the result of the async operation is ready. The application can: retrieve the result by calling the associated completion function."/>
     </enums>
 
     <commands>

@@ -60,8 +60,8 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </types>
 
     <enums name="XrHandEXT" type="enum">
-        <enum value="1"   name="XR_HAND_LEFT_EXT"/>
-        <enum value="2"   name="XR_HAND_RIGHT_EXT"/>
+        <enum value="1"   name="XR_HAND_LEFT_EXT"  comment="Specifies the hand tracker will be tracking the user's left hand."/>
+        <enum value="2"   name="XR_HAND_RIGHT_EXT" comment="Specifies the hand tracker will be tracking the user's right hand."/>
     </enums>
 
     <enums name="XrHandJointEXT" type="enum">
@@ -94,7 +94,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </enums>
 
     <enums name="XrHandJointSetEXT" type="enum">
-        <enum value="0"   name="XR_HAND_JOINT_SET_DEFAULT_EXT"/>
+        <enum value="0"   name="XR_HAND_JOINT_SET_DEFAULT_EXT" comment="Indicates that the created slink:XrHandTrackerEXT tracks the set of hand joints described by elink:XrHandJointEXT enum, i.e. the flink:xrLocateHandJointsEXT function returns an array of joint locations with the count of dlink:XR_HAND_JOINT_COUNT_EXT and can: be indexed using elink:XrHandJointEXT."/>
     </enums>
 
     <commands>

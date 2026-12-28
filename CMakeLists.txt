@@ -18,7 +18,7 @@
 # It should contain only definitions that are applicable to the
 # entire project and includes for the sub-directories.
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.16...3.20)
 project(OPENXR)
 
 find_package(Python3 COMPONENTS Interpreter)
@@ -54,6 +54,24 @@ if(MSVC)
         "Install the .pdb debug symbols, if applicable, when installing binaries"
         ON
     )
+
+    # Warnings are not errors by default, so newer compilers don't break
+    # downstream builds. CI turns them into errors with
+    # -DCMAKE_COMPILE_WARNING_AS_ERROR=ON.
+    add_compile_options(
+        /Zc:wchar_t
+        /Zc:forScope
+        # Enable level 4 warnings
+        /W4
+        # structure was padded due to alignment specifier
+        /wd4324
+        # Unsafe Standard Library functions
+        /wd4996
+    )
+    if(CMAKE_COMPILE_WARNING_AS_ERROR AND CMAKE_VERSION VERSION_LESS 3.24)
+        # CMake only applies CMAKE_COMPILE_WARNING_AS_ERROR itself from 3.24.
+        add_compile_options(/WX)
+    endif()
 endif()
 
 string(TOUPPER "${CMAKE_GENERATOR_PLATFORM}" CMAKE_GENERATOR_PLATFORM_UPPER)

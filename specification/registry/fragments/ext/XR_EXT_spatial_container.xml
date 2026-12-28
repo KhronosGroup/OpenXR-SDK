@@ -128,7 +128,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </enums>
 
     <enums name="XrSpatialContainerVolumeClippingEXT" type="enum">
-        <enum value="0"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_NONE_EXT"   comment="No content is clipped to the bounding volume of the spatial container.  Content can draw outside of the spatial container's bounds."/>
+        <enum value="0"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_NONE_EXT"   comment="No content is clipped to the bounding volume of the spatial container. Content might appear outside of the spatial container's bounds."/>
         <enum value="1"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_STRICT_EXT" comment="Content is strictly clipped to the bounding volume of the spatial container."/>
     </enums>
 
@@ -184,7 +184,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     <extensions>
     <extension name="XR_EXT_spatial_container" number="811" type="instance" supported="openxr" ratified="openxr">
         <require>
-            <enum value="1"                                    name="XR_EXT_spatial_container_SPEC_VERSION"/>
+            <enum value="2"                                    name="XR_EXT_spatial_container_SPEC_VERSION"/>
             <enum value="&quot;XR_EXT_spatial_container&quot;" name="XR_EXT_SPATIAL_CONTAINER_EXTENSION_NAME"/>
 
             <type name="XrSessionCreateInfoSpatialContainersEXT"/>

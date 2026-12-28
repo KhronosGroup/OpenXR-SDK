@@ -139,7 +139,7 @@ maintained in the default branch of the Khronos OpenXR GitHub project.
         updates them automatically by processing a line at a time.
         -->
         <type category="define">// OpenXR current version number.
-#define <name>XR_CURRENT_API_VERSION</name> <type>XR_MAKE_VERSION</type>(1, 1, 65)</type>
+#define <name>XR_CURRENT_API_VERSION</name> <type>XR_MAKE_VERSION</type>(1, 1, 67)</type>
 
         <!--
         Defines for a fixed major.minor version of OpenXR preserving the shared patch version.
@@ -1087,16 +1087,16 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="6"   name="XR_OBJECT_TYPE_ACTION"     comment="XrAction"/>
     </enums>
     <enums name="XrEyeVisibility" type="enum" comment="eye visibility selector">
-        <enum value="0"   name="XR_EYE_VISIBILITY_BOTH"  comment="Display in both eyes."/>
-        <enum value="1"   name="XR_EYE_VISIBILITY_LEFT"  comment="Display in the left eye only."/>
-        <enum value="2"   name="XR_EYE_VISIBILITY_RIGHT" comment="Display in the right eye only."/>
+        <enum value="0"   name="XR_EYE_VISIBILITY_BOTH"  comment="Displays the layer to both eyes."/>
+        <enum value="1"   name="XR_EYE_VISIBILITY_LEFT"  comment="Displays the layer to the viewer's physical left eye."/>
+        <enum value="2"   name="XR_EYE_VISIBILITY_RIGHT" comment="Displays the layer to the viewer's physical right eye."/>
     </enums>
     <enums name="XrActionType" type="enum">
-        <enum value="1"     name="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
-        <enum value="2"     name="XR_ACTION_TYPE_FLOAT_INPUT"/>
-        <enum value="3"     name="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
-        <enum value="4"     name="XR_ACTION_TYPE_POSE_INPUT"/>
-        <enum value="100"   name="XR_ACTION_TYPE_VIBRATION_OUTPUT"/>
+        <enum value="1"     name="XR_ACTION_TYPE_BOOLEAN_INPUT"    comment="The action can be passed to flink:xrGetActionStateBoolean to retrieve a boolean value."/>
+        <enum value="2"     name="XR_ACTION_TYPE_FLOAT_INPUT"      comment="The action can be passed to flink:xrGetActionStateFloat to retrieve a float value."/>
+        <enum value="3"     name="XR_ACTION_TYPE_VECTOR2F_INPUT"   comment="The action can be passed to flink:xrGetActionStateVector2f to retrieve a 2D float vector."/>
+        <enum value="4"     name="XR_ACTION_TYPE_POSE_INPUT"       comment="The action can be passed to flink:xrCreateActionSpace to create a space."/>
+        <enum value="100"   name="XR_ACTION_TYPE_VIBRATION_OUTPUT" comment="The action can be passed to flink:xrApplyHapticFeedback to send a haptic event to the runtime."/>
     </enums>
     <enums name="XrReferenceSpaceType" type="enum">
         <enum value="1"   name="XR_REFERENCE_SPACE_TYPE_VIEW"/>
@@ -4099,12 +4099,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <extension name="XR_FB_face_tracking2" number="288" type="instance" fragment="true"/>
 
-    <extension name="XR_FB_extension_289" number="289" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                               name="XR_FB_extension_289_SPEC_VERSION"/>
-            <enum value="&quot;XR_FB_extension_289&quot;" name="XR_FB_EXTENSION_289_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_META_dynamic_object_tracker" number="289" type="instance" fragment="true"/>
 
     <extension name="XR_FB_extension_290" number="290" type="instance" supported="disabled">
         <require>
@@ -4175,12 +4170,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <extension name="XR_EXT_hand_interaction" number="303" type="instance" fragment="true"/>
 
-    <extension name="XR_QCOM_image_tracking" number="304" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                  name="XR_QCOM_image_tracking_SPEC_VERSION"/>
-            <enum value="&quot;XR_QCOM_image_tracking&quot;" name="XR_QCOM_IMAGE_TRACKING_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_QCOM_image_tracking" number="304" type="instance" fragment="true"/>
 
     <extension name="XR_QCOM_object_tracking" number="305" type="instance" supported="disabled">
         <require>
@@ -5866,12 +5856,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_META_extension_588" number="588" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                 name="XR_META_extension_588_SPEC_VERSION"/>
-            <enum value="&quot;XR_META_extension_588&quot;" name="XR_META_extension_588_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_META_dynamic_object_keyboard" number="588" type="instance" fragment="true"/>
 
     <extension name="XR_META_extension_589" number="589" type="instance" supported="disabled">
         <require>
@@ -6659,12 +6644,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROID_extension_707" number="707" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_707_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_707&quot;" name="XR_ANDROID_EXTENSION_707_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_ANDROID_face_tracking_data_source" number="707" type="instance" fragment="true"/>
 
     <extension name="XR_ANDROID_trackables_marker" number="708" type="instance" fragment="true"/>
 
@@ -6734,12 +6714,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROIDX_extension_722" number="722" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                     name="XR_ANDROIDX_extension_722_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROIDX_extension_722&quot;" name="XR_ANDROIDX_EXTENSION_722_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_ANDROID_light_estimation_cubemap" number="722" type="instance" fragment="true"/>
 
     <extension name="XR_ANDROIDX_extension_723" number="723" type="instance" supported="disabled">
         <require>
@@ -6886,12 +6861,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <extension name="XR_BD_motion_tracker" number="750" type="instance" fragment="true"/>
 
-    <extension name="XR_BD_extension_751" number="751" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                               name="XR_BD_extension_751_SPEC_VERSION"/>
-            <enum value="&quot;XR_BD_extension_751&quot;" name="XR_BD_EXTENSION_751_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_BD_platform_identity_auth" number="751" type="instance" fragment="true"/>
 
     <extension name="XR_BD_extension_752" number="752" type="instance" supported="disabled">
         <require>
@@ -7124,12 +7094,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <extension name="XR_ANDROID_spatial_anchor_space" number="796" type="instance" fragment="true"/>
 
-    <extension name="XR_ANDROID_extension_797" number="797" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_797_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_797&quot;" name="XR_ANDROID_EXTENSION_797_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_ANDROID_global_passthrough_dimming" number="797" type="instance" fragment="true"/>
 
     <extension name="XR_ANDROID_geospatial_anchor" number="798" type="instance" fragment="true"/>
 
@@ -7189,12 +7154,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROID_extension_807" number="807" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_807_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_807&quot;" name="XR_ANDROID_EXTENSION_807_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_ANDROID_viewport_feathering" number="807" type="instance" fragment="true"/>
 
     <extension name="XR_ANDROID_extension_808" number="808" type="instance" supported="disabled">
         <require>
@@ -7448,12 +7408,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_EXT_extension_849" number="849" type="instance" supported="disabled">
-        <require>
-            <enum value="1"                                name="XR_EXT_extension_849_SPEC_VERSION"/>
-            <enum value="&quot;XR_EXT_extension_849&quot;" name="XR_EXT_EXTENSION_849_EXTENSION_NAME"/>
-        </require>
-    </extension>
+    <extension name="XR_NV_extension_849" number="849" type="instance" stubs="true"/>
 
     <extension name="XR_NV_extension_850" number="850" type="instance" stubs="true"/>
 
@@ -8511,6 +8466,86 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <enum value="&quot;XR_ANDROID_extension_1010&quot;" name="XR_ANDROID_EXTENSION_1010_EXTENSION_NAME"/>
         </require>
     </extension>
+
+    <extension name="XR_EXT_extension_1011" number="1011" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1012" number="1012" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1013" number="1013" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1014" number="1014" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1015" number="1015" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1016" number="1016" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1017" number="1017" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1018" number="1018" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1019" number="1019" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1020" number="1020" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1021" number="1021" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1022" number="1022" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1023" number="1023" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1024" number="1024" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1025" number="1025" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1026" number="1026" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1027" number="1027" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1028" number="1028" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1029" number="1029" type="instance" stubs="true"/>
+
+    <extension name="XR_EXT_extension_1030" number="1030" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1031" number="1031" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1032" number="1032" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1033" number="1033" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1034" number="1034" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1035" number="1035" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1036" number="1036" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1037" number="1037" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1038" number="1038" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1039" number="1039" type="instance" stubs="true"/>
+
+    <extension name="XR_NV_extension_1040" number="1040" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1041" number="1041" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1042" number="1042" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1043" number="1043" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1044" number="1044" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1045" number="1045" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1046" number="1046" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1047" number="1047" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1048" number="1048" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1049" number="1049" type="instance" stubs="true"/>
+
+    <extension name="XR_HOLOLIGHT_extension_1050" number="1050" type="instance" stubs="true"/>
 
     </extensions>
 

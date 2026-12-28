@@ -12,10 +12,13 @@
       - fragments/android/XR_ANDROID_device_anchor_persistence.xml
       - fragments/android/XR_ANDROID_eye_tracking.xml
       - fragments/android/XR_ANDROID_face_tracking.xml
+      - fragments/android/XR_ANDROID_face_tracking_data_source.xml
       - fragments/android/XR_ANDROID_geospatial.xml
       - fragments/android/XR_ANDROID_geospatial_anchor.xml
+      - fragments/android/XR_ANDROID_global_passthrough_dimming.xml
       - fragments/android/XR_ANDROID_google_cloud_auth.xml
       - fragments/android/XR_ANDROID_light_estimation.xml
+      - fragments/android/XR_ANDROID_light_estimation_cubemap.xml
       - fragments/android/XR_ANDROID_mouse_interaction.xml
       - fragments/android/XR_ANDROID_passthrough_camera_state.xml
       - fragments/android/XR_ANDROID_performance_metrics.xml
@@ -34,6 +37,7 @@
       - fragments/android/XR_ANDROID_trackables_object.xml
       - fragments/android/XR_ANDROID_trackables_qr_code.xml
       - fragments/android/XR_ANDROID_unbounded_reference_space.xml
+      - fragments/android/XR_ANDROID_viewport_feathering.xml
       - fragments/bd/XR_BD_body_tracking.xml
       - fragments/bd/XR_BD_body_tracking_auxiliary_metrics.xml
       - fragments/bd/XR_BD_camera_image.xml
@@ -44,6 +48,7 @@
       - fragments/bd/XR_BD_facial_simulation.xml
       - fragments/bd/XR_BD_future_progress.xml
       - fragments/bd/XR_BD_motion_tracker.xml
+      - fragments/bd/XR_BD_platform_identity_auth.xml
       - fragments/bd/XR_BD_spatial_anchor.xml
       - fragments/bd/XR_BD_spatial_anchor_sharing.xml
       - fragments/bd/XR_BD_spatial_audio_rendering.xml
@@ -190,6 +195,8 @@
       - fragments/meta/XR_META_boundary_visibility.xml
       - fragments/meta/XR_META_colocation_discovery.xml
       - fragments/meta/XR_META_detached_controllers.xml
+      - fragments/meta/XR_META_dynamic_object_keyboard.xml
+      - fragments/meta/XR_META_dynamic_object_tracker.xml
       - fragments/meta/XR_META_environment_depth.xml
       - fragments/meta/XR_META_environment_raycast.xml
       - fragments/meta/XR_META_face_tracking_visemes.xml
@@ -254,6 +261,7 @@
       - fragments/oculus/XR_OCULUS_external_camera.xml
       - fragments/oppo/XR_OPPO_controller_interaction.xml
       - fragments/qcom/XR_QCOM_hand_tracking_gesture.xml
+      - fragments/qcom/XR_QCOM_image_tracking.xml
       - fragments/qcom/XR_QCOM_tracking_optimization_settings.xml
       - fragments/sony/XR_SONY_hdr_metadata.xml
       - fragments/sony/XR_SONY_swapchain_color_space.xml
@@ -404,7 +412,7 @@ maintained in the default branch of the Khronos OpenXR GitHub project.
         updates them automatically by processing a line at a time.
         -->
         <type category="define">// OpenXR current version number.
-#define <name>XR_CURRENT_API_VERSION</name> <type>XR_MAKE_VERSION</type>(1, 1, 65)</type>
+#define <name>XR_CURRENT_API_VERSION</name> <type>XR_MAKE_VERSION</type>(1, 1, 67)</type>
 
         <!--
         Defines for a fixed major.minor version of OpenXR preserving the shared patch version.
@@ -1355,6 +1363,21 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>XrBool32</type> <name>supportsFaceTracking</name></member>
         </type>
 
+        <!-- XR_ANDROID_face_tracking_data_source -->
+        <type name="XrFaceTrackingDataSourceANDROID" category="enum"/>
+
+        <type category="struct" name="XrFaceTrackingDataSourceInfoANDROID" structextends="XrFaceTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_FACE_TRACKING_DATA_SOURCE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                             <name>next</name></member>
+            <member><type>uint32_t</type>                                                                <name>requestedDataSourceCount</name></member>
+            <member len="requestedDataSourceCount">const <type>XrFaceTrackingDataSourceANDROID</type>*   <name>requestedDataSources</name></member>
+        </type>
+        <type category="struct" name="XrFaceTrackingDataSourceStateANDROID" structextends="XrFaceStateANDROID">
+            <member values="XR_TYPE_FACE_TRACKING_DATA_SOURCE_STATE_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                           <name>next</name></member>
+            <member><type>XrFaceTrackingDataSourceANDROID</type> <name>dataSource</name></member>
+        </type>
+
         <!-- XR_ANDROID_geospatial -->
         <type bitvalues="XrGeospatialPoseFlagBitsANDROID" category="bitmask">typedef <type>XrFlags64</type> <name>XrGeospatialPoseFlagsANDROID</name>;</type>
 
@@ -1452,6 +1475,25 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>XrSpatialEntityIdEXT</type> <name>anchorEntityId</name></member>
         </type>
 
+        <!-- XR_ANDROID_global_passthrough_dimming -->
+        <type category="struct" name="XrSystemGlobalDimmingPropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_GLOBAL_DIMMING_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsGlobalDimming</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataGlobalDimmingLevelChangedANDROID" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_GLOBAL_DIMMING_LEVEL_CHANGED_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSession</type>   <name>session</name></member>
+        </type>
+
+        <type category="struct" name="XrGlobalDimmingFrameEndInfoANDROID" structextends="XrFrameEndInfo">
+            <member values="XR_TYPE_GLOBAL_DIMMING_FRAME_END_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>float</type>       <name>globalDimmingLevel</name></member>
+        </type>
+
         <!-- XR_ANDROID_google_cloud_auth -->
         <type name="XrGoogleCloudAuthErrorANDROID" category="enum"/>
         <type category="struct" name="XrGoogleCloudAuthInfoBaseHeaderANDROID">
@@ -1525,6 +1567,36 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>XrLightEstimateStateANDROID</type>     <name>state</name></member>
             <member><type>XrSphericalHarmonicsKindANDROID</type> <name>kind</name></member>
             <member><type>float</type>                           <name>coefficients</name>[9][3]</member>
+        </type>
+
+        <!-- XR_ANDROID_light_estimation_cubemap -->
+        <type name="XrCubemapLightingColorFormatANDROID" category="enum"/>
+
+        <type category="struct" name="XrSystemCubemapLightEstimationPropertiesANDROID" returnedonly="true" structextends="XrSystemProperties">
+            <member values="XR_TYPE_SYSTEM_CUBEMAP_LIGHT_ESTIMATION_PROPERTIES_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsCubemapLightEstimation</name></member>
+        </type>
+        <type category="struct" name="XrCubemapLightEstimatorCreateInfoANDROID" structextends="XrLightEstimatorCreateInfoANDROID">
+            <member values="XR_TYPE_CUBEMAP_LIGHT_ESTIMATOR_CREATE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                         <name>next</name></member>
+            <member><type>uint32_t</type>                            <name>cubemapResolution</name></member>
+            <member><type>XrCubemapLightingColorFormatANDROID</type> <name>colorFormat</name></member>
+            <member><type>XrBool32</type>                            <name>reproject</name></member>
+        </type>
+        <type category="struct" name="XrCubemapLightingDataANDROID" structextends="XrLightEstimateANDROID">
+            <member values="XR_TYPE_CUBEMAP_LIGHTING_DATA_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                          <name>next</name></member>
+            <member><type>XrLightEstimateStateANDROID</type>    <name>state</name></member>
+            <member><type>uint32_t</type>                       <name>imageBufferSize</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferRight</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferLeft</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferTop</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferBottom</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferFront</name></member>
+            <member len="imageBufferSize"><type>uint8_t</type>* <name>imageBufferBack</name></member>
+            <member><type>XrQuaternionf</type>                  <name>rotation</name></member>
+            <member><type>XrTime</type>                         <name>centerExposureTime</name></member>
         </type>
 
         <!-- XR_ANDROID_passthrough_camera_state -->
@@ -1958,6 +2030,16 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member len="bufferCapacityInput" optional="true"><type>char</type>* <name>buffer</name></member>
         </type>
 
+        <!-- XR_ANDROID_viewport_feathering -->
+        <type category="struct" name="XrViewportFeatheringConfigViewANDROID" structextends="XrViewConfigurationView">
+            <member values="XR_TYPE_VIEWPORT_FEATHERING_CONFIG_VIEW_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>uint32_t</type> <name>insetLeft</name></member>
+            <member><type>uint32_t</type> <name>insetRight</name></member>
+            <member><type>uint32_t</type> <name>insetTop</name></member>
+            <member><type>uint32_t</type> <name>insetBottom</name></member>
+        </type>
+
         <!-- XR_BD_body_tracking -->
         <type category="define">
 #define <name>XR_BODY_JOINT_COUNT_BD</name> 24</type>
@@ -2369,6 +2451,39 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>void</type>*    <name>next</name></member>
             <member><type>XrBool32</type> <name>isSupported</name></member>
             <member><type>uint32_t</type> <name>progressPercentage</name></member>
+        </type>
+
+        <!-- XR_BD_platform_identity_auth -->
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPlatformIdentityBD</name>)</type>
+
+        <type name="XrPlatformAuthorizationStateBD" category="enum"/>
+        <type name="XrPlatformIdentityInvalidationReasonBD" category="enum"/>
+
+        <type category="struct" name="XrPlatformIdentityRequestInfoBD">
+            <member values="XR_TYPE_PLATFORM_IDENTITY_REQUEST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrPlatformAuthorizationRequestInfoBD">
+            <member values="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrPlatformAuthorizationRequestCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                            <name>next</name></member>
+            <member><type>XrResult</type>                         <name>futureResult</name></member>
+            <member><type>XrPlatformAuthorizationStateBD</type>   <name>state</name></member>
+        </type>
+        <type category="struct" name="XrEventDataPlatformAuthorizationStateBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PLATFORM_AUTHORIZATION_STATE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>XrPlatformIdentityBD</type>            <name>identity</name></member>
+            <member><type>XrPlatformAuthorizationStateBD</type>  <name>state</name></member>
+        </type>
+        <type category="struct" name="XrEventDataPlatformIdentityInvalidatedBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PLATFORM_IDENTITY_INVALIDATED_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                              <name>next</name></member>
+            <member><type>XrPlatformIdentityBD</type>                     <name>identity</name></member>
+            <member><type>XrPlatformIdentityInvalidationReasonBD</type>   <name>reason</name></member>
         </type>
 
         <!-- XR_BD_spatial_anchor -->
@@ -3305,7 +3420,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member values="XR_TYPE_PLANE_DETECTOR_LOCATIONS_EXT"><type>XrStructureType</type>                <name>type</name></member>
             <member><type>void</type>*                                                                        <name>next</name></member>
             <member optional="true"><type>uint32_t</type>                                                     <name>planeLocationCapacityInput</name></member>
-            <member optional="true"><type>uint32_t</type>                                      	              <name>planeLocationCountOutput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>planeLocationCountOutput</name></member>
             <member optional="true" len="planeLocationCapacityInput"><type>XrPlaneDetectorLocationEXT</type>* <name>planeLocations</name></member>
         </type>
 
@@ -4925,7 +5040,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member>const <type>void</type>*              <name>next</name></member>
             <member><type>XrSpaceStorageLocationFB</type> <name>location</name></member>
         </type>
-        <type category="struct" name="XrSpaceUuidFilterInfoFB" parentstruct="XrSpaceFilterInfoBaseHeaderFB">
+        <type category="struct" name="XrSpaceUuidFilterInfoFB" parentstruct="XrSpaceFilterInfoBaseHeaderFB" structextends="XrSpaceGroupUuidFilterInfoMETA">
             <member values="XR_TYPE_SPACE_UUID_FILTER_INFO_FB"><type>XrStructureType</type> <name>type</name></member>
             <member>const <type>void</type>*                <name>next</name></member>
             <member><type>uint32_t</type>                   <name>uuidCount</name></member>
@@ -5261,11 +5376,11 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </type>
         <type category="struct" name="XrCompositionLayerPassthroughHTC" parentstruct="XrCompositionLayerBaseHeader">
             <member values="XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_HTC"><type>XrStructureType</type> <name>type</name></member>
-            <member>const <type>void</type>*             <name>next</name></member>
-            <member><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
-            <member><type>XrSpace</type>                 <name>space</name></member>
-            <member><type>XrPassthroughHTC</type>        <name>passthrough</name></member>
-            <member><type>XrPassthroughColorHTC</type>   <name>color</name></member>
+            <member>const <type>void</type>*                             <name>next</name></member>
+            <member optional="true"><type>XrCompositionLayerFlags</type> <name>layerFlags</name></member>
+            <member><type>XrSpace</type>                                 <name>space</name></member>
+            <member><type>XrPassthroughHTC</type>                        <name>passthrough</name></member>
+            <member><type>XrPassthroughColorHTC</type>                   <name>color</name></member>
         </type>
 
         <!-- XR_HTCX_vive_tracker_interaction -->
@@ -5763,6 +5878,56 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>XrResult</type>           <name>result</name></member>
         </type>
 
+        <!-- XR_META_dynamic_object_keyboard -->
+        <type category="struct" name="XrSystemDynamicObjectKeyboardPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_KEYBOARD_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsDynamicObjectKeyboard</name></member>
+        </type>
+
+        <!-- XR_META_dynamic_object_tracker -->
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrDynamicObjectTrackerMETA</name>)</type>
+
+        <type name="XrDynamicObjectClassMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemDynamicObjectTrackerPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_TRACKER_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsDynamicObjectTracker</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectTrackerCreateInfoMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_TRACKER_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectTrackedClassesSetInfoMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_TRACKED_CLASSES_SET_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                      <name>next</name></member>
+            <member><type>uint32_t</type>                                         <name>classCount</name></member>
+            <member len="classCount">const <type>XrDynamicObjectClassMETA</type>* <name>classes</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectDataMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_DATA_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrDynamicObjectClassMETA</type> <name>classType</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataDynamicObjectTrackerCreateResultMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_TRACKER_CREATE_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrDynamicObjectTrackerMETA</type> <name>handle</name></member>
+            <member><type>XrResult</type>                   <name>result</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataDynamicObjectSetTrackedClassesResultMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_SET_TRACKED_CLASSES_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrDynamicObjectTrackerMETA</type> <name>handle</name></member>
+            <member><type>XrResult</type>                   <name>result</name></member>
+        </type>
+
         <!-- XR_META_environment_depth -->
         <type bitvalues="XrEnvironmentDepthProviderCreateFlagBitsMETA"  category="bitmask">typedef <type>XrFlags64</type> <name>XrEnvironmentDepthProviderCreateFlagsMETA</name>;</type>
         <type bitvalues="XrEnvironmentDepthSwapchainCreateFlagBitsMETA" category="bitmask">typedef <type>XrFlags64</type> <name>XrEnvironmentDepthSwapchainCreateFlagsMETA</name>;</type>
@@ -6127,7 +6292,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>uint32_t</type>                 <name>groupCount</name></member>
             <member len="groupCount"><type>XrUuid</type>* <name>groups</name></member>
         </type>
-        <type category="struct" name="XrSpaceGroupUuidFilterInfoMETA" structextends="XrSpaceQueryInfoBaseHeaderFB">
+        <type category="struct" name="XrSpaceGroupUuidFilterInfoMETA" parentstruct="XrSpaceFilterInfoBaseHeaderFB" structextends="XrSpaceUuidFilterInfoFB">
             <member values="XR_TYPE_SPACE_GROUP_UUID_FILTER_INFO_META"><type>XrStructureType</type> <name>type</name></member>
             <member>const <type>void</type>* <name>next</name></member>
             <member><type>XrUuid</type>      <name>groupUuid</name></member>
@@ -7380,6 +7545,83 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <member><type>float</type>                 <name>flipRatio</name></member>
         </type>
 
+        <!-- XR_QCOM_image_tracking -->
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrImageTargetQCOM</name>)</type>
+        <type category="basetype"><type>XR_DEFINE_ATOM</type>(<name>XrTrackedImageQCOM</name>)</type>
+
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrImageTrackerQCOM</name>)</type>
+
+        <type name="XrImageTargetFormatQCOM" category="enum"/>
+        <type name="XrImageTargetTrackingModeQCOM" category="enum"/>
+
+        <type category="struct" name="XrSystemImageTrackingPropertiesQCOM" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_IMAGE_TRACKING_PROPERTIES_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                         <name>next</name></member>
+            <member><type>XrBool32</type>                      <name>supportsImageTracking</name></member>
+            <member><type>XrImageTargetTrackingModeQCOM</type> <name>defaultTrackingMode</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTargetDescriptorQCOM">
+            <member values="XR_TYPE_IMAGE_TARGET_DESCRIPTOR_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>float</type>                           <name>height</name></member>
+            <member><type>XrExtent2Di</type>                     <name>pixelDimensions</name></member>
+            <member><type>XrImageTargetFormatQCOM</type>         <name>format</name></member>
+            <member><type>uint32_t</type>                        <name>bufferSize</name></member>
+            <member len="bufferSize">const <type>uint8_t</type>* <name>buffer</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTrackerCreateInfoQCOM">
+            <member values="XR_TYPE_IMAGE_TRACKER_CREATE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                         <name>next</name></member>
+            <member><type>uint32_t</type>                                                            <name>imageTargetDescriptorCount</name></member>
+            <member len="imageTargetDescriptorCount">const <type>XrImageTargetDescriptorQCOM</type>* <name>imageTargetDescriptors</name></member>
+            <member><type>uint32_t</type>                                                            <name>maxTrackedImages</name></member>
+            <member len="imageTargetDescriptorCount"><type>XrImageTargetQCOM</type>*                 <name>imageTargets</name></member>
+        </type>
+
+        <type category="struct" name="XrImageTargetTrackingModeInfoQCOM" structextends="XrImageTargetDescriptorQCOM">
+            <member values="XR_TYPE_IMAGE_TARGET_TRACKING_MODE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                   <name>next</name></member>
+            <member><type>XrImageTargetTrackingModeQCOM</type> <name>trackingMode</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImagesLocateInfoQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGES_LOCATE_INFO_QCOM"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+            <member><type>XrSpace</type>     <name>baseSpace</name></member>
+            <member><type>XrTime</type>      <name>time</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageLocationQCOM">
+            <member><type>XrSpaceLocationFlags</type> <name>locationFlags</name></member>
+            <member><type>XrPosef</type>              <name>pose</name></member>
+            <member><type>XrTrackedImageQCOM</type>   <name>trackedImage</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageVelocityQCOM">
+            <member><type>XrSpaceVelocityFlags</type> <name>velocityFlags</name></member>
+            <member><type>XrVector3f</type>           <name>linearVelocity</name></member>
+            <member><type>XrVector3f</type>           <name>angularVelocity</name></member>
+            <member><type>XrTrackedImageQCOM</type>   <name>trackedImage</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageLocationsQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGE_LOCATIONS_QCOM"><type>XrStructureType</type>                       <name>type</name></member>
+            <member><type>void</type>*                                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageLocationCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageLocationCountOutput</name></member>
+            <member optional="true" len="trackedImageLocationCapacityInput"><type>XrTrackedImageLocationQCOM</type>* <name>trackedImageLocations</name></member>
+        </type>
+
+        <type category="struct" name="XrTrackedImageVelocitiesQCOM" structextends="XrTrackedImageLocationsQCOM">
+            <member values="XR_TYPE_TRACKED_IMAGE_VELOCITIES_QCOM"><type>XrStructureType</type>                      <name>type</name></member>
+            <member><type>void</type>*                                                                               <name>next</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageVelocityCapacityInput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                            <name>trackedImageVelocityCountOutput</name></member>
+            <member optional="true" len="trackedImageVelocityCapacityInput"><type>XrTrackedImageVelocityQCOM</type>* <name>trackedImageVelocities</name></member>
+        </type>
+
         <!-- XR_QCOM_tracking_optimization_settings -->
         <type name="XrTrackingOptimizationSettingsDomainQCOM" category="enum"/>
         <type name="XrTrackingOptimizationSettingsHintQCOM" category="enum"/>
@@ -7642,16 +7884,16 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="6"   name="XR_OBJECT_TYPE_ACTION"     comment="XrAction"/>
     </enums>
     <enums name="XrEyeVisibility" type="enum" comment="eye visibility selector">
-        <enum value="0"   name="XR_EYE_VISIBILITY_BOTH"  comment="Display in both eyes."/>
-        <enum value="1"   name="XR_EYE_VISIBILITY_LEFT"  comment="Display in the left eye only."/>
-        <enum value="2"   name="XR_EYE_VISIBILITY_RIGHT" comment="Display in the right eye only."/>
+        <enum value="0"   name="XR_EYE_VISIBILITY_BOTH"  comment="Displays the layer to both eyes."/>
+        <enum value="1"   name="XR_EYE_VISIBILITY_LEFT"  comment="Displays the layer to the viewer's physical left eye."/>
+        <enum value="2"   name="XR_EYE_VISIBILITY_RIGHT" comment="Displays the layer to the viewer's physical right eye."/>
     </enums>
     <enums name="XrActionType" type="enum">
-        <enum value="1"     name="XR_ACTION_TYPE_BOOLEAN_INPUT"/>
-        <enum value="2"     name="XR_ACTION_TYPE_FLOAT_INPUT"/>
-        <enum value="3"     name="XR_ACTION_TYPE_VECTOR2F_INPUT"/>
-        <enum value="4"     name="XR_ACTION_TYPE_POSE_INPUT"/>
-        <enum value="100"   name="XR_ACTION_TYPE_VIBRATION_OUTPUT"/>
+        <enum value="1"     name="XR_ACTION_TYPE_BOOLEAN_INPUT"    comment="The action can be passed to flink:xrGetActionStateBoolean to retrieve a boolean value."/>
+        <enum value="2"     name="XR_ACTION_TYPE_FLOAT_INPUT"      comment="The action can be passed to flink:xrGetActionStateFloat to retrieve a float value."/>
+        <enum value="3"     name="XR_ACTION_TYPE_VECTOR2F_INPUT"   comment="The action can be passed to flink:xrGetActionStateVector2f to retrieve a 2D float vector."/>
+        <enum value="4"     name="XR_ACTION_TYPE_POSE_INPUT"       comment="The action can be passed to flink:xrCreateActionSpace to create a space."/>
+        <enum value="100"   name="XR_ACTION_TYPE_VIBRATION_OUTPUT" comment="The action can be passed to flink:xrApplyHapticFeedback to send a haptic event to the runtime."/>
     </enums>
     <enums name="XrReferenceSpaceType" type="enum">
         <enum value="1"   name="XR_REFERENCE_SPACE_TYPE_VIEW"/>
@@ -7862,6 +8104,13 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="2"   name="XR_FACE_CONFIDENCE_REGIONS_RIGHT_UPPER_ANDROID" comment="Confidence corresponding to the right upper region."/>
     </enums>
 
+    <!-- XR_ANDROID_face_tracking_data_source -->
+    <enums name="XrFaceTrackingDataSourceANDROID" type="enum">
+        <enum value="1"   name="XR_FACE_TRACKING_DATA_SOURCE_IMAGE_ANDROID"      comment="Indicates that this config uses image data"/>
+        <enum value="2"   name="XR_FACE_TRACKING_DATA_SOURCE_AUDIO_ANDROID"      comment="Indicates that this config uses audio data"/>
+        <enum value="3"   name="XR_FACE_TRACKING_DATA_SOURCE_MULTIMODAL_ANDROID" comment="Indicates that this config uses image and audio data"/>
+    </enums>
+
     <!-- XR_ANDROID_geospatial -->
     <enums name="XrGeospatialTrackerStateANDROID" type="enum">
         <enum value="0"   name="XR_GEOSPATIAL_TRACKER_STATE_STOPPED_ANDROID"               comment="The Geospatial Tracker is not running."/>
@@ -7899,6 +8148,13 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
     <enums name="XrSphericalHarmonicsKindANDROID" type="enum">
         <enum value="0"   name="XR_SPHERICAL_HARMONICS_KIND_TOTAL_ANDROID"   comment="The spherical harmonic coefficients represent the environment light radiance function, including the contribution from the main light."/>
         <enum value="1"   name="XR_SPHERICAL_HARMONICS_KIND_AMBIENT_ANDROID" comment="The spherical harmonic coefficients represent the environment light radiance function, excluding the contribution from the main light."/>
+    </enums>
+
+    <!-- XR_ANDROID_light_estimation_cubemap -->
+    <enums name="XrCubemapLightingColorFormatANDROID" type="enum">
+        <enum value="1"   name="XR_CUBEMAP_LIGHTING_COLOR_FORMAT_R32G32B32_SFLOAT_ANDROID"    comment="A color format with 3 channels where each channel is a 32-bit floating point value."/>
+        <enum value="2"   name="XR_CUBEMAP_LIGHTING_COLOR_FORMAT_R32G32B32A32_SFLOAT_ANDROID" comment="A color format with 4 channels where each channel is a 32-bit floating point value."/>
+        <enum value="3"   name="XR_CUBEMAP_LIGHTING_COLOR_FORMAT_R16G16B16A16_SFLOAT_ANDROID" comment="A color format with 4 channels where each channel is a 16-bit floating point value."/>
     </enums>
 
     <!-- XR_ANDROID_passthrough_camera_state -->
@@ -8204,6 +8460,19 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="19"   name="XR_LIP_EXPRESSION_SIL_BD"/>
     </enums>
 
+    <!-- XR_BD_platform_identity_auth -->
+    <enums name="XrPlatformAuthorizationStateBD" type="enum">
+        <enum value="0"   name="XR_PLATFORM_AUTHORIZATION_STATE_NOT_AUTHORIZED_BD" comment="The platform identity is not authorized for platform-account-related functionality."/>
+        <enum value="1"   name="XR_PLATFORM_AUTHORIZATION_STATE_AUTHORIZED_BD"     comment="The platform identity is authorized for platform-account-related functionality."/>
+    </enums>
+    <enums name="XrPlatformIdentityInvalidationReasonBD" type="enum">
+        <enum value="0"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_UNKNOWN_BD"         comment="The invalidation reason is unknown or unspecified."/>
+        <enum value="1"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_SIGNED_OUT_BD"      comment="The associated platform account was signed out."/>
+        <enum value="2"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_ACCOUNT_CHANGED_BD" comment="The associated platform account changed."/>
+        <enum value="3"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_REAUTH_REQUIRED_BD" comment="The runtime requires re-establishment of the account context before creation or use of a new identity."/>
+        <enum value="4"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_PLATFORM_POLICY_BD" comment="The identity was invalidated by platform policy."/>
+    </enums>
+
     <!-- XR_BD_spatial_anchor -->
     <enums name="XrPersistenceLocationBD" type="enum">
         <enum value="0"   name="XR_PERSISTENCE_LOCATION_LOCAL_BD" comment="The persistence storage location is local to the device."/>
@@ -8454,8 +8723,8 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <!-- XR_EXT_future -->
     <enums name="XrFutureStateEXT" type="enum">
-        <enum value="1"   name="XR_FUTURE_STATE_PENDING_EXT"/>
-        <enum value="2"   name="XR_FUTURE_STATE_READY_EXT"/>
+        <enum value="1"   name="XR_FUTURE_STATE_PENDING_EXT" comment="The state of a future that is waiting for the async operation to conclude. This is typically the initial state of a future returned from an async function."/>
+        <enum value="2"   name="XR_FUTURE_STATE_READY_EXT"   comment="The state of a future when the result of the async operation is ready. The application can: retrieve the result by calling the associated completion function."/>
     </enums>
 
     <!-- XR_EXT_hand_joints_motion_range -->
@@ -8466,8 +8735,8 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <!-- XR_EXT_hand_tracking -->
     <enums name="XrHandEXT" type="enum">
-        <enum value="1"   name="XR_HAND_LEFT_EXT"/>
-        <enum value="2"   name="XR_HAND_RIGHT_EXT"/>
+        <enum value="1"   name="XR_HAND_LEFT_EXT"  comment="Specifies the hand tracker will be tracking the user's left hand."/>
+        <enum value="2"   name="XR_HAND_RIGHT_EXT" comment="Specifies the hand tracker will be tracking the user's right hand."/>
     </enums>
     <enums name="XrHandJointEXT" type="enum">
         <enum value="0"    name="XR_HAND_JOINT_PALM_EXT"/>
@@ -8498,7 +8767,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="25"   name="XR_HAND_JOINT_LITTLE_TIP_EXT"/>
     </enums>
     <enums name="XrHandJointSetEXT" type="enum">
-        <enum value="0"   name="XR_HAND_JOINT_SET_DEFAULT_EXT"/>
+        <enum value="0"   name="XR_HAND_JOINT_SET_DEFAULT_EXT" comment="Indicates that the created slink:XrHandTrackerEXT tracks the set of hand joints described by elink:XrHandJointEXT enum, i.e. the flink:xrLocateHandJointsEXT function returns an array of joint locations with the count of dlink:XR_HAND_JOINT_COUNT_EXT and can: be indexed using elink:XrHandJointEXT."/>
     </enums>
 
     <!-- XR_EXT_hand_tracking_data_source -->
@@ -8509,10 +8778,10 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <!-- XR_EXT_haptic_parametric -->
     <enums name="XrHapticParametricStreamFrameTypeEXT" type="enum">
-        <enum value="0"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_NONE_EXT"/>
-        <enum value="1"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_FIRST_FRAME_EXT"/>
-        <enum value="2"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_INTERMEDIATE_FRAME_EXT"/>
-        <enum value="3"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_LAST_FRAME_EXT"/>
+        <enum value="0"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_NONE_EXT"               comment="The haptic data is not part of a stream."/>
+        <enum value="1"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_FIRST_FRAME_EXT"        comment="The haptic data is the first haptic frame of the stream."/>
+        <enum value="2"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_INTERMEDIATE_FRAME_EXT" comment="The haptic data is a haptic frame in the middle of the stream."/>
+        <enum value="3"   name="XR_HAPTIC_PARAMETRIC_STREAM_FRAME_TYPE_LAST_FRAME_EXT"         comment="The haptic data is the last haptic frame of the stream."/>
     </enums>
 
     <!-- XR_EXT_interaction_profile_battery_state_display -->
@@ -8559,11 +8828,11 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum bitpos="6" name="XR_PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT"       comment="plane detection supports plane orientation classification. If not supported planes are always classified as ARBITRARY."/>
     </enums>
     <enums name="XrPlaneDetectionStateEXT" type="enum">
-        <enum value="0"   name="XR_PLANE_DETECTION_STATE_NONE_EXT"/>
-        <enum value="1"   name="XR_PLANE_DETECTION_STATE_PENDING_EXT"/>
-        <enum value="2"   name="XR_PLANE_DETECTION_STATE_DONE_EXT"/>
-        <enum value="3"   name="XR_PLANE_DETECTION_STATE_ERROR_EXT"/>
-        <enum value="4"   name="XR_PLANE_DETECTION_STATE_FATAL_EXT"/>
+        <enum value="0"   name="XR_PLANE_DETECTION_STATE_NONE_EXT"    comment="The plane detector is not actively looking for planes; call flink:xrBeginPlaneDetectionEXT to start detection."/>
+        <enum value="1"   name="XR_PLANE_DETECTION_STATE_PENDING_EXT" comment="This plane detector is currently looking for planes but not yet ready with results; call flink:xrGetPlaneDetectionsEXT again, or call flink:xrBeginPlaneDetectionEXT to restart with new filter parameters."/>
+        <enum value="2"   name="XR_PLANE_DETECTION_STATE_DONE_EXT"    comment="This plane detector has finished and results may: now be retrieved. The results are valid until flink:xrBeginPlaneDetectionEXT or flink:xrDestroyPlaneDetectorEXT are called."/>
+        <enum value="3"   name="XR_PLANE_DETECTION_STATE_ERROR_EXT"   comment="An error occurred. The query may: be tried again."/>
+        <enum value="4"   name="XR_PLANE_DETECTION_STATE_FATAL_EXT"   comment="An error occurred. The query must: not be tried again."/>
     </enums>
     <enums name="XrPlaneDetectorOrientationEXT" type="enum">
         <enum value="0"   name="XR_PLANE_DETECTOR_ORIENTATION_HORIZONTAL_UPWARD_EXT"   comment="The detected plane is horizontal and faces upward (e.g. floor)."/>
@@ -8587,7 +8856,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="2"   name="XR_SPATIAL_CONTAINER_BOUNDS_MODE_IMMERSIVE_EXT" comment="Spatial container is immersive and has infinite bounds. The spatial container is displayed over the entire screen."/>
     </enums>
     <enums name="XrSpatialContainerVolumeClippingEXT" type="enum">
-        <enum value="0"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_NONE_EXT"   comment="No content is clipped to the bounding volume of the spatial container.  Content can draw outside of the spatial container's bounds."/>
+        <enum value="0"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_NONE_EXT"   comment="No content is clipped to the bounding volume of the spatial container. Content might appear outside of the spatial container's bounds."/>
         <enum value="1"   name="XR_SPATIAL_CONTAINER_VOLUME_CLIPPING_STRICT_EXT" comment="Content is strictly clipped to the bounding volume of the spatial container."/>
     </enums>
 
@@ -8608,14 +8877,14 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
     <enums name="XrSpatialCapabilityFeatureEXT" type="enum">
     </enums>
     <enums name="XrSpatialBufferTypeEXT" type="enum">
-        <enum value="0"   name="XR_SPATIAL_BUFFER_TYPE_UNKNOWN_EXT"/>
-        <enum value="1"   name="XR_SPATIAL_BUFFER_TYPE_STRING_EXT"/>
-        <enum value="2"   name="XR_SPATIAL_BUFFER_TYPE_UINT8_EXT"/>
-        <enum value="3"   name="XR_SPATIAL_BUFFER_TYPE_UINT16_EXT"/>
-        <enum value="4"   name="XR_SPATIAL_BUFFER_TYPE_UINT32_EXT"/>
-        <enum value="5"   name="XR_SPATIAL_BUFFER_TYPE_FLOAT_EXT"/>
-        <enum value="6"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR2F_EXT"/>
-        <enum value="7"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR3F_EXT"/>
+        <enum value="0"   name="XR_SPATIAL_BUFFER_TYPE_UNKNOWN_EXT"  comment="Represents an unknown buffer type."/>
+        <enum value="1"   name="XR_SPATIAL_BUFFER_TYPE_STRING_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferStringEXT to retrieve a string buffer."/>
+        <enum value="2"   name="XR_SPATIAL_BUFFER_TYPE_UINT8_EXT"    comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint8EXT to retrieve a code:uint8_t buffer."/>
+        <enum value="3"   name="XR_SPATIAL_BUFFER_TYPE_UINT16_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint16EXT to retrieve a code:uint16_t buffer."/>
+        <enum value="4"   name="XR_SPATIAL_BUFFER_TYPE_UINT32_EXT"   comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferUint32EXT to retrieve a code:uint32_t buffer."/>
+        <enum value="5"   name="XR_SPATIAL_BUFFER_TYPE_FLOAT_EXT"    comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferFloatEXT to retrieve a code:float buffer."/>
+        <enum value="6"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR2F_EXT" comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferVector2fEXT to retrieve an slink:XrVector2f buffer."/>
+        <enum value="7"   name="XR_SPATIAL_BUFFER_TYPE_VECTOR3F_EXT" comment="The basetype:XrSpatialBufferIdEXT can: be passed to flink:xrGetSpatialBufferVector3fEXT to retrieve an slink:XrVector3f buffer."/>
     </enums>
 
     <!-- XR_EXT_spatial_image_tracking -->
@@ -9287,10 +9556,10 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <!-- XR_KHR_android_thread_settings -->
     <enums name="XrAndroidThreadTypeKHR" type="enum" comment="Android Thread Types">
-        <enum value="1"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_MAIN_KHR"/>
-        <enum value="2"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_WORKER_KHR"/>
-        <enum value="3"   name="XR_ANDROID_THREAD_TYPE_RENDERER_MAIN_KHR"/>
-        <enum value="4"   name="XR_ANDROID_THREAD_TYPE_RENDERER_WORKER_KHR"/>
+        <enum value="1"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_MAIN_KHR"   comment="Hints the XR runtime that the thread is doing time critical CPU tasks."/>
+        <enum value="2"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_WORKER_KHR" comment="Hints the XR runtime that the thread is doing background CPU tasks."/>
+        <enum value="3"   name="XR_ANDROID_THREAD_TYPE_RENDERER_MAIN_KHR"      comment="Hints the XR runtime that the thread is doing time critical graphics device tasks."/>
+        <enum value="4"   name="XR_ANDROID_THREAD_TYPE_RENDERER_WORKER_KHR"    comment="Hints the XR runtime that the thread is doing background graphics device tasks."/>
     </enums>
 
     <!-- XR_KHR_visibility_mask -->
@@ -9417,6 +9686,10 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
     <enums name="XrBoundaryVisibilityMETA" type="enum">
         <enum value="1"   name="XR_BOUNDARY_VISIBILITY_NOT_SUPPRESSED_META" comment="Boundary visibility is not suppressed."/>
         <enum value="2"   name="XR_BOUNDARY_VISIBILITY_SUPPRESSED_META"     comment="Boundary visibility is suppressed."/>
+    </enums>
+
+    <!-- XR_META_dynamic_object_tracker -->
+    <enums name="XrDynamicObjectClassMETA" type="enum">
     </enums>
 
     <!-- XR_META_environment_depth -->
@@ -9853,6 +10126,18 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="7"    name="XR_HAND_GESTURE_TYPE_PINCH_QCOM"     comment="The pinch gesture is performed by touching the tip of the thumb to the tip of the index finger while extending the remaining fingers."/>
     </enums>
 
+    <!-- XR_QCOM_image_tracking -->
+    <enums name="XrImageTargetTrackingModeQCOM" type="enum">
+        <enum value="0"   name="XR_IMAGE_TARGET_TRACKING_MODE_DYNAMIC_QCOM"  comment="Dynamic mode has the highest accuracy and works on moving and static targets, but also has the highest power consumption."/>
+        <enum value="1"   name="XR_IMAGE_TARGET_TRACKING_MODE_STATIC_QCOM"   comment="Static mode is primarily useful for targets that are known to be static, which generally leads to less power consumption in comparison to ename:XR_IMAGE_TARGET_TRACKING_MODE_DYNAMIC_QCOM."/>
+        <enum value="2"   name="XR_IMAGE_TARGET_TRACKING_MODE_ADAPTIVE_QCOM" comment="Adaptive mode mostly treats the target as static, but re-recognizes it occasionally. This may: decrease the overall power consumption, while still allowing some movement to take place. The interval at which the re-recognition takes place is application defined and is not necessarily constant."/>
+        <enum value="3"   name="XR_IMAGE_TARGET_TRACKING_MODE_DISABLED_QCOM" comment="Indicates that the runtime should: no longer track and look for the target within the reference frame. This mode is primarily useful for reducing power consumption by removing computational effort for targets that are no longer of interest. In case the target is actively tracked it is immediately lost when setting this mode."/>
+    </enums>
+    <enums name="XrImageTargetFormatQCOM" type="enum">
+        <enum value="0"   name="XR_IMAGE_TARGET_FORMAT_PNG_QCOM"  comment="Indicates a PNG image."/>
+        <enum value="1"   name="XR_IMAGE_TARGET_FORMAT_JPEG_QCOM" comment="Indicates a JPEG image"/>
+    </enums>
+
     <!-- XR_QCOM_tracking_optimization_settings -->
     <enums name="XrTrackingOptimizationSettingsHintQCOM" type="enum">
         <enum value="0"   name="XR_TRACKING_OPTIMIZATION_SETTINGS_HINT_NONE_QCOM"                       comment="Used by the application to indicate that it does not have a preference to optimize for. The run-time is understood to choose a balanced approach."/>
@@ -9911,29 +10196,6 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <enum value="26"   name="XR_HAND_FOREARM_JOINT_ELBOW_ULTRALEAP"/>
     </enums>
 
-    <!-- flags for XR_KHR_vulkan_enable2 -->
-    <!-- flags for XR_EXT_debug_utils -->
-    <!-- flags for XR_EXTX_overlay -->
-    <!-- enums XR_MSFT_spatial_graph_bridge -->
-    <!-- enums XR_MSFT_scene_understanding -->
-    <!-- flags for XR_FB_android_surface_swapchain_create -->
-    <!-- flags for XR_FB_composition_layer_image_layout -->
-    <!-- flags for XR_FB_foveation -->
-    <!-- flags for XR_META_foveation_eye_tracked -->
-    <!-- flags for XR_FB_composition_layer_secure_content -->
-    <!-- flags for XR_FB_scene -->
-    <!-- flags for XR_FB_hand_tracking_aim -->
-    <!-- flags for XR_BD_body_tracking_auxiliary_metrics  -->
-    <!-- flags for XR_FB_keyboard_tracking query state -->
-    <!-- flags for XR_FB_keyboard_tracking query -->
-    <!-- flags for XR_FB_space_warp -->
-    <!-- flags for XR_FB_render_model -->
-    <!-- flags for XR_ALMALENCE_digital_lens_control -->
-    <!-- flags for XR_FB_composition_layer_settings -->
-    <!-- flags for XR_OCULUS_external_camera -->
-    <!-- flags for XR_META_performance_metrics -->
-    <!-- flags for XR_META_passthrough_preferences -->
-    <!-- enums XR_EXT_plane_detection -->
     <!-- SECTION: OpenXR loader command definitions -->
     <!-- openxr_loader_negotiation.h -->
     <commands>
@@ -10301,12 +10563,6 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrSpaceLocations</type>* <name>spaceLocations</name></param>
         </command>
 
-        <!-- XR_META_simultaneous_hands_and_controllers commands -->
-        <!-- XR_META_tile_properties_hint commands -->
-        <!-- XR_ANDROID_spatial_discovery_raycast commands -->
-        <!-- XR_META_hand_tracking_frequency -->
-        <!-- XR_BD_camera_image commands -->
-
         <!-- XR_ALMALENCE_digital_lens_control -->
         <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST">
             <proto><type>XrResult</type> <name>xrSetDigitalLensControlALMALENCE</name></proto>
@@ -10441,6 +10697,16 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrBool32</type>* <name>faceIsCalibratedOutput</name></param>
         </command>
 
+        <!-- XR_ANDROID_face_tracking_data_source -->
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateFaceTrackingDataSourcesANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>supportedDataSourceCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>supportedDataSourceCountOutput</name></param>
+            <param optional="true" len="supportedDataSourceCapacityInput"><type>XrFaceTrackingDataSourceANDROID</type>* <name>supportedDataSources</name></param>
+        </command>
+
         <!-- XR_ANDROID_geospatial -->
         <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PERMISSION_INSUFFICIENT,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrCreateGeospatialTrackerANDROID</name></proto>
@@ -10498,6 +10764,22 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrSurfaceAnchorCreateCompletionANDROID</type>* <name>completion</name></param>
         </command>
 
+        <!-- XR_ANDROID_global_passthrough_dimming -->
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetGlobalDimmingLevelANDROID</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>float</type>* <name>dimmingLevel</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateSupportedGlobalDimmingLevelsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>supportedGlobalDimmingLevelCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>supportedGlobalDimmingLevelCountOutput</name></param>
+            <param optional="true" len="supportedGlobalDimmingLevelCapacityInput"><type>float</type>* <name>supportedGlobalDimmingLevels</name></param>
+        </command>
+
         <!-- XR_ANDROID_google_cloud_auth -->
         <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_KEYLESS_AUTH_NOT_SETUP_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrSetGoogleCloudAuthAsyncANDROID</name></proto>
@@ -10528,6 +10810,24 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrLightEstimatorANDROID</type> <name>estimator</name></param>
             <param>const <type>XrLightEstimateGetInfoANDROID</type>* <name>input</name></param>
             <param><type>XrLightEstimateANDROID</type>* <name>output</name></param>
+        </command>
+
+        <!-- XR_ANDROID_light_estimation_cubemap -->
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateCubemapLightingResolutionsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>resolutionCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>resolutionCountOutput</name></param>
+            <param optional="true" len="resolutionCapacityInput"><type>uint32_t</type>* <name>resolutions</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateCubemapLightingColorFormatsANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>colorFormatCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>colorFormatCountOutput</name></param>
+            <param optional="true" len="colorFormatCapacityInput"><type>XrCubemapLightingColorFormatANDROID</type>* <name>colorFormats</name></param>
         </command>
 
         <!-- XR_ANDROID_passthrough_camera_state -->
@@ -10572,7 +10872,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>uint32_t</type>* <name>trackableTypeCountOutput</name></param>
             <param optional="true" len="trackableTypeCapacityInput"><type>XrTrackableTypeANDROID</type>* <name>trackableTypes</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_TRACKABLE_TYPE_NOT_SUPPORTED_ANDROID,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_TIME_INVALID,XR_ERROR_TRACKABLE_TYPE_NOT_SUPPORTED_ANDROID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrRaycastANDROID</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param>const <type>XrRaycastInfoANDROID</type>* <name>rayInfo</name></param>
@@ -10692,7 +10992,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>uint32_t</type>* <name>trackableCountOutput</name></param>
             <param optional="true" len="trackableCapacityInput"><type>XrTrackableANDROID</type>* <name>trackables</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_MISMATCHING_TRACKABLE_TYPE_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_MISMATCHING_TRACKABLE_TYPE_ANDROID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetTrackablePlaneANDROID</name></proto>
             <param><type>XrTrackableTrackerANDROID</type> <name>trackableTracker</name></param>
             <param>const <type>XrTrackableGetInfoANDROID</type>* <name>getInfo</name></param>
@@ -10929,6 +11229,31 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrFacialSimulationModeBD</type>*<name>mode</name></param>
         </command>
 
+        <!-- XR_BD_platform_identity_auth -->
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PLATFORM_ACCOUNT_NOT_SIGNED_IN_BD,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePlatformIdentityBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPlatformIdentityRequestInfoBD</type>* <name>requestInfo</name></param>
+            <param><type>XrPlatformIdentityBD</type>* <name>identity</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PLATFORM_IDENTITY_INVALIDATED_BD,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestPlatformAuthorizationAsyncBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPlatformIdentityBD</type> <name>identity</name></param>
+            <param>const <type>XrPlatformAuthorizationRequestInfoBD</type>* <name>requestInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestPlatformAuthorizationCompleteBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrPlatformAuthorizationRequestCompletionBD</type>* <name>completion</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPlatformIdentityBD</name></proto>
+            <param externsync="true_with_children"><type>XrPlatformIdentityBD</type> <name>identity</name></param>
+        </command>
+
         <!-- XR_BD_spatial_anchor -->
         <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_POSE_INVALID,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrCreateSpatialAnchorAsyncBD</name></proto>
@@ -11000,7 +11325,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </command>
 
         <!-- XR_BD_spatial_audio_rendering -->
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateSupportedAudioSampleRateBD</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param optional="true"><type>uint32_t</type> <name>sampleRateCapacityInput</name></param>
@@ -11454,7 +11779,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </command>
 
         <!-- XR_EXT_interaction_render_model -->
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SESSION_NOT_RUNNING,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateInteractionRenderModelIdsEXT</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param>const <type>XrInteractionRenderModelIdsEnumerateInfoEXT</type>* <name>getInfo</name></param>
@@ -11462,7 +11787,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>uint32_t</type>* <name>renderModelIdCountOutput</name></param>
             <param len="renderModelIdCapacityInput" optional="true"><type>XrRenderModelIdEXT</type>* <name>renderModelIds</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_NOT_INTERACTION_RENDER_MODEL_EXT,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_NOT_INTERACTION_RENDER_MODEL_EXT,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateRenderModelSubactionPathsEXT</name></proto>
             <param><type>XrRenderModelEXT</type> <name>renderModel</name></param>
             <param optional="true">const <type>XrInteractionRenderModelSubactionPathInfoEXT</type>* <name>info</name></param>
@@ -11510,14 +11835,14 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrPlaneDetectionStateEXT</type>* <name>state</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetPlaneDetectionsEXT</name></proto>
             <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
             <param>const <type>XrPlaneDetectorGetInfoEXT</type>* <name>info</name></param>
             <param><type>XrPlaneDetectorLocationsEXT</type>* <name>locations</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetPlanePolygonBufferEXT</name></proto>
             <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
             <param><type>uint64_t</type> <name>planeId</name></param>
@@ -12157,7 +12482,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </command>
 
         <!-- XR_FB_render_model -->
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrEnumerateRenderModelPathsFB</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param optional="true"><type>uint32_t</type> <name>pathCapacityInput</name></param>
@@ -12170,7 +12495,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrPath</type> <name>path</name></param>
             <param><type>XrRenderModelPropertiesFB</type>* <name>properties</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_RENDER_MODEL_UNAVAILABLE_FB,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RENDER_MODEL_KEY_INVALID_FB,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_RENDER_MODEL_UNAVAILABLE_FB,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RENDER_MODEL_KEY_INVALID_FB,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrLoadRenderModelFB</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param>const <type>XrRenderModelLoadInfoFB</type>* <name>info</name></param>
@@ -12684,6 +13009,31 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrAsyncRequestIdFB</type>* <name>requestId</name></param>
         </command>
 
+        <!-- XR_META_dynamic_object_tracker -->
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateDynamicObjectTrackerMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrDynamicObjectTrackerCreateInfoMETA</type>* <name>createInfo</name></param>
+            <param><type>XrDynamicObjectTrackerMETA</type>* <name>dynamicObjectTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyDynamicObjectTrackerMETA</name></proto>
+            <param externsync="true_with_children"><type>XrDynamicObjectTrackerMETA</type> <name>dynamicObjectTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetDynamicObjectTrackedClassesMETA</name></proto>
+            <param><type>XrDynamicObjectTrackerMETA</type> <name>dynamicObjectTracker</name></param>
+            <param>const <type>XrDynamicObjectTrackedClassesSetInfoMETA</type>* <name>setInfo</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpaceDynamicObjectDataMETA</name></proto>
+            <param><type>XrSpace</type> <name>space</name></param>
+            <param><type>XrDynamicObjectDataMETA</type>* <name>dynamicObjectData</name></param>
+        </command>
+
         <!-- XR_META_environment_depth -->
         <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_NOT_PERMITTED_PASSTHROUGH_FB,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrCreateEnvironmentDepthProviderMETA</name></proto>
@@ -13027,7 +13377,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param>const <type>XrLocalizationEnableEventsInfoML</type> * <name>info</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LOCALIZATION_MAP_PERMISSION_DENIED_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrQueryLocalizationMapsML</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param optional="true">const <type>XrLocalizationMapQueryInfoBaseHeaderML</type>* <name>queryInfo</name></param>
@@ -13061,7 +13411,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param externsync="true_with_children"><type>XrExportedLocalizationMapML</type> <name>map</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetExportedLocalizationMapDataML</name></proto>
             <param><type>XrExportedLocalizationMapML</type> <name>map</name></param>
             <param optional="true"><type>uint32_t</type> <name>bufferCapacityInput</name></param>
@@ -13090,7 +13440,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param><type>XrMarkerDetectorStateML</type>* <name>state</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetMarkersML</name></proto>
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param optional="true"><type>uint32_t</type> <name>markerCapacityInput</name></param>
@@ -13115,7 +13465,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrMarkerML</type> <name>marker</name></param>
             <param><type>uint64_t</type>* <name>number</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML,XR_ERROR_MARKER_INVALID_ML,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetMarkerStringML</name></proto>
             <param><type>XrMarkerDetectorML</type> <name>markerDetector</name></param>
             <param><type>XrMarkerML</type> <name>marker</name></param>
@@ -13171,7 +13521,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrFutureEXT</type>* <name>future</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrQuerySpatialAnchorsCompleteML</name></proto>
             <param><type>XrSpatialAnchorsStorageML</type> <name>storage</name></param>
             <param><type>XrFutureEXT</type> <name>future</name></param>
@@ -13336,7 +13686,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></param>
             <param><type>XrControllerModelPropertiesMSFT</type>* <name>properties</name></param>
         </command>
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetControllerModelStateMSFT</name></proto>
             <param><type>XrSession</type> <name>session</name></param>
             <param><type>XrControllerModelKeyMSFT</type> <name>modelKey</name></param>
@@ -13570,6 +13920,62 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <param><type>XrHandTrackerEXT</type> <name>handTracker</name></param>
             <param><type>XrTime</type> <name>time</name></param>
             <param><type>XrHandGestureQCOM</type>* <name>handGesture</name></param>
+        </command>
+
+        <!-- XR_QCOM_image_tracking -->
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateImageTargetFormatsQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>imageFormatCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>imageFormatCountOutput</name></param>
+            <param optional="true" len="imageFormatCapacityInput"><type>XrImageTargetFormatQCOM</type>* <name>imageFormats</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateImageTargetTrackingModesQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param optional="true"><type>uint32_t</type> <name>trackingModeCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>trackingModeCountOutput</name></param>
+            <param optional="true" len="trackingModeCapacityInput"><type>XrImageTargetTrackingModeQCOM</type>* <name>trackingModes</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_IMAGE_TARGET_FORMAT_UNSUPPORTED_QCOM,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateImageTrackerQCOM</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrImageTrackerCreateInfoQCOM</type>* <name>createInfo</name></param>
+            <param><type>XrImageTrackerQCOM</type>* <name>imageTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyImageTrackerQCOM</name></proto>
+            <param externsync="true_with_children"><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrLocateTrackedImagesQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param>const <type>XrTrackedImagesLocateInfoQCOM</type>* <name>locateInfo</name></param>
+            <param><type>XrTrackedImageLocationsQCOM</type>* <name>locations</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetImageTargetFromTrackedImageQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrTrackedImageQCOM</type> <name>trackedImage</name></param>
+            <param><type>XrImageTargetQCOM</type>* <name>imageTarget</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_IMAGE_TARGET_TRACKING_MODE_UNSUPPORTED_QCOM,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetImageTargetTrackingModeQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrImageTargetQCOM</type> <name>imageTarget</name></param>
+            <param><type>XrImageTargetTrackingModeQCOM</type> <name>trackingMode</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrStopTrackingTrackedImageQCOM</name></proto>
+            <param><type>XrImageTrackerQCOM</type> <name>imageTracker</name></param>
+            <param><type>XrTrackedImageQCOM</type> <name>trackedImage</name></param>
         </command>
 
         <!-- XR_QCOM_tracking_optimization_settings -->
@@ -17522,7 +17928,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
             <type name="XrHandForearmJointULTRALEAP"/>
             <type name="XR_HAND_FOREARM_JOINT_COUNT_ULTRALEAP"/>
 
-            <enum offset="0" extends="XrHandJointSetEXT" name="XR_HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP"/>
+            <enum offset="0" extends="XrHandJointSetEXT" name="XR_HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP" comment="The same as ename:XR_HAND_JOINT_SET_DEFAULT_EXT, plus a joint representing the user's elbow, ename:XR_HAND_FOREARM_JOINT_ELBOW_ULTRALEAP."/>
         </require>
     </extension>
 
@@ -19076,10 +19482,39 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_FB_extension_289" number="289" type="instance" supported="disabled">
+    <extension name="XR_META_dynamic_object_tracker" number="289" type="instance" supported="openxr">
         <require>
-            <enum value="1"                               name="XR_FB_extension_289_SPEC_VERSION"/>
-            <enum value="&quot;XR_FB_extension_289&quot;" name="XR_FB_EXTENSION_289_EXTENSION_NAME"/>
+            <enum value="1"                                          name="XR_META_dynamic_object_tracker_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_dynamic_object_tracker&quot;" name="XR_META_DYNAMIC_OBJECT_TRACKER_EXTENSION_NAME"/>
+
+            <type name="XrDynamicObjectTrackerMETA"/>
+            <type name="XrDynamicObjectClassMETA"/>
+
+            <enum offset="0" extends="XrObjectType" name="XR_OBJECT_TYPE_DYNAMIC_OBJECT_TRACKER_META" comment="XrDynamicObjectTrackerMETA"/>
+
+            <type name="XrSystemDynamicObjectTrackerPropertiesMETA"/>
+            <type name="XrDynamicObjectTrackerCreateInfoMETA"/>
+            <type name="XrDynamicObjectTrackedClassesSetInfoMETA"/>
+            <type name="XrEventDataDynamicObjectTrackerCreateResultMETA"/>
+            <type name="XrEventDataDynamicObjectSetTrackedClassesResultMETA"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_TRACKER_CREATE_INFO_META"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_TRACKED_CLASSES_SET_INFO_META"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_DATA_META"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_TRACKER_CREATE_RESULT_META"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_SET_TRACKED_CLASSES_RESULT_META"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_TRACKER_PROPERTIES_META"/>
+
+            <command name="xrCreateDynamicObjectTrackerMETA"/>
+            <command name="xrDestroyDynamicObjectTrackerMETA"/>
+            <command name="xrSetDynamicObjectTrackedClassesMETA"/>
+        </require>
+        <require depends="XR_FB_spatial_entity">
+            <type name="XrDynamicObjectDataMETA"/>
+
+            <enum offset="7" extends="XrSpaceComponentTypeFB" name="XR_SPACE_COMPONENT_TYPE_DYNAMIC_OBJECT_DATA_META" comment="Dynamic Object Data specific to the detected object"/>
+
+            <command name="xrGetSpaceDynamicObjectDataMETA"/>
         </require>
     </extension>
 
@@ -19347,10 +19782,51 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_QCOM_image_tracking" number="304" type="instance" supported="disabled">
+    <extension name="XR_QCOM_image_tracking" number="304" type="instance" supported="openxr" deprecatedby="XR_EXT_spatial_image_tracking">
         <require>
             <enum value="1"                                  name="XR_QCOM_image_tracking_SPEC_VERSION"/>
             <enum value="&quot;XR_QCOM_image_tracking&quot;" name="XR_QCOM_IMAGE_TRACKING_EXTENSION_NAME"/>
+
+            <command name="xrEnumerateImageTargetFormatsQCOM"/>
+            <command name="xrEnumerateImageTargetTrackingModesQCOM"/>
+            <command name="xrCreateImageTrackerQCOM"/>
+            <command name="xrDestroyImageTrackerQCOM"/>
+            <command name="xrLocateTrackedImagesQCOM"/>
+            <command name="xrGetImageTargetFromTrackedImageQCOM"/>
+            <command name="xrSetImageTargetTrackingModeQCOM"/>
+            <command name="xrStopTrackingTrackedImageQCOM"/>
+
+            <type name="XrImageTargetFormatQCOM"/>
+            <type name="XrImageTargetTrackingModeQCOM"/>
+            <type name="XrImageTrackerQCOM"/>
+            <type name="XrImageTargetQCOM"/>
+            <type name="XrTrackedImageQCOM"/>
+
+            <enum offset="0" extends="XrObjectType" name="XR_OBJECT_TYPE_IMAGE_TRACKER_QCOM" comment="XrImageTrackerQCOM"/>
+
+            <type name="XrSystemImageTrackingPropertiesQCOM"/>
+            <type name="XrImageTargetDescriptorQCOM"/>
+            <type name="XrImageTrackerCreateInfoQCOM"/>
+            <type name="XrImageTargetTrackingModeInfoQCOM"/>
+            <type name="XrTrackedImagesLocateInfoQCOM"/>
+            <type name="XrTrackedImageLocationQCOM"/>
+            <type name="XrTrackedImageVelocityQCOM"/>
+            <type name="XrTrackedImageLocationsQCOM"/>
+            <type name="XrTrackedImageVelocitiesQCOM"/>
+
+            <enum offset="0"          extends="XrStructureType" name="XR_TYPE_SYSTEM_IMAGE_TRACKING_PROPERTIES_QCOM"/>
+            <enum offset="3"          extends="XrStructureType" name="XR_TYPE_IMAGE_TARGET_DESCRIPTOR_QCOM"/>
+            <enum offset="4"          extends="XrStructureType" name="XR_TYPE_IMAGE_TRACKER_CREATE_INFO_QCOM"/>
+            <enum offset="6"          extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGES_LOCATE_INFO_QCOM"/>
+            <enum offset="9"          extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGE_LOCATIONS_QCOM"/>
+            <enum offset="10"         extends="XrStructureType" name="XR_TYPE_TRACKED_IMAGE_VELOCITIES_QCOM"/>
+            <enum offset="11"         extends="XrStructureType" name="XR_TYPE_IMAGE_TARGET_TRACKING_MODE_INFO_QCOM"/>
+
+            <enum offset="0"  dir="-" extends="XrResult"        name="XR_ERROR_IMAGE_TARGET_TRACKING_MODE_UNSUPPORTED_QCOM" comment="Using an unsupported tracking mode for image targets."/>
+            <enum offset="1"  dir="-" extends="XrResult"        name="XR_ERROR_IMAGE_TARGET_FORMAT_UNSUPPORTED_QCOM"        comment="Using an unsupported format for image targets."/>
+        </require>
+        <require depends="XR_QCOM_tracking_optimization_settings">
+            <enum offset="0" extends="XrTrackingOptimizationSettingsDomainQCOM" name="XR_TRACKING_OPTIMIZATION_SETTINGS_DOMAIN_IMAGE_TRACKING_QCOM" comment="Setting applies to QCOM image tracking."/>
         </require>
     </extension>
 
@@ -22356,10 +22832,16 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_META_extension_588" number="588" type="instance" supported="disabled">
+    <extension name="XR_META_dynamic_object_keyboard" number="588" type="instance" supported="openxr" depends="XR_VERSION_1_0+XR_META_dynamic_object_tracker">
         <require>
-            <enum value="1"                                 name="XR_META_extension_588_SPEC_VERSION"/>
-            <enum value="&quot;XR_META_extension_588&quot;" name="XR_META_extension_588_EXTENSION_NAME"/>
+            <enum value="1"                                           name="XR_META_dynamic_object_keyboard_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_dynamic_object_keyboard&quot;" name="XR_META_DYNAMIC_OBJECT_KEYBOARD_EXTENSION_NAME"/>
+
+            <type name="XrSystemDynamicObjectKeyboardPropertiesMETA"/>
+
+            <enum offset="0" extends="XrDynamicObjectClassMETA" name="XR_DYNAMIC_OBJECT_CLASS_KEYBOARD_META"                  comment="Wired, wireless, and laptop keyboards for text input"/>
+
+            <enum offset="1" extends="XrStructureType"          name="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_KEYBOARD_PROPERTIES_META"/>
         </require>
     </extension>
 
@@ -23277,10 +23759,19 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROID_extension_707" number="707" type="instance" supported="disabled">
+    <extension name="XR_ANDROID_face_tracking_data_source" number="707" type="instance" supported="openxr" depends="XR_ANDROID_face_tracking">
         <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_707_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_707&quot;" name="XR_ANDROID_EXTENSION_707_EXTENSION_NAME"/>
+            <enum value="1"                                                name="XR_ANDROID_face_tracking_data_source_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_face_tracking_data_source&quot;" name="XR_ANDROID_FACE_TRACKING_DATA_SOURCE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                     name="XR_TYPE_FACE_TRACKING_DATA_SOURCE_INFO_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                     name="XR_TYPE_FACE_TRACKING_DATA_SOURCE_STATE_ANDROID"/>
+
+            <type name="XrFaceTrackingDataSourceANDROID"/>
+            <type name="XrFaceTrackingDataSourceInfoANDROID"/>
+            <type name="XrFaceTrackingDataSourceStateANDROID"/>
+
+            <command name="xrEnumerateFaceTrackingDataSourcesANDROID"/>
         </require>
     </extension>
 
@@ -23627,10 +24118,24 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROIDX_extension_722" number="722" type="instance" supported="disabled">
+    <extension name="XR_ANDROID_light_estimation_cubemap" number="722" type="instance" supported="openxr" depends="XR_ANDROID_light_estimation">
         <require>
-            <enum value="1"                                     name="XR_ANDROIDX_extension_722_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROIDX_extension_722&quot;" name="XR_ANDROIDX_EXTENSION_722_EXTENSION_NAME"/>
+            <enum value="1"                                               name="XR_ANDROID_light_estimation_cubemap_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_light_estimation_cubemap&quot;" name="XR_ANDROID_LIGHT_ESTIMATION_CUBEMAP_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                    name="XR_TYPE_SYSTEM_CUBEMAP_LIGHT_ESTIMATION_PROPERTIES_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                    name="XR_TYPE_CUBEMAP_LIGHT_ESTIMATOR_CREATE_INFO_ANDROID"/>
+            <enum offset="2" extends="XrStructureType"                    name="XR_TYPE_CUBEMAP_LIGHTING_DATA_ANDROID"/>
+
+            <type name="XrSystemCubemapLightEstimationPropertiesANDROID"/>
+            <type name="XrCubemapLightEstimatorCreateInfoANDROID"/>
+            <type name="XrCubemapLightingDataANDROID"/>
+
+            <type name="XrCubemapLightingColorFormatANDROID"/>
+
+            <command name="xrEnumerateCubemapLightingResolutionsANDROID"/>
+            <command name="xrEnumerateCubemapLightingColorFormatsANDROID"/>
+
         </require>
     </extension>
 
@@ -24046,10 +24551,35 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_BD_extension_751" number="751" type="instance" supported="disabled">
+    <extension name="XR_BD_platform_identity_auth" number="751" type="instance" supported="openxr" depends="XR_EXT_future">
         <require>
-            <enum value="1"                               name="XR_BD_extension_751_SPEC_VERSION"/>
-            <enum value="&quot;XR_BD_extension_751&quot;" name="XR_BD_EXTENSION_751_EXTENSION_NAME"/>
+            <enum value="1"                                        name="XR_BD_platform_identity_auth_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_platform_identity_auth&quot;" name="XR_BD_PLATFORM_IDENTITY_AUTH_EXTENSION_NAME"/>
+
+            <type name="XrPlatformIdentityBD"/>
+            <type name="XrPlatformIdentityRequestInfoBD"/>
+            <type name="XrPlatformAuthorizationRequestInfoBD"/>
+            <type name="XrPlatformAuthorizationRequestCompletionBD"/>
+            <type name="XrPlatformAuthorizationStateBD"/>
+            <type name="XrPlatformIdentityInvalidationReasonBD"/>
+            <type name="XrEventDataPlatformAuthorizationStateBD"/>
+            <type name="XrEventDataPlatformIdentityInvalidatedBD"/>
+
+            <enum offset="0"         extends="XrObjectType"    name="XR_OBJECT_TYPE_PLATFORM_IDENTITY_BD"                  comment="XrPlatformIdentityBD"/>
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_PLATFORM_IDENTITY_REQUEST_INFO_BD"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_INFO_BD"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_COMPLETION_BD"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_PLATFORM_AUTHORIZATION_STATE_BD"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_PLATFORM_IDENTITY_INVALIDATED_BD"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_ACCOUNT_NOT_SIGNED_IN_BD"           comment="No platform account is currently signed in; therefore, no platform identity is available."/>
+            <enum offset="1" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_AUTHORIZATION_REQUIRED_BD"          comment="The specified platform identity has not been authorized for platform-account-related functionality, or that authorization has been revoked."/>
+            <enum offset="2" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_IDENTITY_INVALIDATED_BD"            comment="The specified platform identity was previously valid but is no longer usable because the associated account context has changed or is no longer available."/>
+
+            <command name="xrCreatePlatformIdentityBD"/>
+            <command name="xrRequestPlatformAuthorizationAsyncBD"/>
+            <command name="xrRequestPlatformAuthorizationCompleteBD"/>
+            <command name="xrDestroyPlatformIdentityBD"/>
         </require>
     </extension>
 
@@ -24756,10 +25286,23 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROID_extension_797" number="797" type="instance" supported="disabled">
+    <extension name="XR_ANDROID_global_passthrough_dimming" number="797" type="instance" supported="openxr">
         <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_797_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_797&quot;" name="XR_ANDROID_EXTENSION_797_EXTENSION_NAME"/>
+            <enum value="1"                                                 name="XR_ANDROID_global_passthrough_dimming_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_global_passthrough_dimming&quot;" name="XR_ANDROID_GLOBAL_PASSTHROUGH_DIMMING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                      name="XR_TYPE_SYSTEM_GLOBAL_DIMMING_PROPERTIES_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                      name="XR_TYPE_EVENT_DATA_GLOBAL_DIMMING_LEVEL_CHANGED_ANDROID"/>
+            <enum offset="2" extends="XrStructureType"                      name="XR_TYPE_GLOBAL_DIMMING_FRAME_END_INFO_ANDROID"/>
+
+            <extend type="command" name="xrEndFrame" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED"/>
+
+            <type name="XrSystemGlobalDimmingPropertiesANDROID"/>
+            <type name="XrEventDataGlobalDimmingLevelChangedANDROID"/>
+            <type name="XrGlobalDimmingFrameEndInfoANDROID"/>
+
+            <command name="xrGetGlobalDimmingLevelANDROID"/>
+            <command name="xrEnumerateSupportedGlobalDimmingLevelsANDROID"/>
         </require>
     </extension>
 
@@ -24845,10 +25388,14 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_ANDROID_extension_807" number="807" type="instance" supported="disabled">
+    <extension name="XR_ANDROID_viewport_feathering" number="807" type="instance" supported="openxr">
         <require>
-            <enum value="1"                                    name="XR_ANDROID_extension_807_SPEC_VERSION"/>
-            <enum value="&quot;XR_ANDROID_extension_807&quot;" name="XR_ANDROID_EXTENSION_807_EXTENSION_NAME"/>
+            <enum value="1"                                          name="XR_ANDROID_viewport_feathering_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_viewport_feathering&quot;" name="XR_ANDROID_VIEWPORT_FEATHERING_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"               name="XR_TYPE_VIEWPORT_FEATHERING_CONFIG_VIEW_ANDROID"/>
+
+            <type name="XrViewportFeatheringConfigViewANDROID"/>
         </require>
     </extension>
 
@@ -24875,7 +25422,7 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
 
     <extension name="XR_EXT_spatial_container" number="811" type="instance" supported="openxr" ratified="openxr">
         <require>
-            <enum value="1"                                    name="XR_EXT_spatial_container_SPEC_VERSION"/>
+            <enum value="2"                                    name="XR_EXT_spatial_container_SPEC_VERSION"/>
             <enum value="&quot;XR_EXT_spatial_container&quot;" name="XR_EXT_SPATIAL_CONTAINER_EXTENSION_NAME"/>
 
             <type name="XrSessionCreateInfoSpatialContainersEXT"/>
@@ -25252,10 +25799,10 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         </require>
     </extension>
 
-    <extension name="XR_EXT_extension_849" number="849" type="instance" supported="disabled">
+    <extension name="XR_NV_extension_849" number="849" type="instance" supported="disabled">
         <require>
-            <enum value="1"                                name="XR_EXT_extension_849_SPEC_VERSION"/>
-            <enum value="&quot;XR_EXT_extension_849&quot;" name="XR_EXT_EXTENSION_849_EXTENSION_NAME"/>
+            <enum value="1"                               name="XR_NV_extension_849_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_849&quot;" name="XR_NV_EXTENSION_849_EXTENSION_NAME"/>
         </require>
     </extension>
 
@@ -26422,6 +26969,286 @@ typedef XrResult (XRAPI_PTR *<name>PFN_xrCreateApiLayerInstance</name>)(
         <require>
             <enum value="1"                                     name="XR_ANDROID_extension_1010_SPEC_VERSION"/>
             <enum value="&quot;XR_ANDROID_extension_1010&quot;" name="XR_ANDROID_EXTENSION_1010_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1011" number="1011" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1011_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1011&quot;" name="XR_EXT_EXTENSION_1011_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1012" number="1012" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1012_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1012&quot;" name="XR_EXT_EXTENSION_1012_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1013" number="1013" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1013_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1013&quot;" name="XR_EXT_EXTENSION_1013_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1014" number="1014" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1014_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1014&quot;" name="XR_EXT_EXTENSION_1014_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1015" number="1015" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1015_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1015&quot;" name="XR_EXT_EXTENSION_1015_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1016" number="1016" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1016_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1016&quot;" name="XR_EXT_EXTENSION_1016_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1017" number="1017" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1017_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1017&quot;" name="XR_EXT_EXTENSION_1017_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1018" number="1018" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1018_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1018&quot;" name="XR_EXT_EXTENSION_1018_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1019" number="1019" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1019_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1019&quot;" name="XR_EXT_EXTENSION_1019_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1020" number="1020" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1020_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1020&quot;" name="XR_EXT_EXTENSION_1020_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1021" number="1021" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1021_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1021&quot;" name="XR_EXT_EXTENSION_1021_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1022" number="1022" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1022_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1022&quot;" name="XR_EXT_EXTENSION_1022_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1023" number="1023" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1023_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1023&quot;" name="XR_EXT_EXTENSION_1023_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1024" number="1024" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1024_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1024&quot;" name="XR_EXT_EXTENSION_1024_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1025" number="1025" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1025_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1025&quot;" name="XR_EXT_EXTENSION_1025_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1026" number="1026" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1026_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1026&quot;" name="XR_EXT_EXTENSION_1026_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1027" number="1027" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1027_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1027&quot;" name="XR_EXT_EXTENSION_1027_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1028" number="1028" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1028_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1028&quot;" name="XR_EXT_EXTENSION_1028_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1029" number="1029" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1029_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1029&quot;" name="XR_EXT_EXTENSION_1029_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_EXT_extension_1030" number="1030" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                 name="XR_EXT_extension_1030_SPEC_VERSION"/>
+            <enum value="&quot;XR_EXT_extension_1030&quot;" name="XR_EXT_EXTENSION_1030_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1031" number="1031" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1031_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1031&quot;" name="XR_NV_EXTENSION_1031_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1032" number="1032" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1032_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1032&quot;" name="XR_NV_EXTENSION_1032_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1033" number="1033" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1033_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1033&quot;" name="XR_NV_EXTENSION_1033_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1034" number="1034" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1034_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1034&quot;" name="XR_NV_EXTENSION_1034_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1035" number="1035" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1035_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1035&quot;" name="XR_NV_EXTENSION_1035_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1036" number="1036" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1036_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1036&quot;" name="XR_NV_EXTENSION_1036_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1037" number="1037" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1037_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1037&quot;" name="XR_NV_EXTENSION_1037_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1038" number="1038" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1038_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1038&quot;" name="XR_NV_EXTENSION_1038_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1039" number="1039" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1039_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1039&quot;" name="XR_NV_EXTENSION_1039_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_NV_extension_1040" number="1040" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                name="XR_NV_extension_1040_SPEC_VERSION"/>
+            <enum value="&quot;XR_NV_extension_1040&quot;" name="XR_NV_EXTENSION_1040_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1041" number="1041" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1041_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1041&quot;" name="XR_HOLOLIGHT_EXTENSION_1041_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1042" number="1042" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1042_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1042&quot;" name="XR_HOLOLIGHT_EXTENSION_1042_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1043" number="1043" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1043_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1043&quot;" name="XR_HOLOLIGHT_EXTENSION_1043_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1044" number="1044" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1044_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1044&quot;" name="XR_HOLOLIGHT_EXTENSION_1044_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1045" number="1045" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1045_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1045&quot;" name="XR_HOLOLIGHT_EXTENSION_1045_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1046" number="1046" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1046_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1046&quot;" name="XR_HOLOLIGHT_EXTENSION_1046_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1047" number="1047" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1047_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1047&quot;" name="XR_HOLOLIGHT_EXTENSION_1047_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1048" number="1048" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1048_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1048&quot;" name="XR_HOLOLIGHT_EXTENSION_1048_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1049" number="1049" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1049_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1049&quot;" name="XR_HOLOLIGHT_EXTENSION_1049_EXTENSION_NAME"/>
+        </require>
+    </extension>
+
+    <extension name="XR_HOLOLIGHT_extension_1050" number="1050" type="instance" supported="disabled">
+        <require>
+            <enum value="1"                                       name="XR_HOLOLIGHT_extension_1050_SPEC_VERSION"/>
+            <enum value="&quot;XR_HOLOLIGHT_extension_1050&quot;" name="XR_HOLOLIGHT_EXTENSION_1050_EXTENSION_NAME"/>
         </require>
     </extension>
 

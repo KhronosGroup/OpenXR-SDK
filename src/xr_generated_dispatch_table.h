@@ -532,6 +532,12 @@ struct XrGeneratedDispatchTable {
     PFN_xrDestroyFaceTracker2FB DestroyFaceTracker2FB;
     PFN_xrGetFaceExpressionWeights2FB GetFaceExpressionWeights2FB;
 
+    // ---- XR_META_dynamic_object_tracker extension commands
+    PFN_xrCreateDynamicObjectTrackerMETA CreateDynamicObjectTrackerMETA;
+    PFN_xrDestroyDynamicObjectTrackerMETA DestroyDynamicObjectTrackerMETA;
+    PFN_xrSetDynamicObjectTrackedClassesMETA SetDynamicObjectTrackedClassesMETA;
+    PFN_xrGetSpaceDynamicObjectDataMETA GetSpaceDynamicObjectDataMETA;
+
     // ---- XR_META_spatial_entity_sharing extension commands
     PFN_xrShareSpacesMETA ShareSpacesMETA;
 
@@ -562,6 +568,16 @@ struct XrGeneratedDispatchTable {
     PFN_xrEnumerateInteractionRenderModelIdsEXT EnumerateInteractionRenderModelIdsEXT;
     PFN_xrEnumerateRenderModelSubactionPathsEXT EnumerateRenderModelSubactionPathsEXT;
     PFN_xrGetRenderModelPoseTopLevelUserPathEXT GetRenderModelPoseTopLevelUserPathEXT;
+
+    // ---- XR_QCOM_image_tracking extension commands
+    PFN_xrEnumerateImageTargetFormatsQCOM EnumerateImageTargetFormatsQCOM;
+    PFN_xrEnumerateImageTargetTrackingModesQCOM EnumerateImageTargetTrackingModesQCOM;
+    PFN_xrCreateImageTrackerQCOM CreateImageTrackerQCOM;
+    PFN_xrDestroyImageTrackerQCOM DestroyImageTrackerQCOM;
+    PFN_xrLocateTrackedImagesQCOM LocateTrackedImagesQCOM;
+    PFN_xrGetImageTargetFromTrackedImageQCOM GetImageTargetFromTrackedImageQCOM;
+    PFN_xrSetImageTargetTrackingModeQCOM SetImageTargetTrackingModeQCOM;
+    PFN_xrStopTrackingTrackedImageQCOM StopTrackingTrackedImageQCOM;
 
     // ---- XR_QCOM_tracking_optimization_settings extension commands
     PFN_xrSetTrackingOptimizationSettingsHintQCOM SetTrackingOptimizationSettingsHintQCOM;
@@ -798,6 +814,9 @@ struct XrGeneratedDispatchTable {
     PFN_xrUnshareAnchorANDROID UnshareAnchorANDROID;
 #endif // defined(XR_USE_PLATFORM_ANDROID)
 
+    // ---- XR_ANDROID_face_tracking_data_source extension commands
+    PFN_xrEnumerateFaceTrackingDataSourcesANDROID EnumerateFaceTrackingDataSourcesANDROID;
+
     // ---- XR_ANDROID_trackables_marker extension commands
     PFN_xrGetTrackableMarkerANDROID GetTrackableMarkerANDROID;
 
@@ -820,6 +839,10 @@ struct XrGeneratedDispatchTable {
     PFN_xrDestroySceneMeshSnapshotANDROID DestroySceneMeshSnapshotANDROID;
     PFN_xrGetAllSubmeshStatesANDROID GetAllSubmeshStatesANDROID;
     PFN_xrGetSubmeshDataANDROID GetSubmeshDataANDROID;
+
+    // ---- XR_ANDROID_light_estimation_cubemap extension commands
+    PFN_xrEnumerateCubemapLightingResolutionsANDROID EnumerateCubemapLightingResolutionsANDROID;
+    PFN_xrEnumerateCubemapLightingColorFormatsANDROID EnumerateCubemapLightingColorFormatsANDROID;
 
     // ---- XR_EXT_spatial_entity extension commands
     PFN_xrEnumerateSpatialCapabilitiesEXT EnumerateSpatialCapabilitiesEXT;
@@ -845,6 +868,12 @@ struct XrGeneratedDispatchTable {
 
     // ---- XR_EXT_stationary_reference_space extension commands
     PFN_xrGetStationaryReferenceSpaceGenerationIdEXT GetStationaryReferenceSpaceGenerationIdEXT;
+
+    // ---- XR_BD_platform_identity_auth extension commands
+    PFN_xrCreatePlatformIdentityBD CreatePlatformIdentityBD;
+    PFN_xrRequestPlatformAuthorizationAsyncBD RequestPlatformAuthorizationAsyncBD;
+    PFN_xrRequestPlatformAuthorizationCompleteBD RequestPlatformAuthorizationCompleteBD;
+    PFN_xrDestroyPlatformIdentityBD DestroyPlatformIdentityBD;
 
     // ---- XR_BD_camera_image extension commands
     PFN_xrEnumerateAvailableCamerasBD EnumerateAvailableCamerasBD;
@@ -915,6 +944,10 @@ struct XrGeneratedDispatchTable {
     // ---- XR_ANDROID_spatial_anchor_space extension commands
     PFN_xrCreateSpatialAnchorSpaceANDROID CreateSpatialAnchorSpaceANDROID;
     PFN_xrCreateSpatialAnchorSpaceFromIdANDROID CreateSpatialAnchorSpaceFromIdANDROID;
+
+    // ---- XR_ANDROID_global_passthrough_dimming extension commands
+    PFN_xrGetGlobalDimmingLevelANDROID GetGlobalDimmingLevelANDROID;
+    PFN_xrEnumerateSupportedGlobalDimmingLevelsANDROID EnumerateSupportedGlobalDimmingLevelsANDROID;
 
     // ---- XR_ANDROID_geospatial_anchor extension commands
     PFN_xrCreateGeospatialAnchorANDROID CreateGeospatialAnchorANDROID;

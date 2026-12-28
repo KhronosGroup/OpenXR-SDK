@@ -53,7 +53,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <type name="XrHandForearmJointULTRALEAP"/>
             <type name="XR_HAND_FOREARM_JOINT_COUNT_ULTRALEAP"/>
 
-            <enum offset="0" extends="XrHandJointSetEXT" name="XR_HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP"/>
+            <enum offset="0" extends="XrHandJointSetEXT" name="XR_HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP" comment="The same as ename:XR_HAND_JOINT_SET_DEFAULT_EXT, plus a joint representing the user's elbow, ename:XR_HAND_FOREARM_JOINT_ELBOW_ULTRALEAP."/>
         </require>
     </extension>
     </extensions>

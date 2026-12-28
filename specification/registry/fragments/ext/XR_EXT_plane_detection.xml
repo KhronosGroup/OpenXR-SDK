@@ -59,7 +59,7 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <member values="XR_TYPE_PLANE_DETECTOR_LOCATIONS_EXT"><type>XrStructureType</type>                <name>type</name></member>
             <member><type>void</type>*                                                                        <name>next</name></member>
             <member optional="true"><type>uint32_t</type>                                                     <name>planeLocationCapacityInput</name></member>
-            <member optional="true"><type>uint32_t</type>                                      	              <name>planeLocationCountOutput</name></member>
+            <member optional="true"><type>uint32_t</type>                                                     <name>planeLocationCountOutput</name></member>
             <member optional="true" len="planeLocationCapacityInput"><type>XrPlaneDetectorLocationEXT</type>* <name>planeLocations</name></member>
         </type>
 
@@ -99,11 +99,11 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </enums>
 
     <enums name="XrPlaneDetectionStateEXT" type="enum">
-        <enum value="0"   name="XR_PLANE_DETECTION_STATE_NONE_EXT"/>
-        <enum value="1"   name="XR_PLANE_DETECTION_STATE_PENDING_EXT"/>
-        <enum value="2"   name="XR_PLANE_DETECTION_STATE_DONE_EXT"/>
-        <enum value="3"   name="XR_PLANE_DETECTION_STATE_ERROR_EXT"/>
-        <enum value="4"   name="XR_PLANE_DETECTION_STATE_FATAL_EXT"/>
+        <enum value="0"   name="XR_PLANE_DETECTION_STATE_NONE_EXT"    comment="The plane detector is not actively looking for planes; call flink:xrBeginPlaneDetectionEXT to start detection."/>
+        <enum value="1"   name="XR_PLANE_DETECTION_STATE_PENDING_EXT" comment="This plane detector is currently looking for planes but not yet ready with results; call flink:xrGetPlaneDetectionsEXT again, or call flink:xrBeginPlaneDetectionEXT to restart with new filter parameters."/>
+        <enum value="2"   name="XR_PLANE_DETECTION_STATE_DONE_EXT"    comment="This plane detector has finished and results may: now be retrieved. The results are valid until flink:xrBeginPlaneDetectionEXT or flink:xrDestroyPlaneDetectorEXT are called."/>
+        <enum value="3"   name="XR_PLANE_DETECTION_STATE_ERROR_EXT"   comment="An error occurred. The query may: be tried again."/>
+        <enum value="4"   name="XR_PLANE_DETECTION_STATE_FATAL_EXT"   comment="An error occurred. The query must: not be tried again."/>
     </enums>
 
     <enums name="XrPlaneDetectorOrientationEXT" type="enum">
@@ -146,14 +146,14 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
             <param><type>XrPlaneDetectionStateEXT</type>* <name>state</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_CALL_ORDER_INVALID,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SPACE_NOT_LOCATABLE_EXT,XR_ERROR_TIME_INVALID,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetPlaneDetectionsEXT</name></proto>
             <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
             <param>const <type>XrPlaneDetectorGetInfoEXT</type>* <name>info</name></param>
             <param><type>XrPlaneDetectorLocationsEXT</type>* <name>locations</name></param>
         </command>
 
-        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_VALIDATION_FAILURE">
             <proto><type>XrResult</type> <name>xrGetPlanePolygonBufferEXT</name></proto>
             <param><type>XrPlaneDetectorEXT</type> <name>planeDetector</name></param>
             <param><type>uint64_t</type> <name>planeId</name></param>

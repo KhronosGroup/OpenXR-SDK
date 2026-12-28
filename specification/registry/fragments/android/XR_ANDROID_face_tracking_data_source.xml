@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type name="XrFaceTrackingDataSourceANDROID" category="enum"/>
+
+        <type category="struct" name="XrFaceTrackingDataSourceInfoANDROID" structextends="XrFaceTrackerCreateInfoANDROID">
+            <member values="XR_TYPE_FACE_TRACKING_DATA_SOURCE_INFO_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                                             <name>next</name></member>
+            <member><type>uint32_t</type>                                                                <name>requestedDataSourceCount</name></member>
+            <member len="requestedDataSourceCount">const <type>XrFaceTrackingDataSourceANDROID</type>*   <name>requestedDataSources</name></member>
+        </type>
+        <type category="struct" name="XrFaceTrackingDataSourceStateANDROID" structextends="XrFaceStateANDROID">
+            <member values="XR_TYPE_FACE_TRACKING_DATA_SOURCE_STATE_ANDROID"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                           <name>next</name></member>
+            <member><type>XrFaceTrackingDataSourceANDROID</type> <name>dataSource</name></member>
+        </type>
+    </types>
+
+    <enums name="XrFaceTrackingDataSourceANDROID" type="enum">
+        <enum value="1"   name="XR_FACE_TRACKING_DATA_SOURCE_IMAGE_ANDROID"      comment="Indicates that this config uses image data"/>
+        <enum value="2"   name="XR_FACE_TRACKING_DATA_SOURCE_AUDIO_ANDROID"      comment="Indicates that this config uses audio data"/>
+        <enum value="3"   name="XR_FACE_TRACKING_DATA_SOURCE_MULTIMODAL_ANDROID" comment="Indicates that this config uses image and audio data"/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SIZE_INSUFFICIENT,XR_ERROR_SYSTEM_INVALID,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrEnumerateFaceTrackingDataSourcesANDROID</name></proto>
+            <param><type>XrInstance</type> <name>instance</name></param>
+            <param><type>XrSystemId</type> <name>systemId</name></param>
+            <param optional="true"><type>uint32_t</type> <name>supportedDataSourceCapacityInput</name></param>
+            <param><type>uint32_t</type>* <name>supportedDataSourceCountOutput</name></param>
+            <param optional="true" len="supportedDataSourceCapacityInput"><type>XrFaceTrackingDataSourceANDROID</type>* <name>supportedDataSources</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_ANDROID_face_tracking_data_source" number="707" type="instance" supported="openxr" depends="XR_ANDROID_face_tracking">
+        <require>
+            <enum value="1"                                                name="XR_ANDROID_face_tracking_data_source_SPEC_VERSION"/>
+            <enum value="&quot;XR_ANDROID_face_tracking_data_source&quot;" name="XR_ANDROID_FACE_TRACKING_DATA_SOURCE_EXTENSION_NAME"/>
+
+            <enum offset="0" extends="XrStructureType"                     name="XR_TYPE_FACE_TRACKING_DATA_SOURCE_INFO_ANDROID"/>
+            <enum offset="1" extends="XrStructureType"                     name="XR_TYPE_FACE_TRACKING_DATA_SOURCE_STATE_ANDROID"/>
+
+            <type name="XrFaceTrackingDataSourceANDROID"/>
+            <type name="XrFaceTrackingDataSourceInfoANDROID"/>
+            <type name="XrFaceTrackingDataSourceStateANDROID"/>
+
+            <command name="xrEnumerateFaceTrackingDataSourcesANDROID"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

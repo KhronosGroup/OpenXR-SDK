@@ -12,10 +12,10 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
     </types>
 
     <enums name="XrAndroidThreadTypeKHR" type="enum" comment="Android Thread Types">
-        <enum value="1"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_MAIN_KHR"/>
-        <enum value="2"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_WORKER_KHR"/>
-        <enum value="3"   name="XR_ANDROID_THREAD_TYPE_RENDERER_MAIN_KHR"/>
-        <enum value="4"   name="XR_ANDROID_THREAD_TYPE_RENDERER_WORKER_KHR"/>
+        <enum value="1"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_MAIN_KHR"   comment="Hints the XR runtime that the thread is doing time critical CPU tasks."/>
+        <enum value="2"   name="XR_ANDROID_THREAD_TYPE_APPLICATION_WORKER_KHR" comment="Hints the XR runtime that the thread is doing background CPU tasks."/>
+        <enum value="3"   name="XR_ANDROID_THREAD_TYPE_RENDERER_MAIN_KHR"      comment="Hints the XR runtime that the thread is doing time critical graphics device tasks."/>
+        <enum value="4"   name="XR_ANDROID_THREAD_TYPE_RENDERER_WORKER_KHR"    comment="Hints the XR runtime that the thread is doing background graphics device tasks."/>
     </enums>
 
     <commands>

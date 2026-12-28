@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <enums name="XrDynamicObjectClassMETA" type="enum">
+    </enums>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrDynamicObjectTrackerMETA</name>)</type>
+
+        <type name="XrDynamicObjectClassMETA" category="enum"/>
+
+        <type category="struct" name="XrSystemDynamicObjectTrackerPropertiesMETA" structextends="XrSystemProperties" returnedonly="true">
+            <member values="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_TRACKER_PROPERTIES_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*    <name>next</name></member>
+            <member><type>XrBool32</type> <name>supportsDynamicObjectTracker</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectTrackerCreateInfoMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_TRACKER_CREATE_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectTrackedClassesSetInfoMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_TRACKED_CLASSES_SET_INFO_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                                      <name>next</name></member>
+            <member><type>uint32_t</type>                                         <name>classCount</name></member>
+            <member len="classCount">const <type>XrDynamicObjectClassMETA</type>* <name>classes</name></member>
+        </type>
+
+        <type category="struct" name="XrDynamicObjectDataMETA">
+            <member values="XR_TYPE_DYNAMIC_OBJECT_DATA_META"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                    <name>next</name></member>
+            <member><type>XrDynamicObjectClassMETA</type> <name>classType</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataDynamicObjectTrackerCreateResultMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_TRACKER_CREATE_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrDynamicObjectTrackerMETA</type> <name>handle</name></member>
+            <member><type>XrResult</type>                   <name>result</name></member>
+        </type>
+
+        <type category="struct" name="XrEventDataDynamicObjectSetTrackedClassesResultMETA" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_SET_TRACKED_CLASSES_RESULT_META"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                <name>next</name></member>
+            <member><type>XrDynamicObjectTrackerMETA</type> <name>handle</name></member>
+            <member><type>XrResult</type>                   <name>result</name></member>
+        </type>
+    </types>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreateDynamicObjectTrackerMETA</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrDynamicObjectTrackerCreateInfoMETA</type>* <name>createInfo</name></param>
+            <param><type>XrDynamicObjectTrackerMETA</type>* <name>dynamicObjectTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyDynamicObjectTrackerMETA</name></proto>
+            <param externsync="true_with_children"><type>XrDynamicObjectTrackerMETA</type> <name>dynamicObjectTracker</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrSetDynamicObjectTrackedClassesMETA</name></proto>
+            <param><type>XrDynamicObjectTrackerMETA</type> <name>dynamicObjectTracker</name></param>
+            <param>const <type>XrDynamicObjectTrackedClassesSetInfoMETA</type>* <name>setInfo</name></param>
+        </command>
+
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FEATURE_UNSUPPORTED,XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrGetSpaceDynamicObjectDataMETA</name></proto>
+            <param><type>XrSpace</type> <name>space</name></param>
+            <param><type>XrDynamicObjectDataMETA</type>* <name>dynamicObjectData</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_META_dynamic_object_tracker" number="289" type="instance" supported="openxr">
+        <require>
+            <enum value="1"                                          name="XR_META_dynamic_object_tracker_SPEC_VERSION"/>
+            <enum value="&quot;XR_META_dynamic_object_tracker&quot;" name="XR_META_DYNAMIC_OBJECT_TRACKER_EXTENSION_NAME"/>
+
+            <type name="XrDynamicObjectTrackerMETA"/>
+            <type name="XrDynamicObjectClassMETA"/>
+
+            <enum offset="0" extends="XrObjectType" name="XR_OBJECT_TYPE_DYNAMIC_OBJECT_TRACKER_META" comment="XrDynamicObjectTrackerMETA"/>
+
+            <type name="XrSystemDynamicObjectTrackerPropertiesMETA"/>
+            <type name="XrDynamicObjectTrackerCreateInfoMETA"/>
+            <type name="XrDynamicObjectTrackedClassesSetInfoMETA"/>
+            <type name="XrEventDataDynamicObjectTrackerCreateResultMETA"/>
+            <type name="XrEventDataDynamicObjectSetTrackedClassesResultMETA"/>
+
+            <enum offset="1" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_TRACKER_CREATE_INFO_META"/>
+            <enum offset="2" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_TRACKED_CLASSES_SET_INFO_META"/>
+            <enum offset="3" extends="XrStructureType" name="XR_TYPE_DYNAMIC_OBJECT_DATA_META"/>
+            <enum offset="4" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_TRACKER_CREATE_RESULT_META"/>
+            <enum offset="5" extends="XrStructureType" name="XR_TYPE_EVENT_DATA_DYNAMIC_OBJECT_SET_TRACKED_CLASSES_RESULT_META"/>
+            <enum offset="6" extends="XrStructureType" name="XR_TYPE_SYSTEM_DYNAMIC_OBJECT_TRACKER_PROPERTIES_META"/>
+
+            <command name="xrCreateDynamicObjectTrackerMETA"/>
+            <command name="xrDestroyDynamicObjectTrackerMETA"/>
+            <command name="xrSetDynamicObjectTrackedClassesMETA"/>
+        </require>
+        <require depends="XR_FB_spatial_entity">
+            <type name="XrDynamicObjectDataMETA"/>
+
+            <enum offset="7" extends="XrSpaceComponentTypeFB" name="XR_SPACE_COMPONENT_TYPE_DYNAMIC_OBJECT_DATA_META" comment="Dynamic Object Data specific to the detected object"/>
+
+            <command name="xrGetSpaceDynamicObjectDataMETA"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

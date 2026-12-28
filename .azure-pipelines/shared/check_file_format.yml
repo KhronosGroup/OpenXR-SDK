@@ -5,7 +5,7 @@ jobs:
     displayName: "Check file formatting"
     pool:
       vmImage: "ubuntu-latest"
-    container: khronosgroup/docker-images:openxr-sdk.20240924@sha256:5e6a6f5d72dc4a20d5c33f12550fdd9b6a1206e94d6cf1382e0697a5726c424c
+    container: khronosgroup/docker-images:openxr-sdk.20261026.1@sha256:f51c94d7da52bd59952a447cfbdcd9a85499681d4cd8c446d2964781318367b3
 
     steps:
       - script: ./file_format.sh

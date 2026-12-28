@@ -42,7 +42,7 @@ function(glsl_spv_shader)
                 #--nan-clamp #
                 -x # output as hex
                 -o "${_glsl_spv_OUTPUT}" #
-                $<$<CONFIG:Debug,RelWithDebInfo>:-gVS> #
+                $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:-gVS> #
                 $<$<CONFIG:Debug>:-Od> #
                 $<$<CONFIG:Release>:-g0> #
                 "--target-env" "${_glsl_spv_TARGET_ENV}" #

@@ -14,7 +14,8 @@
             "cacheVariables": {
                 "DYNAMIC_LOADER": true,
                 "INSTALL_TO_ARCHITECTURE_PREFIXES": true,
-                "BUILD_ALL_EXTENSIONS": true
+                "BUILD_ALL_EXTENSIONS": true,
+                "CMAKE_COMPILE_WARNING_AS_ERROR": true
             },
             "condition": {
                 "type": "equals",
@@ -73,7 +74,8 @@
             "installDir": "$env{INSTALL_DIR}",
             "cacheVariables": {
                 "DYNAMIC_LOADER": false,
-                "BUILD_ALL_EXTENSIONS": true
+                "BUILD_ALL_EXTENSIONS": true,
+                "CMAKE_COMPILE_WARNING_AS_ERROR": true
             },
             "condition": {
                 "type": "equals",

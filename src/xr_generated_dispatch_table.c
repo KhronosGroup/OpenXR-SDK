@@ -526,6 +526,12 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
     (get_inst_proc_addr(instance, "xrDestroyFaceTracker2FB", (PFN_xrVoidFunction*)&table->DestroyFaceTracker2FB));
     (get_inst_proc_addr(instance, "xrGetFaceExpressionWeights2FB", (PFN_xrVoidFunction*)&table->GetFaceExpressionWeights2FB));
 
+    // ---- XR_META_dynamic_object_tracker extension commands
+    (get_inst_proc_addr(instance, "xrCreateDynamicObjectTrackerMETA", (PFN_xrVoidFunction*)&table->CreateDynamicObjectTrackerMETA));
+    (get_inst_proc_addr(instance, "xrDestroyDynamicObjectTrackerMETA", (PFN_xrVoidFunction*)&table->DestroyDynamicObjectTrackerMETA));
+    (get_inst_proc_addr(instance, "xrSetDynamicObjectTrackedClassesMETA", (PFN_xrVoidFunction*)&table->SetDynamicObjectTrackedClassesMETA));
+    (get_inst_proc_addr(instance, "xrGetSpaceDynamicObjectDataMETA", (PFN_xrVoidFunction*)&table->GetSpaceDynamicObjectDataMETA));
+
     // ---- XR_META_spatial_entity_sharing extension commands
     (get_inst_proc_addr(instance, "xrShareSpacesMETA", (PFN_xrVoidFunction*)&table->ShareSpacesMETA));
 
@@ -556,6 +562,16 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
     (get_inst_proc_addr(instance, "xrEnumerateInteractionRenderModelIdsEXT", (PFN_xrVoidFunction*)&table->EnumerateInteractionRenderModelIdsEXT));
     (get_inst_proc_addr(instance, "xrEnumerateRenderModelSubactionPathsEXT", (PFN_xrVoidFunction*)&table->EnumerateRenderModelSubactionPathsEXT));
     (get_inst_proc_addr(instance, "xrGetRenderModelPoseTopLevelUserPathEXT", (PFN_xrVoidFunction*)&table->GetRenderModelPoseTopLevelUserPathEXT));
+
+    // ---- XR_QCOM_image_tracking extension commands
+    (get_inst_proc_addr(instance, "xrEnumerateImageTargetFormatsQCOM", (PFN_xrVoidFunction*)&table->EnumerateImageTargetFormatsQCOM));
+    (get_inst_proc_addr(instance, "xrEnumerateImageTargetTrackingModesQCOM", (PFN_xrVoidFunction*)&table->EnumerateImageTargetTrackingModesQCOM));
+    (get_inst_proc_addr(instance, "xrCreateImageTrackerQCOM", (PFN_xrVoidFunction*)&table->CreateImageTrackerQCOM));
+    (get_inst_proc_addr(instance, "xrDestroyImageTrackerQCOM", (PFN_xrVoidFunction*)&table->DestroyImageTrackerQCOM));
+    (get_inst_proc_addr(instance, "xrLocateTrackedImagesQCOM", (PFN_xrVoidFunction*)&table->LocateTrackedImagesQCOM));
+    (get_inst_proc_addr(instance, "xrGetImageTargetFromTrackedImageQCOM", (PFN_xrVoidFunction*)&table->GetImageTargetFromTrackedImageQCOM));
+    (get_inst_proc_addr(instance, "xrSetImageTargetTrackingModeQCOM", (PFN_xrVoidFunction*)&table->SetImageTargetTrackingModeQCOM));
+    (get_inst_proc_addr(instance, "xrStopTrackingTrackedImageQCOM", (PFN_xrVoidFunction*)&table->StopTrackingTrackedImageQCOM));
 
     // ---- XR_QCOM_tracking_optimization_settings extension commands
     (get_inst_proc_addr(instance, "xrSetTrackingOptimizationSettingsHintQCOM", (PFN_xrVoidFunction*)&table->SetTrackingOptimizationSettingsHintQCOM));
@@ -792,6 +808,9 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
     (get_inst_proc_addr(instance, "xrUnshareAnchorANDROID", (PFN_xrVoidFunction*)&table->UnshareAnchorANDROID));
 #endif // defined(XR_USE_PLATFORM_ANDROID)
 
+    // ---- XR_ANDROID_face_tracking_data_source extension commands
+    (get_inst_proc_addr(instance, "xrEnumerateFaceTrackingDataSourcesANDROID", (PFN_xrVoidFunction*)&table->EnumerateFaceTrackingDataSourcesANDROID));
+
     // ---- XR_ANDROID_trackables_marker extension commands
     (get_inst_proc_addr(instance, "xrGetTrackableMarkerANDROID", (PFN_xrVoidFunction*)&table->GetTrackableMarkerANDROID));
 
@@ -814,6 +833,10 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
     (get_inst_proc_addr(instance, "xrDestroySceneMeshSnapshotANDROID", (PFN_xrVoidFunction*)&table->DestroySceneMeshSnapshotANDROID));
     (get_inst_proc_addr(instance, "xrGetAllSubmeshStatesANDROID", (PFN_xrVoidFunction*)&table->GetAllSubmeshStatesANDROID));
     (get_inst_proc_addr(instance, "xrGetSubmeshDataANDROID", (PFN_xrVoidFunction*)&table->GetSubmeshDataANDROID));
+
+    // ---- XR_ANDROID_light_estimation_cubemap extension commands
+    (get_inst_proc_addr(instance, "xrEnumerateCubemapLightingResolutionsANDROID", (PFN_xrVoidFunction*)&table->EnumerateCubemapLightingResolutionsANDROID));
+    (get_inst_proc_addr(instance, "xrEnumerateCubemapLightingColorFormatsANDROID", (PFN_xrVoidFunction*)&table->EnumerateCubemapLightingColorFormatsANDROID));
 
     // ---- XR_EXT_spatial_entity extension commands
     (get_inst_proc_addr(instance, "xrEnumerateSpatialCapabilitiesEXT", (PFN_xrVoidFunction*)&table->EnumerateSpatialCapabilitiesEXT));
@@ -839,6 +862,12 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
 
     // ---- XR_EXT_stationary_reference_space extension commands
     (get_inst_proc_addr(instance, "xrGetStationaryReferenceSpaceGenerationIdEXT", (PFN_xrVoidFunction*)&table->GetStationaryReferenceSpaceGenerationIdEXT));
+
+    // ---- XR_BD_platform_identity_auth extension commands
+    (get_inst_proc_addr(instance, "xrCreatePlatformIdentityBD", (PFN_xrVoidFunction*)&table->CreatePlatformIdentityBD));
+    (get_inst_proc_addr(instance, "xrRequestPlatformAuthorizationAsyncBD", (PFN_xrVoidFunction*)&table->RequestPlatformAuthorizationAsyncBD));
+    (get_inst_proc_addr(instance, "xrRequestPlatformAuthorizationCompleteBD", (PFN_xrVoidFunction*)&table->RequestPlatformAuthorizationCompleteBD));
+    (get_inst_proc_addr(instance, "xrDestroyPlatformIdentityBD", (PFN_xrVoidFunction*)&table->DestroyPlatformIdentityBD));
 
     // ---- XR_BD_camera_image extension commands
     (get_inst_proc_addr(instance, "xrEnumerateAvailableCamerasBD", (PFN_xrVoidFunction*)&table->EnumerateAvailableCamerasBD));
@@ -909,6 +938,10 @@ void GeneratedXrPopulateDispatchTable(struct XrGeneratedDispatchTable *table,
     // ---- XR_ANDROID_spatial_anchor_space extension commands
     (get_inst_proc_addr(instance, "xrCreateSpatialAnchorSpaceANDROID", (PFN_xrVoidFunction*)&table->CreateSpatialAnchorSpaceANDROID));
     (get_inst_proc_addr(instance, "xrCreateSpatialAnchorSpaceFromIdANDROID", (PFN_xrVoidFunction*)&table->CreateSpatialAnchorSpaceFromIdANDROID));
+
+    // ---- XR_ANDROID_global_passthrough_dimming extension commands
+    (get_inst_proc_addr(instance, "xrGetGlobalDimmingLevelANDROID", (PFN_xrVoidFunction*)&table->GetGlobalDimmingLevelANDROID));
+    (get_inst_proc_addr(instance, "xrEnumerateSupportedGlobalDimmingLevelsANDROID", (PFN_xrVoidFunction*)&table->EnumerateSupportedGlobalDimmingLevelsANDROID));
 
     // ---- XR_ANDROID_geospatial_anchor extension commands
     (get_inst_proc_addr(instance, "xrCreateGeospatialAnchorANDROID", (PFN_xrVoidFunction*)&table->CreateGeospatialAnchorANDROID));

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+<fragment>
+    <comment>
+Copyright (c) 2017-2026 The Khronos Group Inc.
+
+SPDX-License-Identifier: Apache-2.0 OR MIT
+    </comment>
+
+    <types>
+        <type category="handle" parent="XrSession"><type>XR_DEFINE_HANDLE</type>(<name>XrPlatformIdentityBD</name>)</type>
+
+        <type name="XrPlatformAuthorizationStateBD" category="enum"/>
+        <type name="XrPlatformIdentityInvalidationReasonBD" category="enum"/>
+
+        <type category="struct" name="XrPlatformIdentityRequestInfoBD">
+            <member values="XR_TYPE_PLATFORM_IDENTITY_REQUEST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrPlatformAuthorizationRequestInfoBD">
+            <member values="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_INFO_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>* <name>next</name></member>
+        </type>
+        <type category="struct" name="XrPlatformAuthorizationRequestCompletionBD" parentstruct="XrFutureCompletionBaseHeaderEXT">
+            <member values="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_COMPLETION_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member><type>void</type>*                            <name>next</name></member>
+            <member><type>XrResult</type>                         <name>futureResult</name></member>
+            <member><type>XrPlatformAuthorizationStateBD</type>   <name>state</name></member>
+        </type>
+        <type category="struct" name="XrEventDataPlatformAuthorizationStateBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PLATFORM_AUTHORIZATION_STATE_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                     <name>next</name></member>
+            <member><type>XrPlatformIdentityBD</type>            <name>identity</name></member>
+            <member><type>XrPlatformAuthorizationStateBD</type>  <name>state</name></member>
+        </type>
+        <type category="struct" name="XrEventDataPlatformIdentityInvalidatedBD" parentstruct="XrEventDataBaseHeader" returnedonly="true">
+            <member values="XR_TYPE_EVENT_DATA_PLATFORM_IDENTITY_INVALIDATED_BD"><type>XrStructureType</type> <name>type</name></member>
+            <member>const <type>void</type>*                              <name>next</name></member>
+            <member><type>XrPlatformIdentityBD</type>                     <name>identity</name></member>
+            <member><type>XrPlatformIdentityInvalidationReasonBD</type>   <name>reason</name></member>
+        </type>
+    </types>
+
+    <enums name="XrPlatformAuthorizationStateBD" type="enum">
+        <enum value="0"   name="XR_PLATFORM_AUTHORIZATION_STATE_NOT_AUTHORIZED_BD" comment="The platform identity is not authorized for platform-account-related functionality."/>
+        <enum value="1"   name="XR_PLATFORM_AUTHORIZATION_STATE_AUTHORIZED_BD"     comment="The platform identity is authorized for platform-account-related functionality."/>
+    </enums>
+
+    <enums name="XrPlatformIdentityInvalidationReasonBD" type="enum">
+        <enum value="0"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_UNKNOWN_BD"         comment="The invalidation reason is unknown or unspecified."/>
+        <enum value="1"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_SIGNED_OUT_BD"      comment="The associated platform account was signed out."/>
+        <enum value="2"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_ACCOUNT_CHANGED_BD" comment="The associated platform account changed."/>
+        <enum value="3"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_REAUTH_REQUIRED_BD" comment="The runtime requires re-establishment of the account context before creation or use of a new identity."/>
+        <enum value="4"   name="XR_PLATFORM_IDENTITY_INVALIDATION_REASON_PLATFORM_POLICY_BD" comment="The identity was invalidated by platform policy."/>
+    </enums>
+
+    <commands>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_LIMIT_REACHED,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PLATFORM_ACCOUNT_NOT_SIGNED_IN_BD,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrCreatePlatformIdentityBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param>const <type>XrPlatformIdentityRequestInfoBD</type>* <name>requestInfo</name></param>
+            <param><type>XrPlatformIdentityBD</type>* <name>identity</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_OUT_OF_MEMORY,XR_ERROR_PLATFORM_IDENTITY_INVALIDATED_BD,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestPlatformAuthorizationAsyncBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrPlatformIdentityBD</type> <name>identity</name></param>
+            <param>const <type>XrPlatformAuthorizationRequestInfoBD</type>* <name>requestInfo</name></param>
+            <param><type>XrFutureEXT</type>* <name>future</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS,XR_SESSION_LOSS_PENDING" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_FUTURE_INVALID_EXT,XR_ERROR_FUTURE_PENDING_EXT,XR_ERROR_HANDLE_INVALID,XR_ERROR_INSTANCE_LOST,XR_ERROR_RUNTIME_FAILURE,XR_ERROR_SESSION_LOST,XR_ERROR_VALIDATION_FAILURE">
+            <proto><type>XrResult</type> <name>xrRequestPlatformAuthorizationCompleteBD</name></proto>
+            <param><type>XrSession</type> <name>session</name></param>
+            <param><type>XrFutureEXT</type> <name>future</name></param>
+            <param><type>XrPlatformAuthorizationRequestCompletionBD</type>* <name>completion</name></param>
+        </command>
+        <command successcodes="XR_SUCCESS" errorcodes="XR_ERROR_FUNCTION_UNSUPPORTED,XR_ERROR_HANDLE_INVALID,XR_ERROR_RUNTIME_FAILURE">
+            <proto><type>XrResult</type> <name>xrDestroyPlatformIdentityBD</name></proto>
+            <param externsync="true_with_children"><type>XrPlatformIdentityBD</type> <name>identity</name></param>
+        </command>
+    </commands>
+
+    <extensions>
+    <extension name="XR_BD_platform_identity_auth" number="751" type="instance" supported="openxr" depends="XR_EXT_future">
+        <require>
+            <enum value="1"                                        name="XR_BD_platform_identity_auth_SPEC_VERSION"/>
+            <enum value="&quot;XR_BD_platform_identity_auth&quot;" name="XR_BD_PLATFORM_IDENTITY_AUTH_EXTENSION_NAME"/>
+
+            <type name="XrPlatformIdentityBD"/>
+            <type name="XrPlatformIdentityRequestInfoBD"/>
+            <type name="XrPlatformAuthorizationRequestInfoBD"/>
+            <type name="XrPlatformAuthorizationRequestCompletionBD"/>
+            <type name="XrPlatformAuthorizationStateBD"/>
+            <type name="XrPlatformIdentityInvalidationReasonBD"/>
+            <type name="XrEventDataPlatformAuthorizationStateBD"/>
+            <type name="XrEventDataPlatformIdentityInvalidatedBD"/>
+
+            <enum offset="0"         extends="XrObjectType"    name="XR_OBJECT_TYPE_PLATFORM_IDENTITY_BD"                  comment="XrPlatformIdentityBD"/>
+            <enum offset="0"         extends="XrStructureType" name="XR_TYPE_PLATFORM_IDENTITY_REQUEST_INFO_BD"/>
+            <enum offset="1"         extends="XrStructureType" name="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_INFO_BD"/>
+            <enum offset="4"         extends="XrStructureType" name="XR_TYPE_PLATFORM_AUTHORIZATION_REQUEST_COMPLETION_BD"/>
+            <enum offset="2"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_PLATFORM_AUTHORIZATION_STATE_BD"/>
+            <enum offset="3"         extends="XrStructureType" name="XR_TYPE_EVENT_DATA_PLATFORM_IDENTITY_INVALIDATED_BD"/>
+
+            <enum offset="0" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_ACCOUNT_NOT_SIGNED_IN_BD"           comment="No platform account is currently signed in; therefore, no platform identity is available."/>
+            <enum offset="1" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_AUTHORIZATION_REQUIRED_BD"          comment="The specified platform identity has not been authorized for platform-account-related functionality, or that authorization has been revoked."/>
+            <enum offset="2" dir="-" extends="XrResult"        name="XR_ERROR_PLATFORM_IDENTITY_INVALIDATED_BD"            comment="The specified platform identity was previously valid but is no longer usable because the associated account context has changed or is no longer available."/>
+
+            <command name="xrCreatePlatformIdentityBD"/>
+            <command name="xrRequestPlatformAuthorizationAsyncBD"/>
+            <command name="xrRequestPlatformAuthorizationCompleteBD"/>
+            <command name="xrDestroyPlatformIdentityBD"/>
+        </require>
+    </extension>
+    </extensions>
+</fragment>

@@ -21,6 +21,137 @@ along with any public pull requests that have been accepted.
 In this repository in particular, since it is primarily software,
 pull requests may be integrated as they are accepted even between periodic updates.
 
+## OpenXR SDK 1.1.67 (2026-12-26)
+
+This release contains a variety of small improvements, including a refactor to
+improve reliability and consistency of the API layers. It now also ships the
+registry split into fragment XML files per extension in addition to the full
+merged `xr.xml` as before.
+
+Note that specification release 1.1.66 was skipped to keep up with
+a monthly increment for the patch version component.
+
+- SDK
+  - Fix: Avoid non-critical errors from `std::filesystem` throwing exceptions
+    during runtime load.
+    ([internal MR 4576](https://gitlab.khronos.org/openxr/openxr/merge_requests/4576),
+    [internal issue 2757](https://gitlab.khronos.org/openxr/openxr/issues/2757),
+    [OpenXR-SDK-Source issue 603](https://github.com/KhronosGroup/OpenXR-SDK-Source/issues/603))
+  - Fix: Use a generator expression compatible with CMake 3.16 for the glslang
+    debug flag when compiling shaders.
+    ([internal MR 4592](https://gitlab.khronos.org/openxr/openxr/merge_requests/4592))
+  - Fix: Avoid undefined behavior in `CmdBuffer::Wait` when a Vulkan fence wait
+    fails, by waiting indefinitely for the fence instead of retrying with a one-
+    second timeout.
+    ([internal MR 4594](https://gitlab.khronos.org/openxr/openxr/merge_requests/4594))
+  - Fix: `gfxwrapper` OpenGL on Windows: accept a window class that another window
+    of the process has already registered, and leave it registered while another
+    window still uses it.
+    ([internal MR 4631](https://gitlab.khronos.org/openxr/openxr/merge_requests/4631))
+  - Improvement: Add a common logging class to be used across layers, supporting
+    multiple logging methods.
+    ([internal MR 3967](https://gitlab.khronos.org/openxr/openxr/merge_requests/3967))
+  - Improvement: Assume EGL headers are always available.
+    ([internal MR 4144](https://gitlab.khronos.org/openxr/openxr/merge_requests/4144))
+  - Improvement: Enable the `/W4` compile flag for MSVC builds. Warnings are only
+    treated as errors when configured with `CMAKE_COMPILE_WARNING_AS_ERROR=ON`, as
+    CI does.
+    ([internal MR 4615](https://gitlab.khronos.org/openxr/openxr/merge_requests/4615))
+  - Loader: Fix: Preserve the application's `next` chain in the elements written by
+    `xrEnumerateInstanceExtensionProperties`.
+    ([internal MR 4596](https://gitlab.khronos.org/openxr/openxr/merge_requests/4596))
+  - Loader: Reflow loader documentation in `specification/loader/`.
+    ([internal MR 4624](https://gitlab.khronos.org/openxr/openxr/merge_requests/4624))
+  - Loader test: Add a new, excluded-by-default, Windows-only
+    `TestEnumLayersRegKey` that _modifies the registry_ to verify correct handling
+    of error cases.
+    ([internal MR 4521](https://gitlab.khronos.org/openxr/openxr/merge_requests/4521),
+    [internal issue 2801](https://gitlab.khronos.org/openxr/openxr/issues/2801))
+  - hello_xr: Make `SwapchainImageDataMap` thread-safe, matching the conformance
+    framework.
+    ([internal MR 4590](https://gitlab.khronos.org/openxr/openxr/merge_requests/4590))
+- Registry
+  - Change: Increment the revision of `XR_EXT_spatial_container` to 2.
+    ([internal MR 4593](https://gitlab.khronos.org/openxr/openxr/merge_requests/4593))
+  - Chore: Align the names of struct and union members in one column, and remove
+    stray whitespace before member types. The behavior matches that of the new
+    PrettyRegistryXml 4.0.0 release included in the updated build container image.
+    ([internal MR 4616](https://gitlab.khronos.org/openxr/openxr/merge_requests/4616),
+    [internal MR 4646](https://gitlab.khronos.org/openxr/openxr/merge_requests/4646),
+    [internal MR 4597](https://gitlab.khronos.org/openxr/openxr/merge_requests/4597))
+  - Chore: Reserve extension numbers.
+    ([internal MR 4669](https://gitlab.khronos.org/openxr/openxr/merge_requests/4669),
+    [internal MR 4670](https://gitlab.khronos.org/openxr/openxr/merge_requests/4670),
+    [internal MR 4679](https://gitlab.khronos.org/openxr/openxr/merge_requests/4679))
+  - Fix: Mark `XrCompositionLayerPassthroughHTC::layerFlags` as optional.
+    ([internal MR 4525](https://gitlab.khronos.org/openxr/openxr/merge_requests/4525),
+    [internal issue 2503](https://gitlab.khronos.org/openxr/openxr/issues/2503),
+    [OpenXR-Docs issue 187](https://github.com/KhronosGroup/OpenXR-Docs/issues/187))
+  - Fix: Correct `MAX_ENUM` names for some enums that contain numbers or acronyms.
+    ([internal MR 4591](https://gitlab.khronos.org/openxr/openxr/merge_requests/4591))
+  - Fix: `XR_META_spatial_entity_group_sharing`: `XrSpaceGroupUuidFilterInfoMETA`
+    is a space query filter, so declare it with
+    `parentstruct="XrSpaceFilterInfoBaseHeaderFB"` instead of
+    `structextends="XrSpaceQueryInfoBaseHeaderFB"`, matching the extension text.
+    ([internal MR 4595](https://gitlab.khronos.org/openxr/openxr/merge_requests/4595))
+  - Fix: Add `XR_ERROR_SIZE_INSUFFICIENT` to the error codes of two-call functions
+    that omitted it.
+    ([internal MR 4663](https://gitlab.khronos.org/openxr/openxr/merge_requests/4663))
+  - Improvement: Migrate core, KHR, and EXT enum documentation into XML comments.
+    ([internal MR 4491](https://gitlab.khronos.org/openxr/openxr/merge_requests/4491))
+  - Improvement: Consider extended return codes added by extensions in
+    `xml_consistency.py`.
+    ([internal MR 4520](https://gitlab.khronos.org/openxr/openxr/merge_requests/4520))
+  - Improvement: `XR_META_spatial_entity_group_sharing`: allow
+    `XrSpaceGroupUuidFilterInfoMETA` and `XrSpaceUuidFilterInfoFB` to be chained in
+    either order, so a query can be restricted to specific spaces shared with a
+    group.
+    ([internal MR 4595](https://gitlab.khronos.org/openxr/openxr/merge_requests/4595))
+  - Improvement: Move each supported extension, with the types, enum groups,
+    commands and interaction profiles that only it requires, from
+    `xr.fragmented.xml` into its own fragment under `registry/fragments/<vendor>/`.
+    The merged `xr.xml` defines the same elements as before.
+    ([internal MR 4625](https://gitlab.khronos.org/openxr/openxr/merge_requests/4625),
+    [OpenXR-Docs PR 218](https://github.com/KhronosGroup/OpenXR-Docs/pull/218),
+    [OpenXR-SDK-Source PR 625](https://github.com/KhronosGroup/OpenXR-SDK-Source/pull/625),
+    [OpenXR-CTS PR 153](https://github.com/KhronosGroup/OpenXR-CTS/pull/153))
+  - New vendor extension: `XR_QCOM_image_tracking`
+    ([internal MR 2263](https://gitlab.khronos.org/openxr/openxr/merge_requests/2263))
+  - New vendor extension: `XR_META_dynamic_object_tracker`
+    ([internal MR 3411](https://gitlab.khronos.org/openxr/openxr/merge_requests/3411))
+  - New vendor extension: `XR_META_dynamic_object_keyboard`
+    ([internal MR 3411](https://gitlab.khronos.org/openxr/openxr/merge_requests/3411))
+  - New vendor extension: `XR_ANDROID_light_estimation_cubemap`
+    ([internal MR 4175](https://gitlab.khronos.org/openxr/openxr/merge_requests/4175))
+  - New vendor extension: `XR_ANDROID_face_tracking_data_source`
+    ([internal MR 4278](https://gitlab.khronos.org/openxr/openxr/merge_requests/4278))
+  - New vendor extension: `XR_ANDROID_global_passthrough_dimming`
+    ([internal MR 4325](https://gitlab.khronos.org/openxr/openxr/merge_requests/4325))
+  - New vendor extension: `XR_ANDROID_viewport_feathering`
+    ([internal MR 4326](https://gitlab.khronos.org/openxr/openxr/merge_requests/4326))
+  - New vendor extension: `XR_BD_platform_identity_auth`
+    ([internal MR 4372](https://gitlab.khronos.org/openxr/openxr/merge_requests/4372))
+  - Schematron: Require comments on enumerants for enum and bitmask types.
+    ([internal MR 4491](https://gitlab.khronos.org/openxr/openxr/merge_requests/4491))
+  - Schematron: Validate that defines used in structs are marked as such.
+    ([internal MR 4497](https://gitlab.khronos.org/openxr/openxr/merge_requests/4497))
+  - Schematron: Validate that experimental extensions are marked as provisional and
+    non-experimental extensions are not marked as provisional.
+    ([internal MR 4498](https://gitlab.khronos.org/openxr/openxr/merge_requests/4498),
+    [internal MR 4485](https://gitlab.khronos.org/openxr/openxr/merge_requests/4485))
+  - Schematron: Reject `structextends` of a `BaseHeader` structure that is not the
+    `parentstruct` of any structure.
+    ([internal MR 4595](https://gitlab.khronos.org/openxr/openxr/merge_requests/4595))
+  - Schematron: Catch wrong word order in the two-call idiom.
+    ([internal MR 4626](https://gitlab.khronos.org/openxr/openxr/merge_requests/4626),
+    [internal issue 2828](https://gitlab.khronos.org/openxr/openxr/issues/2828))
+  - Schematron: Require `XR_ERROR_SIZE_INSUFFICIENT` on functions that use the two-
+    call idiom.
+    ([internal MR 4663](https://gitlab.khronos.org/openxr/openxr/merge_requests/4663))
+  - Schematron: Remove declarations that the test files do not use, and ask in the
+    test README for small, valid test files.
+    ([internal MR 4678](https://gitlab.khronos.org/openxr/openxr/merge_requests/4678))
+
 ## OpenXR SDK 1.1.65 (2026-10-16)
 
 This release adds an alternate mode to the Hello XR sample app that demonstrates
